@@ -1,0 +1,51 @@
+[
+ {
+  "slug": "ayam",
+  "nama": "Ayam",
+  "foto": "ayam-goreng-bawang-putih",
+  "tint": "#f6e7de",
+  "jumlah": 4
+ },
+ {
+  "slug": "telur-tahu-tempe",
+  "nama": "Telur, tahu, tempe",
+  "foto": "orek-tempe",
+  "tint": "#f3ead3",
+  "jumlah": 4
+ },
+ {
+  "slug": "nasi",
+  "nama": "Nasi & mie",
+  "foto": "nasi-goreng-telur",
+  "tint": "#e9efe1",
+  "jumlah": 4
+ },
+ {
+  "slug": "sayur",
+  "nama": "Sayur",
+  "foto": "tumis-kangkung",
+  "tint": "#e3f0e4",
+  "jumlah": 2
+ },
+ {
+  "slug": "berkuah",
+  "nama": "Berkuah",
+  "foto": "soto-ayam",
+  "tint": "#e7f9fd",
+  "jumlah": 5
+ },
+ {
+  "slug": "camilan",
+  "nama": "Camilan",
+  "foto": "martabak-manis",
+  "tint": "#f7e6e6",
+  "jumlah": 2
+ },
+ {
+  "slug": "pedas",
+  "nama": "Pedas",
+  "foto": "telur-balado",
+  "tint": "#fbe3dc",
+  "jumlah": 4
+ }
+]

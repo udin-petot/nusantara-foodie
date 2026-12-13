@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resep Favorit | Nusantara Foodie</title>
+<meta name="description" content="Resep yang kamu simpan di Nusantara Foodie. Tersimpan di browser, tanpa akun.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nusantara Foodie">
+<meta property="og:title" content="Resep Favorit | Nusantara Foodie">
+<meta property="og:description" content="Resep yang kamu simpan di Nusantara Foodie. Tersimpan di browser, tanpa akun.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="../aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="../aset/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../aset/css/font.css">
+<link rel="stylesheet" href="../aset/css/gaya.css">
+</head>
+<body class="">
+<a class="lewati" href="#isi">Langsung ke isi</a>
+
+<header class="kepala">
+  <div class="isi">
+    <div class="nav">
+      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+      <nav class="nav__tautan" aria-label="Menu utama"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html">Tentang</a></nav>
+      <div class="nav__aksi">
+        <a class="nav__hati" href="../favorit/index.html" data-ada="false" aria-label="Resep favorit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav__hitung" data-hitung-favorit></span>
+        </a>
+        <a class="tombol nav__masuk" href="../masuk/index.html">Masuk</a>
+        <button class="nav__buka" type="button" data-buka-menu aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <nav id="menu-hp" class="nav__hp" data-menu-hp data-buka="false" aria-label="Menu ponsel"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html">Tentang</a><a href="../masuk/index.html">Masuk</a><a href="../favorit/index.html" aria-current="page">Favorit</a></nav>
+  </div>
+</header>
+
+<main id="isi">
+
+<div class="isi">
+  <div class="kepala-halaman">
+    <h1>Resep Favorit</h1>
+    <p class="kepala-halaman__ket">Resep yang kamu simpan tersimpan di browser ini, bukan di server. Menghapus data browser akan menghapus daftarnya.</p>
+  </div>
+
+  <div id="favorit-kosong" class="kosong" style="margin-top:40px">
+    <span class="kosong__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+    <h2>Belum ada resep tersimpan</h2>
+    <p>Tekan ikon hati di kartu resep mana pun, dan resepnya akan muncul di sini.</p>
+    <a class="tombol" href="../resep/index.html">Cari resep</a>
+  </div>
+
+  <div id="isi-favorit" hidden>
+    <div class="hasil-baris"><p>Resep yang kamu simpan</p></div>
+    <ul class="grid-resep" data-daftar-favorit></ul>
+  </div>
+</div>
+
+</main>
+
+<footer class="kaki">
+  <div class="isi">
+    <div class="kaki__atas">
+      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+      <nav class="kaki__tautan" aria-label="Menu kaki">
+        <a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html">Tentang</a>
+        <a href="../favorit/index.html">Favorit</a>
+      </nav>
+      <div class="kaki__sosial">
+        <a href="../tentang/index.html#kontak" aria-label="Hubungi kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a href="../blog/index.html" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg></a>
+      </div>
+    </div>
+    <div class="kaki__bawah">
+      <p>© <span data-tahun>2026</span> Nusantara Foodie. Prototipe tugas Interaksi Manusia dan Komputer.</p>
+      <p>Foto dari Wikimedia Commons — <a class="tautan" href="../tentang/index.html#foto">kredit</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../aset/js/aplikasi.js" defer></script>
+<script type="application/json" id="indeks-resep">{"nasi-goreng-telur": {"slug": "nasi-goreng-telur", "judul": "Nasi Goreng Telur", "alt": "Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk", "foto": "nasi-goreng-telur", "menit": 30, "kategori": "Nasi & mie"}, "ayam-goreng-bawang-putih": {"slug": "ayam-goreng-bawang-putih", "judul": "Ayam Goreng Bawang Putih", "alt": "Ayam goreng di piring hitam dengan selada, timun, dan sambal", "foto": "ayam-goreng-bawang-putih", "menit": 30, "kategori": "Ayam"}, "soto-ayam": {"slug": "soto-ayam", "judul": "Soto Ayam", "alt": "Soto ayam kuah kuning dengan kol, tauge, dan telur rebus", "foto": "soto-ayam", "menit": 60, "kategori": "Berkuah"}, "telur-balado": {"slug": "telur-balado", "judul": "Telur Balado", "alt": "Telur rebus berlumur sambal balado merah di mangkuk putih", "foto": "telur-balado", "menit": 45, "kategori": "Telur, tahu, tempe"}, "mie-goreng": {"slug": "mie-goreng", "judul": "Mie Goreng Jawa", "alt": "Mie goreng kecokelatan dengan sayuran dan telur di piring", "foto": "mie-goreng", "menit": 25, "kategori": "Nasi & mie"}, "orek-tempe": {"slug": "orek-tempe", "judul": "Orek Tempe Basah", "alt": "Potongan orek tempe kecokelatan dengan irisan cabai di piring putih", "foto": "orek-tempe", "menit": 30, "kategori": "Telur, tahu, tempe"}, "sate-ayam": {"slug": "sate-ayam", "judul": "Sate Ayam Bumbu Kacang", "alt": "Tusuk sate ayam bakar dengan saus kacang dan irisan bawang", "foto": "sate-ayam", "menit": 45, "kategori": "Ayam"}, "sayur-bening-bayam": {"slug": "sayur-bening-bayam", "judul": "Sayur Bening Bayam", "alt": "Sayur bening bayam dan jagung manis di mangkuk kaca", "foto": "sayur-bening-bayam", "menit": 15, "kategori": "Sayur"}, "bakso-sapi": {"slug": "bakso-sapi", "judul": "Bakso Sapi Kuah", "alt": "Semangkuk bakso sapi dengan kuah bening, sawi, dan mie kuning", "foto": "bakso-sapi", "menit": 30, "kategori": "Berkuah"}, "tumis-kangkung": {"slug": "tumis-kangkung", "judul": "Tumis Kangkung", "alt": "Tumis kangkung hijau di piring putih dengan irisan cabai", "foto": "tumis-kangkung", "menit": 15, "kategori": "Sayur"}, "seblak": {"slug": "seblak", "judul": "Seblak Kuah", "alt": "Seblak dengan telur dan sayuran di mangkuk merah", "foto": "seblak", "menit": 20, "kategori": "Berkuah"}, "ayam-kecap": {"slug": "ayam-kecap", "judul": "Ayam Kecap", "alt": "Ayam kecap dengan irisan bawang di dalam wajan", "foto": "ayam-kecap", "menit": 45, "kategori": "Ayam"}, "tempe-mendoan": {"slug": "tempe-mendoan", "judul": "Tempe Mendoan", "alt": "Tempe mendoan berbalut tepung goreng dengan sambal kecap", "foto": "tempe-mendoan", "menit": 25, "kategori": "Telur, tahu, tempe"}, "bubur-ayam": {"slug": "bubur-ayam", "judul": "Bubur Ayam", "alt": "Bubur ayam putih dengan suwiran ayam, daun bawang, dan kerupuk", "foto": "bubur-ayam", "menit": 50, "kategori": "Nasi & mie"}, "rawon-sapi": {"slug": "rawon-sapi", "judul": "Rawon Sapi", "alt": "Rawon daging sapi kuah hitam dengan tauge pendek", "foto": "rawon-sapi", "menit": 90, "kategori": "Berkuah"}, "tahu-telur": {"slug": "tahu-telur", "judul": "Tahu Telur Saus Kecap", "alt": "Tahu telur dengan tauge dan kerupuk di piring", "foto": "tahu-telur", "menit": 30, "kategori": "Telur, tahu, tempe"}, "nasi-gila": {"slug": "nasi-gila", "judul": "Nasi Gila", "alt": "Nasi gila dengan taburan bawang goreng di mangkuk putih", "foto": "nasi-gila", "menit": 20, "kategori": "Nasi & mie"}, "martabak-manis": {"slug": "martabak-manis", "judul": "Martabak Manis", "alt": "Potongan martabak manis dengan taburan cokelat meses dan keju", "foto": "martabak-manis", "menit": 60, "kategori": "Camilan"}, "ayam-bakar-madu": {"slug": "ayam-bakar-madu", "judul": "Ayam Bakar Madu", "alt": "Ayam bakar dengan bumbu kecokelatan di piring", "foto": "ayam-bakar-madu", "menit": 90, "kategori": "Ayam"}}</script>
+</body>
+</html>

@@ -1,5 +1,8 @@
 name: Deploy ke GitHub Pages
 
+# Situs ini sudah berupa HTML statis di akar repo — tidak ada build step.
+# Workflow hanya mengunggah folder ini apa adanya ke GitHub Pages.
+
 on:
   push:
     branches: [main]
@@ -13,33 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: pnpm build
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: out
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -48,5 +25,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
       - id: deploy
         uses: actions/deploy-pages@v5

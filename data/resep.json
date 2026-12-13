@@ -1,0 +1,2536 @@
+[
+ {
+  "slug": "nasi-goreng-telur",
+  "judul": "Nasi Goreng Telur",
+  "ringkasan": "Nasi sisa semalam, dua butir telur, satu wajan.",
+  "alt": "Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk",
+  "kategori": [
+   "nasi"
+  ],
+  "porsi": "3 porsi",
+  "menit": 30,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Spatula",
+   "Pisau dan talenan",
+   "Mangkuk untuk kocok telur"
+  ],
+  "bahan": [
+   {
+    "id": "margarin",
+    "jumlah": "2 sdm",
+    "nama": "margarin atau mentega"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "2 siung",
+    "nama": "bawang putih, cincang halus"
+   },
+   {
+    "id": "bombai",
+    "jumlah": "1/4 butir",
+    "nama": "bawang bombai, cincang halus"
+   },
+   {
+    "id": "daun-bawang",
+    "jumlah": "1 batang",
+    "nama": "daun bawang, iris kasar"
+   },
+   {
+    "id": "daging-asap",
+    "jumlah": "2 lembar",
+    "nama": "daging asap, potong kecil",
+    "opsional": true,
+    "pengganti": "bakso atau daging ayam"
+   },
+   {
+    "id": "wortel",
+    "jumlah": "1/2 buah",
+    "nama": "wortel, potong kecil",
+    "opsional": true,
+    "pengganti": "sawi atau brokoli"
+   },
+   {
+    "id": "telur",
+    "jumlah": "2 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "nasi",
+    "jumlah": "400 g",
+    "nama": "nasi putih dingin"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdm",
+    "nama": "kaldu jamur bubuk"
+   },
+   {
+    "id": "kecap-asin",
+    "jumlah": "1 sdm",
+    "nama": "kecap asin"
+   },
+   {
+    "id": "saus-tiram",
+    "jumlah": "1 sdm",
+    "nama": "saus tiram"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/2 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1/2 sdt",
+    "nama": "garam"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Tumis bawang",
+    "isi": "Lelehkan margarin di wajan. Masukkan bawang putih dan bawang bombai, tumis sampai harum.",
+    "pakai": [
+     "margarin",
+     "bawang-putih",
+     "bombai"
+    ]
+   },
+   {
+    "judul": "Masukkan isian",
+    "isi": "Tambahkan daun bawang, daging asap, dan wortel. Aduk sampai layu.",
+    "pakai": [
+     "daun-bawang",
+     "daging-asap",
+     "wortel"
+    ]
+   },
+   {
+    "judul": "Orak-arik telur",
+    "isi": "Geser tumisan ke pinggir wajan. Kocok telur, tuang ke tengah, lalu aduk cepat sampai bergumpal kecil. Campur dengan isian.",
+    "pakai": [
+     "telur"
+    ]
+   },
+   {
+    "judul": "Masukkan nasi",
+    "isi": "Masukkan nasi, kecap asin, kaldu jamur, saus tiram, merica, dan garam. Besarkan api dan aduk cepat sampai bumbunya rata.",
+    "pakai": [
+     "nasi",
+     "kecap-asin",
+     "kaldu",
+     "saus-tiram",
+     "merica",
+     "garam"
+    ]
+   }
+  ],
+  "saran": [
+   "Pakai nasi dingin supaya tidak lembek.",
+   "Tambah satu telur kalau mau lebih gurih."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Nasi Goreng Telur",
+    "url": "https://food.detik.com/nasi/d-6171782/resep-nasi-goreng-telur-yang-sederhana-untuk-sarapan-praktis"
+   }
+  ]
+ },
+ {
+  "slug": "ayam-goreng-bawang-putih",
+  "judul": "Ayam Goreng Bawang Putih",
+  "ringkasan": "Renyah di luar, wangi bawang. Bumbunya cukup diaduk, tidak perlu diungkep.",
+  "alt": "Ayam goreng di piring hitam dengan selada, timun, dan sambal",
+  "kategori": [
+   "ayam"
+  ],
+  "porsi": "2 porsi",
+  "menit": 30,
+  "tunggu": 120,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Wadah bertutup",
+   "Pisau dan talenan",
+   "Penjepit atau spatula",
+   "Tisu dapur"
+  ],
+  "bahan": [
+   {
+    "id": "ayam",
+    "jumlah": "500 g",
+    "nama": "ayam, potong-potong"
+   },
+   {
+    "id": "jeruk-nipis",
+    "jumlah": "2 buah",
+    "nama": "jeruk nipis, ambil airnya"
+   },
+   {
+    "id": "bawang-cincang",
+    "jumlah": "5 siung",
+    "nama": "bawang putih, cincang"
+   },
+   {
+    "id": "bawang-bubuk",
+    "jumlah": "1 sdt",
+    "nama": "bawang putih bubuk"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/2 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1/2 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdt",
+    "nama": "kaldu bubuk"
+   },
+   {
+    "id": "air",
+    "jumlah": "50 ml",
+    "nama": "air"
+   },
+   {
+    "id": "tapioka",
+    "jumlah": "50 g",
+    "nama": "tepung tapioka"
+   },
+   {
+    "id": "bawang-geprek",
+    "jumlah": "8 siung",
+    "nama": "bawang putih utuh, geprek"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "secukupnya",
+    "nama": "minyak goreng, sampai ayam terendam"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Bumbui ayam",
+    "isi": "Campur ayam dengan air jeruk nipis, bawang putih cincang, bawang putih bubuk, merica, garam, kaldu bubuk, air, dan tepung tapioka. Aduk sampai semua potongan terlapisi.",
+    "pakai": [
+     "ayam",
+     "jeruk-nipis",
+     "bawang-cincang",
+     "bawang-bubuk",
+     "merica",
+     "garam",
+     "kaldu",
+     "air",
+     "tapioka"
+    ]
+   },
+   {
+    "judul": "Diamkan 2 jam",
+    "isi": "Masukkan bawang putih geprek, tutup wadahnya, lalu simpan di kulkas selama 2 jam.",
+    "pakai": [
+     "bawang-geprek"
+    ]
+   },
+   {
+    "judul": "Goreng sampai matang",
+    "isi": "Panaskan minyak yang banyak. Goreng ayam dan bawangnya dengan api sedang 8 sampai 10 menit, sampai cokelat dan bagian dalamnya matang. Angkat.",
+    "pakai": [
+     "minyak"
+    ]
+   },
+   {
+    "judul": "Goreng sekali lagi",
+    "isi": "Besarkan api. Goreng ayamnya lagi 45 sampai 60 detik supaya kulitnya renyah. Tiriskan.",
+    "pakai": []
+   }
+  ],
+  "saran": [
+   "Makan selagi hangat dengan nasi dan sambal.",
+   "Potong bagian paling tebal untuk mengecek. Kalau masih merah muda, goreng lagi."
+  ],
+  "sumber": [
+   {
+    "nama": "BrilioFood, Ayam goreng bawang putih crispy",
+    "url": "https://www.briliofood.net/resep/9-resep-ayam-goreng-bawang-putih-yang-gurih-harum-renyahnya-bikin-nagih-251211l.html"
+   },
+   {
+    "nama": "Rancangan resep kelompok kami (lama menggoreng)"
+   }
+  ]
+ },
+ {
+  "slug": "soto-ayam",
+  "judul": "Soto Ayam",
+  "ringkasan": "Kuah kuning dari kunyit dan kemiri, disiram ke kol dan tauge.",
+  "alt": "Soto ayam kuah kuning dengan kol, tauge, dan telur rebus",
+  "kategori": [
+   "berkuah"
+  ],
+  "porsi": "4 porsi",
+  "menit": 60,
+  "biaya": null,
+  "alatMasak": [
+   "Panci",
+   "Wajan"
+  ],
+  "alatLain": [
+   "Blender atau ulekan",
+   "Saringan",
+   "Mangkuk"
+  ],
+  "bahan": [
+   {
+    "id": "ayam",
+    "jumlah": "500 g",
+    "nama": "ayam, potong menjadi empat"
+   },
+   {
+    "id": "air",
+    "jumlah": "2 liter",
+    "nama": "air"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "6 siung",
+    "nama": "bawang merah"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "4 siung",
+    "nama": "bawang putih"
+   },
+   {
+    "id": "kunyit",
+    "jumlah": "2 cm",
+    "nama": "kunyit"
+   },
+   {
+    "id": "kemiri",
+    "jumlah": "3 butir",
+    "nama": "kemiri, sangrai"
+   },
+   {
+    "id": "serai",
+    "jumlah": "1 batang",
+    "nama": "serai, geprek"
+   },
+   {
+    "id": "daun-jeruk",
+    "jumlah": "3 lembar",
+    "nama": "daun jeruk"
+   },
+   {
+    "id": "kol",
+    "jumlah": "100 g",
+    "nama": "kol, iris halus"
+   },
+   {
+    "id": "tauge",
+    "jumlah": "100 g",
+    "nama": "tauge, seduh air panas"
+   },
+   {
+    "id": "telur",
+    "jumlah": "2 butir",
+    "nama": "telur, rebus"
+   },
+   {
+    "id": "jeruk-nipis",
+    "jumlah": "1 buah",
+    "nama": "jeruk nipis, potong"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1/2 sdt",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "3 sdm",
+    "nama": "minyak goreng"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Rebus ayam",
+    "isi": "Rebus ayam di air mendidih, buang busa yang mengapung. Masak 30 menit sampai kaldu berasa.",
+    "pakai": [
+     "ayam",
+     "air"
+    ]
+   },
+   {
+    "judul": "Haluskan bumbu",
+    "isi": "Blender bawang merah, bawang putih, kunyit, dan kemiri sangrai sampai halus.",
+    "pakai": [
+     "bawang-merah",
+     "bawang-putih",
+     "kunyit",
+     "kemiri"
+    ]
+   },
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Tumis bumbu halus dengan serai dan daun jeruk sampai harum dan tidak langu, sekitar lima menit.",
+    "pakai": [
+     "minyak",
+     "serai",
+     "daun-jeruk"
+    ]
+   },
+   {
+    "judul": "Masukkan ke kaldu",
+    "isi": "Masukkan tumisan ke rebusan ayam. Bumbui garam dan gula, masak 15 menit lagi. Angkat ayam, suwir dagingnya.",
+    "pakai": [
+     "garam",
+     "gula"
+    ]
+   },
+   {
+    "judul": "Sajikan",
+    "isi": "Tata kol, tauge, dan suwiran ayam di mangkuk. Siram kuah panas, tambahkan telur rebus dan perasan jeruk nipis.",
+    "pakai": [
+     "kol",
+     "tauge",
+     "telur",
+     "jeruk-nipis"
+    ]
+   }
+  ],
+  "saran": [
+   "Kuah soto makin enak kalau didiamkan semalam di kulkas.",
+   "Saring kuah sebelum disajikan kalau tidak suka bumbu yang kasar."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "telur-balado",
+  "judul": "Telur Balado",
+  "ringkasan": "Lauk pedas dari enam butir telur, cukup untuk beberapa kali makan.",
+  "alt": "Telur rebus berlumur sambal balado merah di mangkuk putih",
+  "kategori": [
+   "telur-tahu-tempe",
+   "pedas"
+  ],
+  "porsi": "4 sampai 6 porsi",
+  "menit": 45,
+  "biaya": null,
+  "alatMasak": [
+   "Panci",
+   "Wajan"
+  ],
+  "alatLain": [
+   "Ulekan atau blender",
+   "Spatula"
+  ],
+  "bahan": [
+   {
+    "id": "telur",
+    "jumlah": "6 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "secukupnya",
+    "nama": "minyak goreng"
+   },
+   {
+    "id": "cabai-keriting",
+    "jumlah": "10 buah",
+    "nama": "cabai merah keriting"
+   },
+   {
+    "id": "cabai-rawit",
+    "jumlah": "4 buah",
+    "nama": "cabai rawit merah"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "5 butir",
+    "nama": "bawang merah"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih"
+   },
+   {
+    "id": "garam",
+    "jumlah": "2 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1 sdt",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "daun-jeruk",
+    "jumlah": "2 lembar",
+    "nama": "daun jeruk"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdm",
+    "nama": "kaldu bubuk"
+   },
+   {
+    "id": "jeruk-nipis",
+    "jumlah": "1 buah",
+    "nama": "jeruk nipis, ambil airnya"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Rebus dan goreng telur",
+    "isi": "Rebus telur sampai matang, lalu kupas. Goreng di minyak panas sampai kulit luarnya kecokelatan. Tiriskan.",
+    "pakai": [
+     "telur",
+     "minyak"
+    ]
+   },
+   {
+    "judul": "Haluskan bumbu",
+    "isi": "Ulek atau blender cabai keriting, cabai rawit, bawang merah, bawang putih, garam, dan gula. Boleh halus, boleh kasar.",
+    "pakai": [
+     "cabai-keriting",
+     "cabai-rawit",
+     "bawang-merah",
+     "bawang-putih",
+     "garam",
+     "gula"
+    ]
+   },
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Tumis bumbu dengan sedikit minyak. Masukkan daun jeruk, kaldu bubuk, dan air jeruk nipis. Masak sampai harum.",
+    "pakai": [
+     "daun-jeruk",
+     "kaldu",
+     "jeruk-nipis"
+    ]
+   },
+   {
+    "judul": "Campur telur",
+    "isi": "Masukkan telur goreng dan aduk sampai semua permukaannya terlapisi bumbu.",
+    "pakai": [
+     "telur"
+    ]
+   }
+  ],
+  "saran": [
+   "Telurnya boleh diganti telur ceplok yang digoreng kering."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Telur Balado ala Rumahan",
+    "url": "https://food.detik.com/telur/d-7967334/resep-telur-balado-ala-rumahan-yang-nikmat-buat-lauk"
+   },
+   {
+    "nama": "detikFood, Resep Telur Balado Padang (takaran jeruk nipis)",
+    "url": "https://food.detik.com/telur/d-5578536/resep-telur-balado-padang-yang-sedap-dan-gampang-dibuat"
+   }
+  ]
+ },
+ {
+  "slug": "mie-goreng",
+  "judul": "Mie Goreng Jawa",
+  "ringkasan": "Mie telur, telur ayam, dan sayur sisa kulkas dalam satu wajan.",
+  "alt": "Mie goreng kecokelatan dengan sayuran dan telur di piring",
+  "kategori": [
+   "nasi"
+  ],
+  "porsi": "2 porsi",
+  "menit": 25,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Panci untuk merebus",
+   "Mangkuk",
+   "Spatula"
+  ],
+  "bahan": [
+   {
+    "id": "mie",
+    "jumlah": "200 g",
+    "nama": "mie telur kering"
+   },
+   {
+    "id": "air",
+    "jumlah": "500 ml",
+    "nama": "air untuk merebus"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih, cincang"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "3 siung",
+    "nama": "bawang merah, cincang"
+   },
+   {
+    "id": "telur",
+    "jumlah": "2 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "sawi",
+    "jumlah": "3 lembar",
+    "nama": "sawi hijau, potong",
+    "opsional": true
+   },
+   {
+    "id": "kol",
+    "jumlah": "100 g",
+    "nama": "kol, iris",
+    "opsional": true
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "3 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "saus-tiram",
+    "jumlah": "1 sdm",
+    "nama": "saus tiram"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/2 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1/2 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "3 sdm",
+    "nama": "minyak goreng"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Rebus mie",
+    "isi": "Didihkan air, rebus mie telur dua sampai tiga menit saja. Tiriskan dan beri sedikit minyak supaya tidak lengket.",
+    "pakai": [
+     "air",
+     "mie"
+    ]
+   },
+   {
+    "judul": "Tumis bumbu dan telur",
+    "isi": "Panaskan minyak, tumis bawang putih dan bawang merah sampai harum. Masukkan telur, orak-arik sampai bergumpal.",
+    "pakai": [
+     "minyak",
+     "bawang-putih",
+     "bawang-merah",
+     "telur"
+    ]
+   },
+   {
+    "judul": "Masukkan sayur",
+    "isi": "Tambahkan sawi dan kol. Aduk satu menit sampai layu.",
+    "pakai": [
+     "sawi",
+     "kol"
+    ]
+   },
+   {
+    "judul": "Satukan dengan mie",
+    "isi": "Masukkan mie, kecap manis, saus tiram, merica, dan garam. Aduk rata dengan api besar, lalu angkat.",
+    "pakai": [
+     "mie",
+     "kecap-manis",
+     "saus-tiram",
+     "merica",
+     "garam"
+    ]
+   }
+  ],
+  "saran": [
+   "Mie yang sudah ditiriskan sebaiknya langsung dimasak supaya tidak lembek.",
+   "Tambah bakso atau sosis kalau ada."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "orek-tempe",
+  "judul": "Orek Tempe Basah",
+  "ringkasan": "Tempe manis gurih satu wajan, lauk andalan tanggal tua.",
+  "alt": "Potongan orek tempe kecokelatan dengan irisan cabai di piring putih",
+  "kategori": [
+   "telur-tahu-tempe"
+  ],
+  "porsi": "5 porsi",
+  "menit": 30,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Spatula",
+   "Pisau dan talenan"
+  ],
+  "bahan": [
+   {
+    "id": "tempe",
+    "jumlah": "500 g",
+    "nama": "tempe, potong dadu"
+   },
+   {
+    "id": "minyak-goreng",
+    "jumlah": "secukupnya",
+    "nama": "minyak untuk menggoreng tempe"
+   },
+   {
+    "id": "minyak-tumis",
+    "jumlah": "3 sdm",
+    "nama": "minyak untuk menumis"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih, iris tipis"
+   },
+   {
+    "id": "lengkuas",
+    "jumlah": "2 cm",
+    "nama": "lengkuas, memarkan"
+   },
+   {
+    "id": "daun-salam",
+    "jumlah": "2 lembar",
+    "nama": "daun salam"
+   },
+   {
+    "id": "cabai",
+    "jumlah": "8 buah",
+    "nama": "cabai hijau keriting, iris serong"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "3 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1/2 sdt",
+    "nama": "gula"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1/2 sdt",
+    "nama": "kaldu bubuk"
+   },
+   {
+    "id": "air",
+    "jumlah": "200 ml",
+    "nama": "air"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Goreng tempe",
+    "isi": "Goreng tempe, lalu angkat dan tiriskan. Sisihkan minyak gorengnya.",
+    "pakai": [
+     "tempe",
+     "minyak-goreng"
+    ]
+   },
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Panaskan 3 sdm minyak di wajan yang sama. Tumis bawang putih, lengkuas, dan daun salam sampai harum.",
+    "pakai": [
+     "minyak-tumis",
+     "bawang-putih",
+     "lengkuas",
+     "daun-salam"
+    ]
+   },
+   {
+    "judul": "Campur tempe",
+    "isi": "Masukkan cabai hijau, aduk. Masukkan tempe goreng, kecap manis, gula, garam, dan kaldu bubuk. Aduk rata.",
+    "pakai": [
+     "cabai",
+     "kecap-manis",
+     "gula",
+     "garam",
+     "kaldu"
+    ]
+   },
+   {
+    "judul": "Masak sampai meresap",
+    "isi": "Tuang air, lalu masak sampai airnya meresap ke tempe.",
+    "pakai": [
+     "air"
+    ]
+   }
+  ],
+  "saran": [
+   "Enak dimakan dengan nasi hangat."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Orek Tempe Basah",
+    "url": "https://food.detik.com/tahu-dan-tempe/d-8163967/3-resep-orek-tempe-yang-basah-hingga-kering-untuk-stok-lauk"
+   }
+  ]
+ },
+ {
+  "slug": "sate-ayam",
+  "judul": "Sate Ayam Bumbu Kacang",
+  "ringkasan": "Marinasi kecap, bakar di teflon, bumbu kacang dari kacang goreng.",
+  "alt": "Tusuk sate ayam bakar dengan saus kacang dan irisan bawang",
+  "kategori": [
+   "ayam"
+  ],
+  "porsi": "3 porsi",
+  "menit": 45,
+  "tunggu": 30,
+  "biaya": null,
+  "alatMasak": [
+   "Teflon"
+  ],
+  "alatLain": [
+   "Tusuk sate",
+   "Wadah marinasi",
+   "Ulekan atau blender",
+   "Kuas"
+  ],
+  "bahan": [
+   {
+    "id": "ayam",
+    "jumlah": "500 g",
+    "nama": "daging ayam, potong dadu 2 cm"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "4 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "4 siung",
+    "nama": "bawang putih"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "5 siung",
+    "nama": "bawang merah"
+   },
+   {
+    "id": "ketumbar",
+    "jumlah": "1 sdt",
+    "nama": "ketumbar bubuk"
+   },
+   {
+    "id": "gula-jawa",
+    "jumlah": "1 sdm",
+    "nama": "gula jawa, sisir"
+   },
+   {
+    "id": "jeruk-nipis",
+    "jumlah": "1 buah",
+    "nama": "jeruk nipis, ambil airnya"
+   },
+   {
+    "id": "kacang-tanah",
+    "jumlah": "100 g",
+    "nama": "kacang tanah, goreng"
+   },
+   {
+    "id": "cabai",
+    "jumlah": "3 buah",
+    "nama": "cabai merah",
+    "opsional": true
+   },
+   {
+    "id": "air",
+    "jumlah": "100 ml",
+    "nama": "air hangat"
+   },
+   {
+    "id": "tusuk-sate",
+    "jumlah": "20 batang",
+    "nama": "tusuk sate, rendam air"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "2 sdm",
+    "nama": "minyak goreng"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Marinasi ayam",
+    "isi": "Campur ayam dengan kecap manis, bawang putih cincang, ketumbar, dan air jeruk nipis. Diamkan di kulkas 30 menit.",
+    "pakai": [
+     "ayam",
+     "kecap-manis",
+     "bawang-putih",
+     "ketumbar",
+     "jeruk-nipis"
+    ]
+   },
+   {
+    "judul": "Tusuk ayam",
+    "isi": "Rendam tusuk sate di air supaya tidak terbakar, lalu tusukkan empat sampai lima potong ayam per batang.",
+    "pakai": [
+     "tusuk-sate"
+    ]
+   },
+   {
+    "judul": "Buat bumbu kacang",
+    "isi": "Haluskan kacang tanah goreng, bawang merah, cabai, dan gula jawa. Encerkan dengan air hangat sampai kekentalan pas.",
+    "pakai": [
+     "kacang-tanah",
+     "bawang-merah",
+     "cabai",
+     "gula-jawa",
+     "air"
+    ]
+   },
+   {
+    "judul": "Bakar",
+    "isi": "Panaskan teflon dengan sedikit minyak. Bakar sate sambil dioles sisa marinasi, balik sampai kedua sisinya kecokelatan.",
+    "pakai": [
+     "minyak"
+    ]
+   }
+  ],
+  "saran": [
+   "Kalau tidak punya tusuk sate, goreng ayamnya lalu siram bumbu kacang.",
+   "Bumbu kacang bisa disimpan di kulkas sampai tiga hari."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "sayur-bening-bayam",
+  "judul": "Sayur Bening Bayam",
+  "ringkasan": "Satu panci, 15 menit. Cocok kalau seminggu ini belum makan sayur.",
+  "alt": "Sayur bening bayam dan jagung manis di mangkuk kaca",
+  "kategori": [
+   "sayur",
+   "berkuah"
+  ],
+  "porsi": "2 porsi",
+  "menit": 15,
+  "biaya": null,
+  "alatMasak": [
+   "Panci"
+  ],
+  "alatLain": [
+   "Pisau dan talenan",
+   "Sendok sayur"
+  ],
+  "bahan": [
+   {
+    "id": "bayam",
+    "jumlah": "1 ikat",
+    "nama": "bayam, ambil daunnya"
+   },
+   {
+    "id": "jagung",
+    "jumlah": "1 buah",
+    "nama": "jagung manis, pipil bijinya"
+   },
+   {
+    "id": "air",
+    "jumlah": "1 liter",
+    "nama": "air"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "5 butir",
+    "nama": "bawang merah, iris"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "2 siung",
+    "nama": "bawang putih, iris"
+   },
+   {
+    "id": "temu-kunci",
+    "jumlah": "2 batang",
+    "nama": "temu kunci",
+    "opsional": true
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdm",
+    "nama": "kaldu jamur bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1 sdt",
+    "nama": "gula pasir"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Cuci sayur",
+    "isi": "Cuci bersih bayam dan jagung, lalu sisihkan.",
+    "pakai": [
+     "bayam",
+     "jagung"
+    ]
+   },
+   {
+    "judul": "Rebus bumbu",
+    "isi": "Rebus air sampai mendidih. Masukkan bawang merah, bawang putih, dan temu kunci.",
+    "pakai": [
+     "air",
+     "bawang-merah",
+     "bawang-putih",
+     "temu-kunci"
+    ]
+   },
+   {
+    "judul": "Masukkan sayur",
+    "isi": "Masukkan jagung dan daun bayam. Aduk sampai semuanya terendam.",
+    "pakai": [
+     "jagung",
+     "bayam"
+    ]
+   },
+   {
+    "judul": "Bumbui",
+    "isi": "Tambahkan kaldu jamur, garam, dan gula. Masak sampai bayam dan jagungnya matang.",
+    "pakai": [
+     "kaldu",
+     "garam",
+     "gula"
+    ]
+   }
+  ],
+  "saran": [
+   "Pasangkan dengan orek tempe atau telur balado."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Sayur Bayam Bening Jagung Manis",
+    "url": "https://food.detik.com/sayur/d-8476431/resep-sayur-bayam-bening-jagung-manis-menu-5-menit-kaya-nutrisi"
+   }
+  ]
+ },
+ {
+  "slug": "bakso-sapi",
+  "judul": "Bakso Sapi Kuah",
+  "ringkasan": "Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.",
+  "alt": "Semangkuk bakso sapi dengan kuah bening, sawi, dan mie kuning",
+  "kategori": [
+   "berkuah"
+  ],
+  "porsi": "3 porsi",
+  "menit": 30,
+  "biaya": null,
+  "alatMasak": [
+   "Panci"
+  ],
+  "alatLain": [
+   "Sendok sayur",
+   "Mangkuk"
+  ],
+  "bahan": [
+   {
+    "id": "bakso",
+    "jumlah": "500 g",
+    "nama": "bakso sapi siap pakai"
+   },
+   {
+    "id": "air",
+    "jumlah": "1,5 liter",
+    "nama": "air"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "4 siung",
+    "nama": "bawang putih, geprek"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/2 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdt",
+    "nama": "kaldu sapi bubuk"
+   },
+   {
+    "id": "sawi",
+    "jumlah": "3 lembar",
+    "nama": "sawi hijau, potong"
+   },
+   {
+    "id": "mie-kuning",
+    "jumlah": "200 g",
+    "nama": "mie kuning",
+    "opsional": true
+   },
+   {
+    "id": "seledri",
+    "jumlah": "1 batang",
+    "nama": "seledri, iris"
+   },
+   {
+    "id": "bawang-goreng",
+    "jumlah": "1 sdm",
+    "nama": "bawang goreng"
+   },
+   {
+    "id": "sambal",
+    "jumlah": "2 sdm",
+    "nama": "sambal botolan",
+    "opsional": true
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Didihkan kuah",
+    "isi": "Didihkan air, masukkan bawang putih, merica, garam, dan kaldu bubuk. Rebus lima menit supaya bumbunya keluar.",
+    "pakai": [
+     "air",
+     "bawang-putih",
+     "merica",
+     "garam",
+     "kaldu"
+    ]
+   },
+   {
+    "judul": "Masukkan bakso",
+    "isi": "Masukkan bakso dan rebus sampai mengapung, tanda bagian dalamnya sudah panas.",
+    "pakai": [
+     "bakso"
+    ]
+   },
+   {
+    "judul": "Rebus sayur dan mie",
+    "isi": "Tambahkan sawi dan mie kuning. Masak dua menit, jangan terlalu lama.",
+    "pakai": [
+     "sawi",
+     "mie-kuning"
+    ]
+   },
+   {
+    "judul": "Sajikan",
+    "isi": "Tuang ke mangkuk, taburi seledri dan bawang goreng. Tambahkan sambal kalau mau pedas.",
+    "pakai": [
+     "seledri",
+     "bawang-goreng",
+     "sambal"
+    ]
+   }
+  ],
+  "saran": [
+   "Bakso yang sudah lama disimpan sebaiknya direbus terpisah dulu.",
+   "Kuah bisa lebih gurih dengan tulang sapi, tapi versi ini cukup untuk makan malam cepat."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "tumis-kangkung",
+  "judul": "Tumis Kangkung",
+  "ringkasan": "Lima belas menit, satu wajan, dan sayur hijau yang masih renyah.",
+  "alt": "Tumis kangkung hijau di piring putih dengan irisan cabai",
+  "kategori": [
+   "sayur"
+  ],
+  "porsi": "2 porsi",
+  "menit": 15,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Pisau dan talenan",
+   "Spatula"
+  ],
+  "bahan": [
+   {
+    "id": "kangkung",
+    "jumlah": "2 ikat",
+    "nama": "kangkung, petik daun dan batang muda"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "4 siung",
+    "nama": "bawang merah, iris"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih, iris"
+   },
+   {
+    "id": "cabai",
+    "jumlah": "5 buah",
+    "nama": "cabai rawit, iris",
+    "opsional": true
+   },
+   {
+    "id": "saus-tiram",
+    "jumlah": "1 sdm",
+    "nama": "saus tiram"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1/2 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1/2 sdt",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "air",
+    "jumlah": "50 ml",
+    "nama": "air"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "2 sdm",
+    "nama": "minyak goreng"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Panaskan minyak di wajan. Tumis bawang merah, bawang putih, dan cabai sampai harum, sekitar satu menit.",
+    "pakai": [
+     "minyak",
+     "bawang-merah",
+     "bawang-putih",
+     "cabai"
+    ]
+   },
+   {
+    "judul": "Masukkan kangkung",
+    "isi": "Masukkan kangkung dan air. Aduk cepat supaya semua daun terlayukan merata.",
+    "pakai": [
+     "kangkung",
+     "air"
+    ]
+   },
+   {
+    "judul": "Bumbui dan angkat",
+    "isi": "Tambahkan saus tiram, garam, dan gula. Masak dua menit lagi, lalu angkat. Kangkung yang terlalu lama dimasak jadi lembek.",
+    "pakai": [
+     "saus-tiram",
+     "garam",
+     "gula"
+    ]
+   }
+  ],
+  "saran": [
+   "Cuci kangkung dua kali, batangnya sering menyimpan pasir.",
+   "Ganti cabai rawit dengan cabai merah besar kalau tidak mau terlalu pedas."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "seblak",
+  "judul": "Seblak Kuah",
+  "ringkasan": "Kerupuk kenyal, kuah kencur, pedasnya kamu yang atur.",
+  "alt": "Seblak dengan telur dan sayuran di mangkuk merah",
+  "kategori": [
+   "berkuah",
+   "pedas"
+  ],
+  "porsi": "2 sampai 4 porsi",
+  "menit": 20,
+  "biaya": null,
+  "alatMasak": [
+   "Panci",
+   "Wajan"
+  ],
+  "alatLain": [
+   "Ulekan atau blender",
+   "Pisau dan talenan",
+   "Mangkuk untuk rendam kerupuk"
+  ],
+  "bahan": [
+   {
+    "id": "kerupuk",
+    "jumlah": "100 g",
+    "nama": "kerupuk bawang mentah",
+    "pengganti": "mi, makaroni, atau kwetiau"
+   },
+   {
+    "id": "sosis",
+    "jumlah": "3 buah",
+    "nama": "sosis, iris"
+   },
+   {
+    "id": "bakso",
+    "jumlah": "6 buah",
+    "nama": "bakso, iris"
+   },
+   {
+    "id": "telur",
+    "jumlah": "1 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "daun-bawang",
+    "jumlah": "2 batang",
+    "nama": "daun bawang, iris halus"
+   },
+   {
+    "id": "cabai-rawit",
+    "jumlah": "sesuai selera",
+    "nama": "cabai rawit merah"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "2 siung",
+    "nama": "bawang merah"
+   },
+   {
+    "id": "kencur",
+    "jumlah": "2 cm",
+    "nama": "kencur"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/4 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1/2 sdt",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "garam",
+    "jumlah": "secukupnya",
+    "nama": "garam"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "secukupnya",
+    "nama": "kaldu jamur bubuk"
+   },
+   {
+    "id": "air",
+    "jumlah": "200 ml",
+    "nama": "air"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "secukupnya",
+    "nama": "minyak untuk menumis"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Rendam kerupuk",
+    "isi": "Didihkan air di panci. Rendam kerupuk di air mendidih itu sampai kenyal, lalu tiriskan.",
+    "pakai": [
+     "kerupuk"
+    ]
+   },
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Haluskan cabai rawit, bawang putih, bawang merah, dan kencur. Tumis dengan minyak sampai matang dan harum.",
+    "pakai": [
+     "cabai-rawit",
+     "bawang-putih",
+     "bawang-merah",
+     "kencur",
+     "minyak"
+    ]
+   },
+   {
+    "judul": "Buat kuah",
+    "isi": "Masukkan bakso dan sosis, aduk rata. Tambahkan gula, merica, garam, dan kaldu jamur. Tuang 200 ml air dan masak sampai mendidih.",
+    "pakai": [
+     "bakso",
+     "sosis",
+     "gula",
+     "merica",
+     "garam",
+     "kaldu",
+     "air"
+    ]
+   },
+   {
+    "judul": "Masukkan telur dan kerupuk",
+    "isi": "Masukkan telur dan masak sebentar. Tambahkan kerupuk dan daun bawang, aduk rata, lalu cicipi.",
+    "pakai": [
+     "telur",
+     "kerupuk",
+     "daun-bawang"
+    ]
+   }
+  ],
+  "saran": [
+   "Taburi bawang goreng kalau ada."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Bumbu Seblak Kuah",
+    "url": "https://food.detik.com/mie-dan-pasta/d-6978098/5-resep-bumbu-seblak-simpel-hingga-komplit-dengan-ceker-wajib-ada-kencur"
+   }
+  ]
+ },
+ {
+  "slug": "ayam-kecap",
+  "judul": "Ayam Kecap",
+  "ringkasan": "Manis gurih, tinggal ditutup dan ditunggu sampai empuk.",
+  "alt": "Ayam kecap dengan irisan bawang di dalam wajan",
+  "kategori": [
+   "ayam"
+  ],
+  "porsi": "4 porsi",
+  "menit": 45,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan",
+   "Panci"
+  ],
+  "alatLain": [
+   "Tutup wajan",
+   "Spatula",
+   "Pisau dan talenan"
+  ],
+  "bahan": [
+   {
+    "id": "ayam",
+    "jumlah": "8 buah",
+    "nama": "paha ayam bagian bawah",
+    "pengganti": "sayap, paha atas, atau ayam utuh yang dipotong"
+   },
+   {
+    "id": "telur",
+    "jumlah": "4 butir",
+    "nama": "telur, rebus dan kupas"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "3 sdm",
+    "nama": "minyak sayur"
+   },
+   {
+    "id": "bombai",
+    "jumlah": "50 g",
+    "nama": "bawang bombai, cincang halus",
+    "pengganti": "bawang merah cincang halus"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih, cincang halus"
+   },
+   {
+    "id": "shoyu",
+    "jumlah": "100 ml",
+    "nama": "kecap Jepang (shoyu)"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "2 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "saus-tiram",
+    "jumlah": "2 sdm",
+    "nama": "saus tiram"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "2 sdm",
+    "nama": "kaldu jamur bubuk"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/2 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "air",
+    "jumlah": "200 ml",
+    "nama": "air"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Siapkan ayam dan telur",
+    "isi": "Rebus telur di panci, lalu kupas. Cuci ayam, kerat dagingnya supaya bumbu masuk, lalu tiriskan.",
+    "pakai": [
+     "telur",
+     "ayam"
+    ]
+   },
+   {
+    "judul": "Tumis bawang",
+    "isi": "Panaskan minyak di wajan. Tumis bawang bombai dan bawang putih sampai layu dan harum.",
+    "pakai": [
+     "minyak",
+     "bombai",
+     "bawang-putih"
+    ]
+   },
+   {
+    "judul": "Masukkan ayam dan bumbu",
+    "isi": "Masukkan ayam dan aduk sampai warnanya pucat. Tambahkan telur rebus, kecap Jepang, kecap manis, saus tiram, kaldu jamur, merica, garam, dan air.",
+    "pakai": [
+     "ayam",
+     "telur",
+     "shoyu",
+     "kecap-manis",
+     "saus-tiram",
+     "kaldu",
+     "merica",
+     "garam",
+     "air"
+    ]
+   },
+   {
+    "judul": "Masak sampai empuk",
+    "isi": "Tutup wajan. Masak dengan api kecil sampai ayamnya empuk dan kuahnya menyusut.",
+    "pakai": []
+   }
+  ],
+  "saran": [
+   "Enak dimakan dengan nasi hangat."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Ayam Kecap Sederhana",
+    "url": "https://food.detik.com/ayam/d-7009021/resep-ayam-kecap-sederhana-yang-manis-gurih-cocok-untuk-lauk-bekal"
+   }
+  ]
+ },
+ {
+  "slug": "tempe-mendoan",
+  "judul": "Tempe Mendoan",
+  "ringkasan": "Tempe tipis berbalut adonan tepung, digoreng setengah matang.",
+  "alt": "Tempe mendoan berbalut tepung goreng dengan sambal kecap",
+  "kategori": [
+   "telur-tahu-tempe",
+   "camilan"
+  ],
+  "porsi": "3 porsi",
+  "menit": 25,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Mangkuk adonan",
+   "Spatula",
+   "Tisu dapur"
+  ],
+  "bahan": [
+   {
+    "id": "tempe",
+    "jumlah": "1 papan",
+    "nama": "tempe, iris tipis 1 cm"
+   },
+   {
+    "id": "tepung-terigu",
+    "jumlah": "100 g",
+    "nama": "tepung terigu"
+   },
+   {
+    "id": "tepung-beras",
+    "jumlah": "50 g",
+    "nama": "tepung beras"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "2 siung",
+    "nama": "bawang putih, haluskan"
+   },
+   {
+    "id": "ketumbar",
+    "jumlah": "1 sdt",
+    "nama": "ketumbar bubuk"
+   },
+   {
+    "id": "kunyit",
+    "jumlah": "1 cm",
+    "nama": "kunyit, haluskan"
+   },
+   {
+    "id": "daun-bawang",
+    "jumlah": "1 batang",
+    "nama": "daun bawang, iris halus"
+   },
+   {
+    "id": "air",
+    "jumlah": "200 ml",
+    "nama": "air"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "200 ml",
+    "nama": "minyak goreng"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "3 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "cabai",
+    "jumlah": "3 buah",
+    "nama": "cabai rawit, iris",
+    "opsional": true
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Campur adonan",
+    "isi": "Campur tepung terigu, tepung beras, bawang putih, ketumbar, kunyit, daun bawang, garam, dan air. Aduk sampai tidak bergerindil.",
+    "pakai": [
+     "tepung-terigu",
+     "tepung-beras",
+     "bawang-putih",
+     "ketumbar",
+     "kunyit",
+     "daun-bawang",
+     "garam",
+     "air"
+    ]
+   },
+   {
+    "judul": "Celup tempe",
+    "isi": "Masukkan irisan tempe ke adonan, pastikan seluruh permukaannya terlapisi.",
+    "pakai": [
+     "tempe"
+    ]
+   },
+   {
+    "judul": "Goreng",
+    "isi": "Panaskan minyak. Goreng tempe dengan api sedang sekitar dua menit per sisi, cukup sampai adonannya matang. Tiriskan.",
+    "pakai": [
+     "minyak"
+    ]
+   },
+   {
+    "judul": "Sambal kecap",
+    "isi": "Campur kecap manis dengan irisan cabai rawit. Sajikan bersama mendoan hangat.",
+    "pakai": [
+     "kecap-manis",
+     "cabai"
+    ]
+   }
+  ],
+  "saran": [
+   "Mendoan aslinya setengah matang, adonannya masih basah di tengah. Kalau tidak suka, goreng lebih lama.",
+   "Tempe yang baru dibeli lebih mudah diiris tipis."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "bubur-ayam",
+  "judul": "Bubur Ayam",
+  "ringkasan": "Beras dan air rebus lama, sisanya tinggal topping.",
+  "alt": "Bubur ayam putih dengan suwiran ayam, daun bawang, dan kerupuk",
+  "kategori": [
+   "nasi"
+  ],
+  "porsi": "3 porsi",
+  "menit": 50,
+  "biaya": null,
+  "alatMasak": [
+   "Panci"
+  ],
+  "alatLain": [
+   "Sendok kayu",
+   "Mangkuk",
+   "Pisau dan talenan"
+  ],
+  "bahan": [
+   {
+    "id": "beras",
+    "jumlah": "200 g",
+    "nama": "beras, cuci bersih"
+   },
+   {
+    "id": "air",
+    "jumlah": "1,5 liter",
+    "nama": "air"
+   },
+   {
+    "id": "ayam",
+    "jumlah": "250 g",
+    "nama": "daging ayam"
+   },
+   {
+    "id": "jahe",
+    "jumlah": "2 cm",
+    "nama": "jahe, geprek"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "3 siung",
+    "nama": "bawang putih, cincang"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdt",
+    "nama": "kaldu jamur bubuk"
+   },
+   {
+    "id": "daun-bawang",
+    "jumlah": "1 batang",
+    "nama": "daun bawang, iris"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "2 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "kerupuk",
+    "jumlah": "secukupnya",
+    "nama": "kerupuk",
+    "opsional": true
+   },
+   {
+    "id": "bawang-goreng",
+    "jumlah": "1 sdm",
+    "nama": "bawang goreng",
+    "opsional": true
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Rebus ayam",
+    "isi": "Rebus ayam dengan air dan jahe sampai matang, sekitar 20 menit. Angkat ayamnya, simpan kaldunya, lalu suwir dagingnya.",
+    "pakai": [
+     "ayam",
+     "air",
+     "jahe"
+    ]
+   },
+   {
+    "judul": "Masak beras",
+    "isi": "Masukkan beras ke dalam kaldu. Masak dengan api kecil sambil sesekali diaduk sampai menjadi bubur, sekitar 25 menit.",
+    "pakai": [
+     "beras"
+    ]
+   },
+   {
+    "judul": "Bumbui",
+    "isi": "Tambahkan bawang putih, garam, dan kaldu bubuk. Aduk rata dan cicipi.",
+    "pakai": [
+     "bawang-putih",
+     "garam",
+     "kaldu"
+    ]
+   },
+   {
+    "judul": "Sajikan",
+    "isi": "Tuang bubur ke mangkuk, beri suwiran ayam, daun bawang, bawang goreng, kecap manis, dan kerupuk.",
+    "pakai": [
+     "daun-bawang",
+     "bawang-goreng",
+     "kecap-manis",
+     "kerupuk"
+    ]
+   }
+  ],
+  "saran": [
+   "Aduk bubur lebih sering di menit-menit terakhir supaya tidak gosong di dasar panci.",
+   "Bubur yang terlalu kental bisa diencerkan dengan air panas."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "rawon-sapi",
+  "judul": "Rawon Sapi",
+  "ringkasan": "Kuah hitam dari kluwek, daging empuk, dimasak sekali untuk dua hari.",
+  "alt": "Rawon daging sapi kuah hitam dengan tauge pendek",
+  "kategori": [
+   "berkuah"
+  ],
+  "porsi": "4 porsi",
+  "menit": 90,
+  "biaya": null,
+  "alatMasak": [
+   "Panci",
+   "Wajan"
+  ],
+  "alatLain": [
+   "Blender atau ulekan",
+   "Pisau dan talenan",
+   "Mangkuk"
+  ],
+  "bahan": [
+   {
+    "id": "daging-sapi",
+    "jumlah": "500 g",
+    "nama": "daging sapi, potong 3 cm"
+   },
+   {
+    "id": "air",
+    "jumlah": "2 liter",
+    "nama": "air"
+   },
+   {
+    "id": "kluwek",
+    "jumlah": "3 butir",
+    "nama": "kluwek, pecah dan ambil isinya"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "8 siung",
+    "nama": "bawang merah"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "4 siung",
+    "nama": "bawang putih"
+   },
+   {
+    "id": "kemiri",
+    "jumlah": "3 butir",
+    "nama": "kemiri, sangrai"
+   },
+   {
+    "id": "ketumbar",
+    "jumlah": "1 sdt",
+    "nama": "ketumbar bubuk"
+   },
+   {
+    "id": "kunyit",
+    "jumlah": "1 cm",
+    "nama": "kunyit"
+   },
+   {
+    "id": "jahe",
+    "jumlah": "1 cm",
+    "nama": "jahe"
+   },
+   {
+    "id": "serai",
+    "jumlah": "1 batang",
+    "nama": "serai, geprek"
+   },
+   {
+    "id": "daun-jeruk",
+    "jumlah": "3 lembar",
+    "nama": "daun jeruk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "gula",
+    "jumlah": "1/2 sdt",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "tauge",
+    "jumlah": "100 g",
+    "nama": "tauge pendek, seduh air panas"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "3 sdm",
+    "nama": "minyak goreng"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Rebus daging",
+    "isi": "Rebus daging di air mendidih, buang busanya. Masak dengan api kecil sampai empuk, sekitar 60 menit.",
+    "pakai": [
+     "daging-sapi",
+     "air"
+    ]
+   },
+   {
+    "judul": "Siapkan kluwek",
+    "isi": "Pecah kluwek, ambil isinya, lalu rendam di air panas lima menit. Haluskan bersama bawang merah, bawang putih, kemiri, ketumbar, kunyit, dan jahe.",
+    "pakai": [
+     "kluwek",
+     "bawang-merah",
+     "bawang-putih",
+     "kemiri",
+     "ketumbar",
+     "kunyit",
+     "jahe"
+    ]
+   },
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Tumis bumbu halus dengan serai dan daun jeruk sampai harum dan warnanya menggelap.",
+    "pakai": [
+     "minyak",
+     "serai",
+     "daun-jeruk"
+    ]
+   },
+   {
+    "judul": "Masak bersama daging",
+    "isi": "Masukkan tumisan ke rebusan daging. Bumbui garam dan gula, masak 20 menit lagi supaya kuahnya menyatu.",
+    "pakai": [
+     "garam",
+     "gula"
+    ]
+   },
+   {
+    "judul": "Sajikan",
+    "isi": "Sajikan panas dengan tauge pendek dan nasi putih.",
+    "pakai": [
+     "tauge"
+    ]
+   }
+  ],
+  "saran": [
+   "Isi kluwek yang bagus berwarna hitam pekat dan tidak pahit.",
+   "Rawon lebih enak besok harinya, kuahnya makin pekat."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "tahu-telur",
+  "judul": "Tahu Telur Saus Kecap",
+  "ringkasan": "Tahu dan telur digoreng kering, disiram kecap pedas.",
+  "alt": "Tahu telur dengan tauge dan kerupuk di piring",
+  "kategori": [
+   "telur-tahu-tempe",
+   "pedas"
+  ],
+  "porsi": "4 porsi",
+  "menit": 30,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Mangkuk",
+   "Spatula",
+   "Ulekan"
+  ],
+  "bahan": [
+   {
+    "id": "telur",
+    "jumlah": "5 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/2 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1 sdt",
+    "nama": "kaldu bubuk"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1 sdt",
+    "nama": "garam"
+   },
+   {
+    "id": "tahu",
+    "jumlah": "1 buah kecil",
+    "nama": "tahu putih, cincang kasar"
+   },
+   {
+    "id": "daun-bawang",
+    "jumlah": "2 batang",
+    "nama": "daun bawang, iris kasar"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "secukupnya",
+    "nama": "minyak goreng, yang banyak"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "100 ml",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "air",
+    "jumlah": "5 sdm",
+    "nama": "air matang"
+   },
+   {
+    "id": "cabai-rawit",
+    "jumlah": "10 buah",
+    "nama": "cabai rawit, haluskan"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "2 siung",
+    "nama": "bawang putih, haluskan"
+   },
+   {
+    "id": "jeruk-nipis",
+    "jumlah": "1 sdm",
+    "nama": "air jeruk nipis"
+   },
+   {
+    "id": "tauge",
+    "jumlah": "secukupnya",
+    "nama": "tauge, seduh air panas lalu tiriskan",
+    "opsional": true
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Aduk saus kecap",
+    "isi": "Campur kecap manis, air matang, cabai rawit, bawang putih, dan air jeruk nipis. Sisihkan.",
+    "pakai": [
+     "kecap-manis",
+     "air",
+     "cabai-rawit",
+     "bawang-putih",
+     "jeruk-nipis"
+    ]
+   },
+   {
+    "judul": "Kocok telur",
+    "isi": "Kocok telur dengan merica, kaldu bubuk, dan garam sampai berbuih. Masukkan tahu dan daun bawang, aduk rata.",
+    "pakai": [
+     "telur",
+     "merica",
+     "kaldu",
+     "garam",
+     "tahu",
+     "daun-bawang"
+    ]
+   },
+   {
+    "judul": "Goreng",
+    "isi": "Panaskan minyak dengan api sedang. Tuang adonan, masak sampai pinggir dan tengahnya keriting, lalu balik. Goreng sampai benar-benar kering.",
+    "pakai": [
+     "minyak"
+    ]
+   },
+   {
+    "judul": "Sajikan",
+    "isi": "Angkat dan tiriskan. Tambahkan tauge, lalu siram dengan saus kecap.",
+    "pakai": [
+     "tauge"
+    ]
+   }
+  ],
+  "saran": [
+   "Kurangi cabainya kalau tidak kuat pedas."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Omelet Tahu Krispi",
+    "url": "https://food.detik.com/tahu-dan-tempe/d-7418635/3-resep-tahu-telur-yang-murah-meriah-dan-gampang-dibuat"
+   }
+  ]
+ },
+ {
+  "slug": "nasi-gila",
+  "judul": "Nasi Gila",
+  "ringkasan": "Sosis, bakso, dan telur dioseng jadi satu di atas nasi hangat.",
+  "alt": "Nasi gila dengan taburan bawang goreng di mangkuk putih",
+  "kategori": [
+   "nasi",
+   "pedas"
+  ],
+  "porsi": "5 porsi",
+  "menit": 20,
+  "biaya": null,
+  "alatMasak": [
+   "Wajan"
+  ],
+  "alatLain": [
+   "Ulekan atau blender",
+   "Spatula",
+   "Pisau dan talenan"
+  ],
+  "bahan": [
+   {
+    "id": "bawang-putih",
+    "jumlah": "5 siung",
+    "nama": "bawang putih"
+   },
+   {
+    "id": "bawang-merah",
+    "jumlah": "6 siung",
+    "nama": "bawang merah"
+   },
+   {
+    "id": "kemiri",
+    "jumlah": "2 butir",
+    "nama": "kemiri, geprek"
+   },
+   {
+    "id": "terasi",
+    "jumlah": "4 g",
+    "nama": "terasi, bakar",
+    "opsional": true
+   },
+   {
+    "id": "lada",
+    "jumlah": "1 sdt",
+    "nama": "lada putih butir"
+   },
+   {
+    "id": "minyak",
+    "jumlah": "80 ml",
+    "nama": "minyak goreng"
+   },
+   {
+    "id": "sosis",
+    "jumlah": "200 g",
+    "nama": "sosis, iris tipis",
+    "pengganti": "daging ayam suwir"
+   },
+   {
+    "id": "bakso",
+    "jumlah": "200 g",
+    "nama": "bakso sapi, iris tipis",
+    "pengganti": "udang atau otak-otak"
+   },
+   {
+    "id": "kecap-ikan",
+    "jumlah": "2 sdt",
+    "nama": "kecap ikan"
+   },
+   {
+    "id": "telur",
+    "jumlah": "6 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "saus-sambal",
+    "jumlah": "2 sampai 3 sdm",
+    "nama": "saus sambal bawang"
+   },
+   {
+    "id": "saus-tiram",
+    "jumlah": "1 1/2 sdm",
+    "nama": "saus tiram"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "2 1/2 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "air",
+    "jumlah": "2 sampai 3 sdm",
+    "nama": "air"
+   },
+   {
+    "id": "kaldu",
+    "jumlah": "1/2 sdt",
+    "nama": "kaldu bubuk"
+   },
+   {
+    "id": "gula",
+    "jumlah": "2 sdt",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "margarin",
+    "jumlah": "1 sdm",
+    "nama": "margarin"
+   },
+   {
+    "id": "nasi",
+    "jumlah": "5 piring",
+    "nama": "nasi putih hangat"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Tumis bumbu",
+    "isi": "Haluskan bawang putih, bawang merah, kemiri, terasi, dan lada bersama minyak. Tumis sampai matang dan wangi.",
+    "pakai": [
+     "bawang-putih",
+     "bawang-merah",
+     "kemiri",
+     "terasi",
+     "lada",
+     "minyak"
+    ]
+   },
+   {
+    "judul": "Masukkan sosis dan bakso",
+    "isi": "Masukkan sosis, bakso, dan kecap ikan. Aduk rata.",
+    "pakai": [
+     "sosis",
+     "bakso",
+     "kecap-ikan"
+    ]
+   },
+   {
+    "judul": "Orak-arik telur",
+    "isi": "Masukkan telur dan orak-arik. Tambahkan saus sambal, saus tiram, dan kecap manis.",
+    "pakai": [
+     "telur",
+     "saus-sambal",
+     "saus-tiram",
+     "kecap-manis"
+    ]
+   },
+   {
+    "judul": "Bumbui dan sajikan",
+    "isi": "Tuang air, lalu masukkan kaldu bubuk dan gula. Aduk rata, tambahkan margarin, dan sajikan di atas nasi hangat.",
+    "pakai": [
+     "air",
+     "kaldu",
+     "gula",
+     "margarin",
+     "nasi"
+    ]
+   }
+  ],
+  "saran": [
+   "Tambahkan kol atau sawi hijau supaya ada sayurnya."
+  ],
+  "sumber": [
+   {
+    "nama": "detikFood, Resep Nasi Gila ala Devina Hermawan",
+    "url": "https://food.detik.com/nasi/d-7965820/resep-nasi-gila-ala-devina-hermawan-yang-sedap-dan-praktis"
+   }
+  ]
+ },
+ {
+  "slug": "martabak-manis",
+  "judul": "Martabak Manis",
+  "ringkasan": "Adonan ragi didiamkan satu jam, lalu dimasak di teflon.",
+  "alt": "Potongan martabak manis dengan taburan cokelat meses dan keju",
+  "kategori": [
+   "camilan"
+  ],
+  "porsi": "6 potong",
+  "menit": 60,
+  "tunggu": 60,
+  "biaya": null,
+  "alatMasak": [
+   "Teflon"
+  ],
+  "alatLain": [
+   "Mangkuk besar",
+   "Kocokan telur",
+   "Tutup teflon",
+   "Spatula"
+  ],
+  "bahan": [
+   {
+    "id": "tepung-terigu",
+    "jumlah": "250 g",
+    "nama": "tepung terigu protein sedang"
+   },
+   {
+    "id": "gula-pasir",
+    "jumlah": "3 sdm",
+    "nama": "gula pasir"
+   },
+   {
+    "id": "ragi",
+    "jumlah": "1 sdt",
+    "nama": "ragi instan"
+   },
+   {
+    "id": "air",
+    "jumlah": "350 ml",
+    "nama": "air hangat"
+   },
+   {
+    "id": "telur",
+    "jumlah": "1 butir",
+    "nama": "telur"
+   },
+   {
+    "id": "soda-kue",
+    "jumlah": "1/2 sdt",
+    "nama": "soda kue"
+   },
+   {
+    "id": "margarin",
+    "jumlah": "2 sdm",
+    "nama": "margarin"
+   },
+   {
+    "id": "cokelat-meses",
+    "jumlah": "100 g",
+    "nama": "cokelat meses"
+   },
+   {
+    "id": "kental-manis",
+    "jumlah": "3 sdm",
+    "nama": "susu kental manis"
+   },
+   {
+    "id": "keju",
+    "jumlah": "50 g",
+    "nama": "keju cheddar, parut",
+    "opsional": true
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Campur adonan",
+    "isi": "Campur tepung terigu, gula pasir, ragi, dan air hangat. Aduk rata, lalu masukkan telur dan soda kue. Diamkan 60 menit sampai berbuih.",
+    "pakai": [
+     "tepung-terigu",
+     "gula-pasir",
+     "ragi",
+     "air",
+     "telur",
+     "soda-kue"
+    ]
+   },
+   {
+    "judul": "Panaskan teflon",
+    "isi": "Panaskan teflon dengan api kecil dan olesi margarin tipis-tipis.",
+    "pakai": [
+     "margarin"
+    ]
+   },
+   {
+    "judul": "Masak adonan",
+    "isi": "Tuang adonan setinggi 1 cm. Tutup teflon dan masak sampai permukaannya berlubang dan bagian bawah kecokelatan.",
+    "pakai": []
+   },
+   {
+    "judul": "Beri isian",
+    "isi": "Taburi cokelat meses dan keju, tuang kental manis, lalu lipat menjadi dua. Olesi permukaannya dengan margarin.",
+    "pakai": [
+     "cokelat-meses",
+     "keju",
+     "kental-manis",
+     "margarin"
+    ]
+   }
+  ],
+  "saran": [
+   "Adonan harus didiamkan minimal satu jam, kalau tidak martabaknya tidak berpori.",
+   "Api kecil saja supaya bagian tengahnya matang tanpa gosong."
+  ],
+  "sumber": [
+   {
+    "nama": "Rancangan resep kelompok kami"
+   }
+  ]
+ },
+ {
+  "slug": "ayam-bakar-madu",
+  "judul": "Ayam Bakar Madu",
+  "ringkasan": "Ayam bakar tanpa arang. Cukup teflon dan bumbu oles.",
+  "alt": "Ayam bakar dengan bumbu kecokelatan di piring",
+  "kategori": [
+   "ayam"
+  ],
+  "porsi": "8 potong",
+  "menit": 90,
+  "biaya": null,
+  "alatMasak": [
+   "Teflon"
+  ],
+  "alatLain": [
+   "Spatula",
+   "Kuas atau sendok untuk mengoles",
+   "Pisau dan talenan"
+  ],
+  "bahan": [
+   {
+    "id": "ayam",
+    "jumlah": "1 ekor",
+    "nama": "ayam, potong 8 bagian"
+   },
+   {
+    "id": "bawang-putih",
+    "jumlah": "5 siung",
+    "nama": "bawang putih, haluskan"
+   },
+   {
+    "id": "jahe",
+    "jumlah": "2 cm",
+    "nama": "jahe, memarkan"
+   },
+   {
+    "id": "margarin",
+    "jumlah": "2 sdm",
+    "nama": "margarin"
+   },
+   {
+    "id": "saus-tomat",
+    "jumlah": "1 sdm",
+    "nama": "saus tomat"
+   },
+   {
+    "id": "saus-tiram",
+    "jumlah": "3 sdm",
+    "nama": "saus tiram"
+   },
+   {
+    "id": "kecap-manis",
+    "jumlah": "1 sdm",
+    "nama": "kecap manis"
+   },
+   {
+    "id": "madu",
+    "jumlah": "3 sdm",
+    "nama": "madu"
+   },
+   {
+    "id": "garam",
+    "jumlah": "1/2 sdm",
+    "nama": "garam"
+   },
+   {
+    "id": "merica",
+    "jumlah": "1/4 sdt",
+    "nama": "merica bubuk"
+   },
+   {
+    "id": "air",
+    "jumlah": "300 ml",
+    "nama": "air"
+   }
+  ],
+  "langkah": [
+   {
+    "judul": "Tumis ayam",
+    "isi": "Lelehkan margarin di teflon. Tumis bawang putih dan jahe sampai harum. Masukkan ayam dan aduk sampai warnanya berubah.",
+    "pakai": [
+     "margarin",
+     "bawang-putih",
+     "jahe",
+     "ayam"
+    ]
+   },
+   {
+    "judul": "Tambahkan saus",
+    "isi": "Masukkan saus tomat, saus tiram, kecap manis, dan madu. Aduk dengan api kecil.",
+    "pakai": [
+     "saus-tomat",
+     "saus-tiram",
+     "kecap-manis",
+     "madu"
+    ]
+   },
+   {
+    "judul": "Masak sampai matang",
+    "isi": "Masukkan garam, merica, dan air. Masak sampai ayamnya matang. Pindahkan sisa bumbunya ke mangkuk.",
+    "pakai": [
+     "garam",
+     "merica",
+     "air"
+    ]
+   },
+   {
+    "judul": "Bakar di teflon",
+    "isi": "Panggang ayam di teflon sambil diolesi sisa bumbu sampai permukaannya kecokelatan.",
+    "pakai": [
+     "ayam"
+    ]
+   }
+  ],
+  "saran": [
+   "Enak dimakan dengan sambal dan lalapan."
+  ],
+  "sumber": [
+   {
+    "nama": "Kompas.com, Resep Ayam Bakar Madu Simple",
+    "url": "https://www.kompas.com/food/read/2022/08/31/180400575/resep-ayam-bakar-madu-simple-lauk-manis-gurih-untuk-makan-malam"
+   },
+   {
+    "nama": "Kompas.com, Resep Ayam Bakar Teflon",
+    "url": "https://www.kompas.com/food/read/2021/05/28/101700075/resep-ayam-bakar-teflon-pakai-bumbu-sederhana"
+   }
+  ]
+ }
+]

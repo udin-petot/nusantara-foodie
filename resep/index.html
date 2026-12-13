@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semua Resep | Nusantara Foodie</title>
+<meta name="description" content="19 resep Indonesia dengan takaran jelas, alat seadanya, dan langkah yang bisa diikuti sambil tangan basah.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nusantara Foodie">
+<meta property="og:title" content="Semua Resep | Nusantara Foodie">
+<meta property="og:description" content="19 resep Indonesia dengan takaran jelas, alat seadanya, dan langkah yang bisa diikuti sambil tangan basah.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="../aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="../aset/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../aset/css/font.css">
+<link rel="stylesheet" href="../aset/css/gaya.css">
+</head>
+<body class="">
+<a class="lewati" href="#isi">Langsung ke isi</a>
+
+<header class="kepala">
+  <div class="isi">
+    <div class="nav">
+      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+      <nav class="nav__tautan" aria-label="Menu utama"><a href="../index.html">Beranda</a><a href="../resep/index.html" aria-current="page">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html">Tentang</a></nav>
+      <div class="nav__aksi">
+        <a class="nav__hati" href="../favorit/index.html" data-ada="false" aria-label="Resep favorit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav__hitung" data-hitung-favorit></span>
+        </a>
+        <a class="tombol nav__masuk" href="../masuk/index.html">Masuk</a>
+        <button class="nav__buka" type="button" data-buka-menu aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <nav id="menu-hp" class="nav__hp" data-menu-hp data-buka="false" aria-label="Menu ponsel"><a href="../index.html">Beranda</a><a href="../resep/index.html" aria-current="page">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html">Tentang</a><a href="../masuk/index.html">Masuk</a><a href="../favorit/index.html">Favorit</a></nav>
+  </div>
+</header>
+
+<main id="isi">
+
+<div class="isi">
+  <div class="kepala-halaman">
+    <h1>Semua Resep</h1>
+    <p class="kepala-halaman__ket">Cari nama masakan, atau bahan yang kebetulan ada di kulkas kosanmu.</p>
+    <form class="pencarian" role="search" action="../resep/index.html" method="get">
+      <label class="sr-only" for="cari-resep">Cari resep atau bahan</label>
+      <input id="cari-resep" type="search" name="cari" data-cari placeholder="Contoh: telur, tempe, kecap" autocomplete="off">
+      <button class="tombol" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Cari</button>
+    </form>
+    <div class="saringan" role="group" aria-label="Saringan resep"><a class="saring" href="#" data-chip="semua" data-nilai="" aria-pressed="true">Semua</a><a class="saring" href="../kategori/ayam/index.html" data-chip="kategori" data-nilai="ayam" aria-pressed="false">Ayam</a><a class="saring" href="../kategori/telur-tahu-tempe/index.html" data-chip="kategori" data-nilai="telur-tahu-tempe" aria-pressed="false">Telur, tahu, tempe</a><a class="saring" href="../kategori/nasi/index.html" data-chip="kategori" data-nilai="nasi" aria-pressed="false">Nasi &amp; mie</a><a class="saring" href="../kategori/sayur/index.html" data-chip="kategori" data-nilai="sayur" aria-pressed="false">Sayur</a><a class="saring" href="../kategori/berkuah/index.html" data-chip="kategori" data-nilai="berkuah" aria-pressed="false">Berkuah</a><a class="saring" href="../kategori/camilan/index.html" data-chip="kategori" data-nilai="camilan" aria-pressed="false">Camilan</a><a class="saring" href="../kategori/pedas/index.html" data-chip="kategori" data-nilai="pedas" aria-pressed="false">Pedas</a><a class="saring" href="#" data-chip="cepat" data-nilai="" aria-pressed="false">Maks 30 menit</a><a class="saring" href="#" data-chip="alat" data-nilai="" aria-pressed="false">Cukup 1 alat masak</a></div>
+  </div>
+
+  <div class="hasil-baris">
+    <p role="status" data-status>19 resep</p>
+    <a class="tautan" href="../resep/index.html" data-hapus-saring hidden>Hapus pencarian</a>
+  </div>
+
+  <div data-saring>
+    <ul class="grid-resep">
+      <li><article class="kartu" data-kartu data-kategori="nasi" data-menit="30" data-alat="1" data-cari-teks="Nasi Goreng Telur Nasi sisa semalam, dua butir telur, satu wajan. margarin atau mentega bawang putih, cincang halus bawang bombai, cincang halus daun bawang, iris kasar daging asap, potong kecil wortel, potong kecil telur nasi putih dingin kaldu jamur bubuk kecap asin saus tiram merica bubuk garam Nasi &amp; mie">
+  <div class="kartu__foto">
+    <img src="../aset/img/nasi-goreng-telur-kecil.webp" srcset="../aset/img/nasi-goreng-telur-kecil.webp 600w, ../aset/img/nasi-goreng-telur.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="nasi-goreng-telur" data-label="Nasi Goreng Telur" aria-pressed="false" aria-label="Simpan Nasi Goreng Telur ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/nasi-goreng-telur/index.html">Nasi Goreng Telur</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Nasi &amp; mie</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="ayam" data-menit="30" data-alat="1" data-cari-teks="Ayam Goreng Bawang Putih Renyah di luar, wangi bawang. Bumbunya cukup diaduk, tidak perlu diungkep. ayam, potong-potong jeruk nipis, ambil airnya bawang putih, cincang bawang putih bubuk merica bubuk garam kaldu bubuk air tepung tapioka bawang putih utuh, geprek minyak goreng, sampai ayam terendam Ayam">
+  <div class="kartu__foto">
+    <img src="../aset/img/ayam-goreng-bawang-putih-kecil.webp" srcset="../aset/img/ayam-goreng-bawang-putih-kecil.webp 600w, ../aset/img/ayam-goreng-bawang-putih.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Ayam goreng di piring hitam dengan selada, timun, dan sambal" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="ayam-goreng-bawang-putih" data-label="Ayam Goreng Bawang Putih" aria-pressed="false" aria-label="Simpan Ayam Goreng Bawang Putih ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/ayam-goreng-bawang-putih/index.html">Ayam Goreng Bawang Putih</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Ayam</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="berkuah" data-menit="60" data-alat="0" data-cari-teks="Soto Ayam Kuah kuning dari kunyit dan kemiri, disiram ke kol dan tauge. ayam, potong menjadi empat air bawang merah bawang putih kunyit kemiri, sangrai serai, geprek daun jeruk kol, iris halus tauge, seduh air panas telur, rebus jeruk nipis, potong garam gula pasir minyak goreng Berkuah">
+  <div class="kartu__foto">
+    <img src="../aset/img/soto-ayam-kecil.webp" srcset="../aset/img/soto-ayam-kecil.webp 600w, ../aset/img/soto-ayam.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Soto ayam kuah kuning dengan kol, tauge, dan telur rebus" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="soto-ayam" data-label="Soto Ayam" aria-pressed="false" aria-label="Simpan Soto Ayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/soto-ayam/index.html">Soto Ayam</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Berkuah</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="telur-tahu-tempe pedas" data-menit="45" data-alat="0" data-cari-teks="Telur Balado Lauk pedas dari enam butir telur, cukup untuk beberapa kali makan. telur minyak goreng cabai merah keriting cabai rawit merah bawang merah bawang putih garam gula pasir daun jeruk kaldu bubuk jeruk nipis, ambil airnya Telur, tahu, tempe Pedas">
+  <div class="kartu__foto">
+    <img src="../aset/img/telur-balado-kecil.webp" srcset="../aset/img/telur-balado-kecil.webp 600w, ../aset/img/telur-balado.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Telur rebus berlumur sambal balado merah di mangkuk putih" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="telur-balado" data-label="Telur Balado" aria-pressed="false" aria-label="Simpan Telur Balado ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/telur-balado/index.html">Telur Balado</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Telur, tahu, tempe</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="nasi" data-menit="25" data-alat="1" data-cari-teks="Mie Goreng Jawa Mie telur, telur ayam, dan sayur sisa kulkas dalam satu wajan. mie telur kering air untuk merebus bawang putih, cincang bawang merah, cincang telur sawi hijau, potong kol, iris kecap manis saus tiram merica bubuk garam minyak goreng Nasi &amp; mie">
+  <div class="kartu__foto">
+    <img src="../aset/img/mie-goreng-kecil.webp" srcset="../aset/img/mie-goreng-kecil.webp 600w, ../aset/img/mie-goreng.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Mie goreng kecokelatan dengan sayuran dan telur di piring" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="mie-goreng" data-label="Mie Goreng Jawa" aria-pressed="false" aria-label="Simpan Mie Goreng Jawa ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/mie-goreng/index.html">Mie Goreng Jawa</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>25 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Nasi &amp; mie</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="telur-tahu-tempe" data-menit="30" data-alat="1" data-cari-teks="Orek Tempe Basah Tempe manis gurih satu wajan, lauk andalan tanggal tua. tempe, potong dadu minyak untuk menggoreng tempe minyak untuk menumis bawang putih, iris tipis lengkuas, memarkan daun salam cabai hijau keriting, iris serong kecap manis gula garam kaldu bubuk air Telur, tahu, tempe">
+  <div class="kartu__foto">
+    <img src="../aset/img/orek-tempe-kecil.webp" srcset="../aset/img/orek-tempe-kecil.webp 600w, ../aset/img/orek-tempe.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Potongan orek tempe kecokelatan dengan irisan cabai di piring putih" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="orek-tempe" data-label="Orek Tempe Basah" aria-pressed="false" aria-label="Simpan Orek Tempe Basah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/orek-tempe/index.html">Orek Tempe Basah</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Telur, tahu, tempe</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="ayam" data-menit="45" data-alat="1" data-cari-teks="Sate Ayam Bumbu Kacang Marinasi kecap, bakar di teflon, bumbu kacang dari kacang goreng. daging ayam, potong dadu 2 cm kecap manis bawang putih bawang merah ketumbar bubuk gula jawa, sisir jeruk nipis, ambil airnya kacang tanah, goreng cabai merah air hangat tusuk sate, rendam air minyak goreng Ayam">
+  <div class="kartu__foto">
+    <img src="../aset/img/sate-ayam-kecil.webp" srcset="../aset/img/sate-ayam-kecil.webp 600w, ../aset/img/sate-ayam.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Tusuk sate ayam bakar dengan saus kacang dan irisan bawang" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="sate-ayam" data-label="Sate Ayam Bumbu Kacang" aria-pressed="false" aria-label="Simpan Sate Ayam Bumbu Kacang ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/sate-ayam/index.html">Sate Ayam Bumbu Kacang</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Ayam</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="sayur berkuah" data-menit="15" data-alat="1" data-cari-teks="Sayur Bening Bayam Satu panci, 15 menit. Cocok kalau seminggu ini belum makan sayur. bayam, ambil daunnya jagung manis, pipil bijinya air bawang merah, iris bawang putih, iris temu kunci kaldu jamur bubuk garam gula pasir Sayur Berkuah">
+  <div class="kartu__foto">
+    <img src="../aset/img/sayur-bening-bayam-kecil.webp" srcset="../aset/img/sayur-bening-bayam-kecil.webp 600w, ../aset/img/sayur-bening-bayam.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Sayur bening bayam dan jagung manis di mangkuk kaca" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="sayur-bening-bayam" data-label="Sayur Bening Bayam" aria-pressed="false" aria-label="Simpan Sayur Bening Bayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/sayur-bening-bayam/index.html">Sayur Bening Bayam</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Sayur</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="berkuah" data-menit="30" data-alat="1" data-cari-teks="Bakso Sapi Kuah Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie. bakso sapi siap pakai air bawang putih, geprek merica bubuk garam kaldu sapi bubuk sawi hijau, potong mie kuning seledri, iris bawang goreng sambal botolan Berkuah">
+  <div class="kartu__foto">
+    <img src="../aset/img/bakso-sapi-kecil.webp" srcset="../aset/img/bakso-sapi-kecil.webp 600w, ../aset/img/bakso-sapi.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Semangkuk bakso sapi dengan kuah bening, sawi, dan mie kuning" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="bakso-sapi" data-label="Bakso Sapi Kuah" aria-pressed="false" aria-label="Simpan Bakso Sapi Kuah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/bakso-sapi/index.html">Bakso Sapi Kuah</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Berkuah</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="sayur" data-menit="15" data-alat="1" data-cari-teks="Tumis Kangkung Lima belas menit, satu wajan, dan sayur hijau yang masih renyah. kangkung, petik daun dan batang muda bawang merah, iris bawang putih, iris cabai rawit, iris saus tiram garam gula pasir air minyak goreng Sayur">
+  <div class="kartu__foto">
+    <img src="../aset/img/tumis-kangkung-kecil.webp" srcset="../aset/img/tumis-kangkung-kecil.webp 600w, ../aset/img/tumis-kangkung.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Tumis kangkung hijau di piring putih dengan irisan cabai" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="tumis-kangkung" data-label="Tumis Kangkung" aria-pressed="false" aria-label="Simpan Tumis Kangkung ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/tumis-kangkung/index.html">Tumis Kangkung</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Sayur</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="berkuah pedas" data-menit="20" data-alat="0" data-cari-teks="Seblak Kuah Kerupuk kenyal, kuah kencur, pedasnya kamu yang atur. kerupuk bawang mentah sosis, iris bakso, iris telur daun bawang, iris halus cabai rawit merah bawang putih bawang merah kencur merica bubuk gula pasir garam kaldu jamur bubuk air minyak untuk menumis Berkuah Pedas">
+  <div class="kartu__foto">
+    <img src="../aset/img/seblak-kecil.webp" srcset="../aset/img/seblak-kecil.webp 600w, ../aset/img/seblak.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Seblak dengan telur dan sayuran di mangkuk merah" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="seblak" data-label="Seblak Kuah" aria-pressed="false" aria-label="Simpan Seblak Kuah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/seblak/index.html">Seblak Kuah</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Berkuah</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="ayam" data-menit="45" data-alat="0" data-cari-teks="Ayam Kecap Manis gurih, tinggal ditutup dan ditunggu sampai empuk. paha ayam bagian bawah telur, rebus dan kupas minyak sayur bawang bombai, cincang halus bawang putih, cincang halus kecap Jepang (shoyu) kecap manis saus tiram kaldu jamur bubuk merica bubuk garam air Ayam">
+  <div class="kartu__foto">
+    <img src="../aset/img/ayam-kecap-kecil.webp" srcset="../aset/img/ayam-kecap-kecil.webp 600w, ../aset/img/ayam-kecap.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Ayam kecap dengan irisan bawang di dalam wajan" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="ayam-kecap" data-label="Ayam Kecap" aria-pressed="false" aria-label="Simpan Ayam Kecap ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/ayam-kecap/index.html">Ayam Kecap</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Ayam</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="telur-tahu-tempe camilan" data-menit="25" data-alat="1" data-cari-teks="Tempe Mendoan Tempe tipis berbalut adonan tepung, digoreng setengah matang. tempe, iris tipis 1 cm tepung terigu tepung beras bawang putih, haluskan ketumbar bubuk kunyit, haluskan daun bawang, iris halus air garam minyak goreng kecap manis cabai rawit, iris Telur, tahu, tempe Camilan">
+  <div class="kartu__foto">
+    <img src="../aset/img/tempe-mendoan-kecil.webp" srcset="../aset/img/tempe-mendoan-kecil.webp 600w, ../aset/img/tempe-mendoan.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Tempe mendoan berbalut tepung goreng dengan sambal kecap" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="tempe-mendoan" data-label="Tempe Mendoan" aria-pressed="false" aria-label="Simpan Tempe Mendoan ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/tempe-mendoan/index.html">Tempe Mendoan</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>25 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Telur, tahu, tempe</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="nasi" data-menit="50" data-alat="1" data-cari-teks="Bubur Ayam Beras dan air rebus lama, sisanya tinggal topping. beras, cuci bersih air daging ayam jahe, geprek bawang putih, cincang garam kaldu jamur bubuk daun bawang, iris kecap manis kerupuk bawang goreng Nasi &amp; mie">
+  <div class="kartu__foto">
+    <img src="../aset/img/bubur-ayam-kecil.webp" srcset="../aset/img/bubur-ayam-kecil.webp 600w, ../aset/img/bubur-ayam.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Bubur ayam putih dengan suwiran ayam, daun bawang, dan kerupuk" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="bubur-ayam" data-label="Bubur Ayam" aria-pressed="false" aria-label="Simpan Bubur Ayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/bubur-ayam/index.html">Bubur Ayam</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Nasi &amp; mie</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="berkuah" data-menit="90" data-alat="0" data-cari-teks="Rawon Sapi Kuah hitam dari kluwek, daging empuk, dimasak sekali untuk dua hari. daging sapi, potong 3 cm air kluwek, pecah dan ambil isinya bawang merah bawang putih kemiri, sangrai ketumbar bubuk kunyit jahe serai, geprek daun jeruk garam gula pasir tauge pendek, seduh air panas minyak goreng Berkuah">
+  <div class="kartu__foto">
+    <img src="../aset/img/rawon-sapi-kecil.webp" srcset="../aset/img/rawon-sapi-kecil.webp 600w, ../aset/img/rawon-sapi.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Rawon daging sapi kuah hitam dengan tauge pendek" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="rawon-sapi" data-label="Rawon Sapi" aria-pressed="false" aria-label="Simpan Rawon Sapi ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/rawon-sapi/index.html">Rawon Sapi</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Berkuah</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="telur-tahu-tempe pedas" data-menit="30" data-alat="1" data-cari-teks="Tahu Telur Saus Kecap Tahu dan telur digoreng kering, disiram kecap pedas. telur merica bubuk kaldu bubuk garam tahu putih, cincang kasar daun bawang, iris kasar minyak goreng, yang banyak kecap manis air matang cabai rawit, haluskan bawang putih, haluskan air jeruk nipis tauge, seduh air panas lalu tiriskan Telur, tahu, tempe Pedas">
+  <div class="kartu__foto">
+    <img src="../aset/img/tahu-telur-kecil.webp" srcset="../aset/img/tahu-telur-kecil.webp 600w, ../aset/img/tahu-telur.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Tahu telur dengan tauge dan kerupuk di piring" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="tahu-telur" data-label="Tahu Telur Saus Kecap" aria-pressed="false" aria-label="Simpan Tahu Telur Saus Kecap ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/tahu-telur/index.html">Tahu Telur Saus Kecap</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Telur, tahu, tempe</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="nasi pedas" data-menit="20" data-alat="1" data-cari-teks="Nasi Gila Sosis, bakso, dan telur dioseng jadi satu di atas nasi hangat. bawang putih bawang merah kemiri, geprek terasi, bakar lada putih butir minyak goreng sosis, iris tipis bakso sapi, iris tipis kecap ikan telur saus sambal bawang saus tiram kecap manis air kaldu bubuk gula pasir margarin nasi putih hangat Nasi &amp; mie Pedas">
+  <div class="kartu__foto">
+    <img src="../aset/img/nasi-gila-kecil.webp" srcset="../aset/img/nasi-gila-kecil.webp 600w, ../aset/img/nasi-gila.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Nasi gila dengan taburan bawang goreng di mangkuk putih" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="nasi-gila" data-label="Nasi Gila" aria-pressed="false" aria-label="Simpan Nasi Gila ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/nasi-gila/index.html">Nasi Gila</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Nasi &amp; mie</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="camilan" data-menit="60" data-alat="1" data-cari-teks="Martabak Manis Adonan ragi didiamkan satu jam, lalu dimasak di teflon. tepung terigu protein sedang gula pasir ragi instan air hangat telur soda kue margarin cokelat meses susu kental manis keju cheddar, parut Camilan">
+  <div class="kartu__foto">
+    <img src="../aset/img/martabak-manis-kecil.webp" srcset="../aset/img/martabak-manis-kecil.webp 600w, ../aset/img/martabak-manis.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Potongan martabak manis dengan taburan cokelat meses dan keju" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="martabak-manis" data-label="Martabak Manis" aria-pressed="false" aria-label="Simpan Martabak Manis ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/martabak-manis/index.html">Martabak Manis</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Camilan</li>
+  </ul>
+</article></li><li><article class="kartu" data-kartu data-kategori="ayam" data-menit="90" data-alat="1" data-cari-teks="Ayam Bakar Madu Ayam bakar tanpa arang. Cukup teflon dan bumbu oles. ayam, potong 8 bagian bawang putih, haluskan jahe, memarkan margarin saus tomat saus tiram kecap manis madu garam merica bubuk air Ayam">
+  <div class="kartu__foto">
+    <img src="../aset/img/ayam-bakar-madu-kecil.webp" srcset="../aset/img/ayam-bakar-madu-kecil.webp 600w, ../aset/img/ayam-bakar-madu.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Ayam bakar dengan bumbu kecokelatan di piring" loading="lazy" decoding="async" width="600" height="450">
+    <button class="hati" type="button" data-hati="ayam-bakar-madu" data-label="Ayam Bakar Madu" aria-pressed="false" aria-label="Simpan Ayam Bakar Madu ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  </div>
+  <h2 class="kartu__judul"><a href="../resep/ayam-bakar-madu/index.html">Ayam Bakar Madu</a></h2>
+  <ul class="kartu__meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Ayam</li>
+  </ul>
+</article></li>
+    </ul>
+    <div class="kosong" data-kosong hidden>
+      <span class="kosong__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+      <h2>Belum ada yang cocok</h2>
+      <p>Coba kata yang lebih umum, misalnya nama satu bahan: telur, tempe, atau nasi.</p>
+      <a class="tombol" href="../resep/index.html">Lihat semua resep</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="kaki">
+  <div class="isi">
+    <div class="kaki__atas">
+      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+      <nav class="kaki__tautan" aria-label="Menu kaki">
+        <a href="../index.html">Beranda</a><a href="../resep/index.html" aria-current="page">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html">Tentang</a>
+        <a href="../favorit/index.html">Favorit</a>
+      </nav>
+      <div class="kaki__sosial">
+        <a href="../tentang/index.html#kontak" aria-label="Hubungi kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a href="../blog/index.html" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg></a>
+      </div>
+    </div>
+    <div class="kaki__bawah">
+      <p>© <span data-tahun>2026</span> Nusantara Foodie. Prototipe tugas Interaksi Manusia dan Komputer.</p>
+      <p>Foto dari Wikimedia Commons — <a class="tautan" href="../tentang/index.html#foto">kredit</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../aset/js/aplikasi.js" defer></script>
+</body>
+</html>
