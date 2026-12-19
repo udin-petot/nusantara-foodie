@@ -2,13 +2,15 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nusantara Foodie | Masak enak di kosan</title>
 <meta name="description" content="Resep masakan Indonesia untuk anak kos: takaran jelas, alat seadanya.">
 <meta property="og:title" content="Nusantara Foodie | Masak enak di kosan">
 <meta property="og:description" content="Resep masakan Indonesia untuk anak kos: takaran jelas, alat seadanya.">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="aset/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="aset/font/lobster-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="aset/css/font.css">
 <link rel="stylesheet" href="aset/css/gaya.css">
 <script src="aset/js/aplikasi.js" defer></script>
@@ -19,12 +21,15 @@
 <header class="isi kepala">
   <div class="nav">
     <a class="logo" href="index.html">Nusantara Foodie<span>.</span></a>
-    <nav class="nav__menu" id="menu" aria-label="Menu utama"><a href="index.html" aria-current="page">Beranda</a><a href="resep/index.html">Resep</a><a href="blog/index.html">Blog</a><a href="tentang/index.html">Tentang kami</a></nav>
+    <nav class="nav__menu" aria-label="Menu utama"><a href="index.html" aria-current="page">Beranda</a><a href="resep/index.html">Resep</a><a href="blog/index.html">Blog</a><a href="tentang/index.html">Tentang kami</a></nav>
     <div class="nav__aksi">
-      <a class="nav__hati" href="favorit/index.html" aria-label="Favorit">
+      <a class="nav__hati" href="favorit/index.html" aria-label="Favorit" data-tautan-favorit>
         <span class="nav__bulat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="nav__angka" data-jumlah-favorit hidden></span>
       </a>
-      <a class="tombol nav__masuk" href="masuk/index.html" data-buka-akun="masuk" data-tamu>Masuk</a>
+      <div class="nav__akun" data-tamu>
+        <a class="nav__masuk" href="masuk/index.html" data-buka-akun="masuk">Masuk</a>
+        <a class="nav__daftar" href="daftar/index.html" data-buka-akun="daftar">Daftar</a>
+      </div>
       <div class="profil" data-profil hidden>
         <button class="profil__inisial" type="button" aria-expanded="false" aria-controls="menu-profil" data-inisial></button>
         <div class="profil__menu" id="menu-profil" hidden>
@@ -34,39 +39,117 @@
           <button type="button" data-keluar>Keluar</button>
         </div>
       </div>
-      <button class="nav__buka" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 
+<nav class="tab" aria-label="Menu utama"><a href="index.html" aria-current="page"><span class="tab__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg></span>Beranda</a><a href="resep/index.html"><span class="tab__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/><path d="M12 6.5V20"/></svg></span>Resep</a><a href="favorit/index.html" data-tautan-favorit><span class="tab__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav__angka" data-jumlah-favorit hidden></span></span>Favorit</a><a href="blog/index.html"><span class="tab__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span>Blog</a><a href="tentang/index.html"><span class="tab__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.5v4.5M12 8h.01"/></svg></span>Tentang</a></nav>
+
 <main id="isi">
 
-<div class="isi">
-  <section class="hero" aria-labelledby="judul-hero">
-    <div class="hero__teks">
-      <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
-      <h1 id="judul-hero">Ayam Goreng Bawang Putih</h1>
-      <p class="hero__ringkas">Renyah di luar, wangi bawang. Bumbunya cukup diaduk, tidak perlu diungkep.</p>
-      <ul class="hero__info">
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>2 jam 30 menit</li>
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Ayam</li>
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
-      </ul>
-      <div class="hero__kaki">
-        <div class="penulis"><span class="penulis__inisial" aria-hidden="true">BM</span>
+<h1 class="sr-only">Nusantara Foodie, resep masakan Indonesia untuk anak kos</h1>
+<section class="populer" data-populer aria-label="Resep populer">
+  <ul class="populer__jalur" data-jalur-populer><li class="hero" aria-label="1 dari 4">
+  <div class="hero__teks">
+    <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
+    <h2>Ayam Goreng Bawang Putih</h2>
+    <p class="hero__ringkas">Renyah di luar, wangi bawang. Bumbunya cukup diaduk, tidak perlu diungkep.</p>
+    <ul class="hero__info">
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>2 jam 30 menit</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Ayam</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
+    </ul>
+    <div class="hero__kaki">
+      <div class="penulis"><span class="penulis__inisial" aria-hidden="true">BM</span>
   <p><strong>Bagus Maulana</strong><br>12 Desember 2026</p></div>
-        <a class="tombol" href="resep/ayam-goreng-bawang-putih/index.html">Lihat resep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-      </div>
+      <a class="tombol" href="resep/ayam-goreng-bawang-putih/index.html" aria-label="Lihat resep Ayam Goreng Bawang Putih">Lihat resep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     </div>
-    <div class="hero__foto"><img src="aset/img/ayam-goreng-bawang-putih.webp" alt="Ayam goreng di piring hitam dengan selada, timun, dan sambal" width="1200" height="900" fetchpriority="high"></div>
-    <div class="segel" aria-hidden="true"><svg viewBox="0 0 150 150" aria-hidden="true">
+  </div>
+  <div class="hero__foto"><img src="aset/img/ayam-goreng-bawang-putih.webp" alt="Ayam goreng di piring hitam dengan selada, timun, dan sambal" width="1200" height="900" fetchpriority="high"></div>
+  <div class="segel" aria-hidden="true"><svg viewBox="0 0 150 150">
   <circle cx="75" cy="75" r="75" fill="#000"/><circle cx="75" cy="75" r="40" fill="#fff"/>
-  <path id="lingkar" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
-  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar" startOffset="50%">RESEP PILIHAN</textPath></text>
+  <path id="lingkar-1" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
+  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar-1" startOffset="50%">RESEP PILIHAN</textPath></text>
   <g stroke="#fff" stroke-width="1.2"><path d="M75 9v10" transform="rotate(90 75 75)"/><path d="M75 9v10" transform="rotate(102 75 75)"/><path d="M75 9v10" transform="rotate(114 75 75)"/><path d="M75 9v10" transform="rotate(126 75 75)"/><path d="M75 9v10" transform="rotate(138 75 75)"/><path d="M75 9v10" transform="rotate(150 75 75)"/><path d="M75 9v10" transform="rotate(162 75 75)"/><path d="M75 9v10" transform="rotate(174 75 75)"/><path d="M75 9v10" transform="rotate(186 75 75)"/><path d="M75 9v10" transform="rotate(198 75 75)"/><path d="M75 9v10" transform="rotate(210 75 75)"/><path d="M75 9v10" transform="rotate(222 75 75)"/><path d="M75 9v10" transform="rotate(234 75 75)"/><path d="M75 9v10" transform="rotate(246 75 75)"/><path d="M75 9v10" transform="rotate(258 75 75)"/><path d="M75 9v10" transform="rotate(270 75 75)"/></g>
 </svg><img src="aset/img/desain/jempol.webp" alt="" width="58" height="60"></div>
-  </section>
+</li><li class="hero" aria-label="2 dari 4">
+  <div class="hero__teks">
+    <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
+    <h2>Nasi Goreng Telur</h2>
+    <p class="hero__ringkas">Nasi sisa semalam, dua butir telur, satu wajan.</p>
+    <ul class="hero__info">
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>30 menit</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Nasi</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
+    </ul>
+    <div class="hero__kaki">
+      <div class="penulis"><span class="penulis__inisial" aria-hidden="true">BM</span>
+  <p><strong>Bagus Maulana</strong><br>12 Desember 2026</p></div>
+      <a class="tombol" href="resep/nasi-goreng-telur/index.html" aria-label="Lihat resep Nasi Goreng Telur">Lihat resep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="hero__foto"><img src="aset/img/nasi-goreng-telur.webp" alt="Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk" width="1200" height="900" loading="lazy"></div>
+  <div class="segel" aria-hidden="true"><svg viewBox="0 0 150 150">
+  <circle cx="75" cy="75" r="75" fill="#000"/><circle cx="75" cy="75" r="40" fill="#fff"/>
+  <path id="lingkar-2" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
+  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar-2" startOffset="50%">RESEP PILIHAN</textPath></text>
+  <g stroke="#fff" stroke-width="1.2"><path d="M75 9v10" transform="rotate(90 75 75)"/><path d="M75 9v10" transform="rotate(102 75 75)"/><path d="M75 9v10" transform="rotate(114 75 75)"/><path d="M75 9v10" transform="rotate(126 75 75)"/><path d="M75 9v10" transform="rotate(138 75 75)"/><path d="M75 9v10" transform="rotate(150 75 75)"/><path d="M75 9v10" transform="rotate(162 75 75)"/><path d="M75 9v10" transform="rotate(174 75 75)"/><path d="M75 9v10" transform="rotate(186 75 75)"/><path d="M75 9v10" transform="rotate(198 75 75)"/><path d="M75 9v10" transform="rotate(210 75 75)"/><path d="M75 9v10" transform="rotate(222 75 75)"/><path d="M75 9v10" transform="rotate(234 75 75)"/><path d="M75 9v10" transform="rotate(246 75 75)"/><path d="M75 9v10" transform="rotate(258 75 75)"/><path d="M75 9v10" transform="rotate(270 75 75)"/></g>
+</svg><img src="aset/img/desain/jempol.webp" alt="" width="58" height="60"></div>
+</li><li class="hero" aria-label="3 dari 4">
+  <div class="hero__teks">
+    <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
+    <h2>Ayam Bakar Madu</h2>
+    <p class="hero__ringkas">Ayam bakar tanpa arang. Cukup teflon dan bumbu oles.</p>
+    <ul class="hero__info">
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>1 jam 30 menit</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Ayam</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Teflon</li>
+    </ul>
+    <div class="hero__kaki">
+      <div class="penulis"><span class="penulis__inisial" aria-hidden="true">BM</span>
+  <p><strong>Bagus Maulana</strong><br>12 Desember 2026</p></div>
+      <a class="tombol" href="resep/ayam-bakar-madu/index.html" aria-label="Lihat resep Ayam Bakar Madu">Lihat resep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="hero__foto"><img src="aset/img/ayam-bakar-madu.webp" alt="Ayam bakar berbumbu dengan sayuran hijau di atas daun pisang" width="1200" height="900" loading="lazy"></div>
+  <div class="segel" aria-hidden="true"><svg viewBox="0 0 150 150">
+  <circle cx="75" cy="75" r="75" fill="#000"/><circle cx="75" cy="75" r="40" fill="#fff"/>
+  <path id="lingkar-3" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
+  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar-3" startOffset="50%">RESEP PILIHAN</textPath></text>
+  <g stroke="#fff" stroke-width="1.2"><path d="M75 9v10" transform="rotate(90 75 75)"/><path d="M75 9v10" transform="rotate(102 75 75)"/><path d="M75 9v10" transform="rotate(114 75 75)"/><path d="M75 9v10" transform="rotate(126 75 75)"/><path d="M75 9v10" transform="rotate(138 75 75)"/><path d="M75 9v10" transform="rotate(150 75 75)"/><path d="M75 9v10" transform="rotate(162 75 75)"/><path d="M75 9v10" transform="rotate(174 75 75)"/><path d="M75 9v10" transform="rotate(186 75 75)"/><path d="M75 9v10" transform="rotate(198 75 75)"/><path d="M75 9v10" transform="rotate(210 75 75)"/><path d="M75 9v10" transform="rotate(222 75 75)"/><path d="M75 9v10" transform="rotate(234 75 75)"/><path d="M75 9v10" transform="rotate(246 75 75)"/><path d="M75 9v10" transform="rotate(258 75 75)"/><path d="M75 9v10" transform="rotate(270 75 75)"/></g>
+</svg><img src="aset/img/desain/jempol.webp" alt="" width="58" height="60"></div>
+</li><li class="hero" aria-label="4 dari 4">
+  <div class="hero__teks">
+    <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
+    <h2>Mie Goreng Jawa</h2>
+    <p class="hero__ringkas">Mie telur, telur ayam, dan sayur sisa kulkas, matang dalam 25 menit.</p>
+    <ul class="hero__info">
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>25 menit</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Mie</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
+    </ul>
+    <div class="hero__kaki">
+      <div class="penulis"><span class="penulis__inisial" aria-hidden="true">BM</span>
+  <p><strong>Bagus Maulana</strong><br>12 Desember 2026</p></div>
+      <a class="tombol" href="resep/mie-goreng/index.html" aria-label="Lihat resep Mie Goreng Jawa">Lihat resep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="hero__foto"><img src="aset/img/mie-goreng.webp" alt="Mie goreng dengan ayam goreng, sambal, acar, dan kerupuk" width="1200" height="900" loading="lazy"></div>
+  <div class="segel" aria-hidden="true"><svg viewBox="0 0 150 150">
+  <circle cx="75" cy="75" r="75" fill="#000"/><circle cx="75" cy="75" r="40" fill="#fff"/>
+  <path id="lingkar-4" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
+  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar-4" startOffset="50%">RESEP PILIHAN</textPath></text>
+  <g stroke="#fff" stroke-width="1.2"><path d="M75 9v10" transform="rotate(90 75 75)"/><path d="M75 9v10" transform="rotate(102 75 75)"/><path d="M75 9v10" transform="rotate(114 75 75)"/><path d="M75 9v10" transform="rotate(126 75 75)"/><path d="M75 9v10" transform="rotate(138 75 75)"/><path d="M75 9v10" transform="rotate(150 75 75)"/><path d="M75 9v10" transform="rotate(162 75 75)"/><path d="M75 9v10" transform="rotate(174 75 75)"/><path d="M75 9v10" transform="rotate(186 75 75)"/><path d="M75 9v10" transform="rotate(198 75 75)"/><path d="M75 9v10" transform="rotate(210 75 75)"/><path d="M75 9v10" transform="rotate(222 75 75)"/><path d="M75 9v10" transform="rotate(234 75 75)"/><path d="M75 9v10" transform="rotate(246 75 75)"/><path d="M75 9v10" transform="rotate(258 75 75)"/><path d="M75 9v10" transform="rotate(270 75 75)"/></g>
+</svg><img src="aset/img/desain/jempol.webp" alt="" width="58" height="60"></div>
+</li></ul>
+  <div class="populer__tombol">
+    <button type="button" data-geser-populer="-1" aria-label="Resep sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="titik" type="button" data-titik aria-label="Tampilkan Ayam Goreng Bawang Putih"></button><button class="titik" type="button" data-titik aria-label="Tampilkan Nasi Goreng Telur"></button><button class="titik" type="button" data-titik aria-label="Tampilkan Ayam Bakar Madu"></button><button class="titik" type="button" data-titik aria-label="Tampilkan Mie Goreng Jawa"></button>
+    <button type="button" data-geser-populer="1" aria-label="Resep berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</section>
 
+<div class="isi">
   <section class="seksi">
     <div class="judul-seksi">
       <h2>Kategori</h2>
@@ -105,39 +188,21 @@
       <p>Resep pilihan yang mudah dipraktikkan dengan bahan sederhana dan alat seadanya.</p>
     </div>
     <ul class="kisi"><li><article class="kartu">
-  <div class="kartu__foto"><img src="aset/img/nasi-goreng-telur-kecil.webp" srcset="aset/img/nasi-goreng-telur-kecil.webp 600w, aset/img/nasi-goreng-telur.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="nasi-goreng-telur" data-judul="Nasi Goreng Telur" aria-pressed="false" aria-label="Simpan Nasi Goreng Telur ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/nasi-goreng-telur/index.html">Nasi Goreng Telur</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>30 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Nasi</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
-  </ul>
-</article></li><li><article class="kartu">
-  <div class="kartu__foto"><img src="aset/img/ayam-bakar-madu-kecil.webp" srcset="aset/img/ayam-bakar-madu-kecil.webp 600w, aset/img/ayam-bakar-madu.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Ayam bakar berbumbu dengan sayuran hijau di atas daun pisang" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="ayam-bakar-madu" data-judul="Ayam Bakar Madu" aria-pressed="false" aria-label="Simpan Ayam Bakar Madu ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/ayam-bakar-madu/index.html">Ayam Bakar Madu</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>1 jam 30 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Ayam</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Teflon</li>
-  </ul>
-</article></li><li><article class="kartu">
-  <div class="kartu__foto"><img src="aset/img/mie-goreng-kecil.webp" srcset="aset/img/mie-goreng-kecil.webp 600w, aset/img/mie-goreng.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Mie goreng dengan ayam goreng, sambal, acar, dan kerupuk" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="mie-goreng" data-judul="Mie Goreng Jawa" aria-pressed="false" aria-label="Simpan Mie Goreng Jawa ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/mie-goreng/index.html">Mie Goreng Jawa</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>25 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Mie</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
-  </ul>
-</article></li><li><article class="kartu">
   <div class="kartu__foto"><img src="aset/img/seblak-kecil.webp" srcset="aset/img/seblak-kecil.webp 600w, aset/img/seblak.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Seblak dengan telur dan sayuran di mangkuk merah" loading="lazy" width="600" height="450"></div>
   <button class="hati" type="button" data-hati="seblak" data-judul="Seblak Kuah" aria-pressed="false" aria-label="Simpan Seblak Kuah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
   <h3 class="kartu__judul"><a href="resep/seblak/index.html">Seblak Kuah</a></h3>
   <ul class="kartu__info">
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>20 menit</li>
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Pedas</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
+  </ul>
+</article></li><li><article class="kartu">
+  <div class="kartu__foto"><img src="aset/img/soto-ayam-kecil.webp" srcset="aset/img/soto-ayam-kecil.webp 600w, aset/img/soto-ayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Soto ayam kuah kuning dengan telur rebus dan jeruk nipis" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="soto-ayam" data-judul="Soto Ayam" aria-pressed="false" aria-label="Simpan Soto Ayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <h3 class="kartu__judul"><a href="resep/soto-ayam/index.html">Soto Ayam</a></h3>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>1 jam</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sup &amp; kuah</li>
     <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
   </ul>
 </article></li><li><article class="kartu">
@@ -149,11 +214,16 @@
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Lauk</li>
     <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
   </ul>
-</article></li><li><a class="promo" href="kategori/sayuran/index.html">
-  <span class="promo__judul">Jangan lupa makan makanan sehat</span>
-  <img src="aset/img/desain/piring-sehat.webp" alt="" loading="lazy" width="202" height="202">
-  <span class="promo__ajakan">Lihat resep sayuran</span>
-</a></li><li><article class="kartu">
+</article></li><li><article class="kartu">
+  <div class="kartu__foto"><img src="aset/img/orek-tempe-kecil.webp" srcset="aset/img/orek-tempe-kecil.webp 600w, aset/img/orek-tempe.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Potongan orek tempe kecokelatan dengan irisan cabai di piring putih" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="orek-tempe" data-judul="Orek Tempe Basah" aria-pressed="false" aria-label="Simpan Orek Tempe Basah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <h3 class="kartu__judul"><a href="resep/orek-tempe/index.html">Orek Tempe Basah</a></h3>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Lauk</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
+  </ul>
+</article></li><li><article class="kartu">
   <div class="kartu__foto"><img src="aset/img/bakso-sapi-kecil.webp" srcset="aset/img/bakso-sapi-kecil.webp 600w, aset/img/bakso-sapi.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Bakso sapi kuah bening dengan tahu goreng dan daun seledri" loading="lazy" width="600" height="450"></div>
   <button class="hati" type="button" data-hati="bakso-sapi" data-judul="Bakso Sapi Kuah" aria-pressed="false" aria-label="Simpan Bakso Sapi Kuah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
   <h3 class="kartu__judul"><a href="resep/bakso-sapi/index.html">Bakso Sapi Kuah</a></h3>
@@ -161,6 +231,19 @@
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>30 menit</li>
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sup &amp; kuah</li>
     <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci</li>
+  </ul>
+</article></li><li><a class="promo" href="kategori/sayuran/index.html">
+  <span class="promo__judul">Jangan lupa makan makanan sehat</span>
+  <img src="aset/img/desain/piring-sehat.webp" alt="" loading="lazy" width="202" height="202">
+  <span class="promo__ajakan">Lihat resep sayuran</span>
+</a></li><li><article class="kartu">
+  <div class="kartu__foto"><img src="aset/img/ayam-kecap-kecil.webp" srcset="aset/img/ayam-kecap-kecil.webp 600w, aset/img/ayam-kecap.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Ayam kecap dengan irisan bawang di dalam wajan" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="ayam-kecap" data-judul="Ayam Kecap" aria-pressed="false" aria-label="Simpan Ayam Kecap ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <h3 class="kartu__judul"><a href="resep/ayam-kecap/index.html">Ayam Kecap</a></h3>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>45 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Ayam</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan + Panci</li>
   </ul>
 </article></li><li><article class="kartu">
   <div class="kartu__foto"><img src="aset/img/sate-ayam-kecil.webp" srcset="aset/img/sate-ayam-kecil.webp 600w, aset/img/sate-ayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Tusuk sate ayam bakar dengan saus kacang dan irisan bawang" loading="lazy" width="600" height="450"></div>
@@ -205,7 +288,7 @@
   </section>
 
   <section class="seksi">
-    <div class="judul-seksi"><h2>Cobalah resep lezat ini untuk membuat harimu menyenangkan</h2></div>
+    <div class="judul-seksi"><h2>Cobalah resep lezat ini untuk membuat harimu menyenangkan</h2><a class="tombol tombol--biru" href="resep/index.html">Semua resep</a></div>
     <ul class="kisi kisi--empat"><li><article class="kartu kartu--rapat">
   <div class="kartu__foto"><img src="aset/img/sayur-bening-bayam-kecil.webp" srcset="aset/img/sayur-bening-bayam-kecil.webp 600w, aset/img/sayur-bening-bayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Sayur bening bayam dan jagung manis di mangkuk kaca" loading="lazy" width="600" height="450"></div>
   <button class="hati" type="button" data-hati="sayur-bening-bayam" data-judul="Sayur Bening Bayam" aria-pressed="false" aria-label="Simpan Sayur Bening Bayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
@@ -214,42 +297,6 @@
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>15 menit</li>
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sayuran</li>
     <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci</li>
-  </ul>
-</article></li><li><article class="kartu kartu--rapat">
-  <div class="kartu__foto"><img src="aset/img/ayam-kecap-kecil.webp" srcset="aset/img/ayam-kecap-kecil.webp 600w, aset/img/ayam-kecap.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Ayam kecap dengan irisan bawang di dalam wajan" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="ayam-kecap" data-judul="Ayam Kecap" aria-pressed="false" aria-label="Simpan Ayam Kecap ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/ayam-kecap/index.html">Ayam Kecap</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>45 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Ayam</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan + Panci</li>
-  </ul>
-</article></li><li><article class="kartu kartu--rapat">
-  <div class="kartu__foto"><img src="aset/img/orek-tempe-kecil.webp" srcset="aset/img/orek-tempe-kecil.webp 600w, aset/img/orek-tempe.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Potongan orek tempe kecokelatan dengan irisan cabai di piring putih" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="orek-tempe" data-judul="Orek Tempe Basah" aria-pressed="false" aria-label="Simpan Orek Tempe Basah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/orek-tempe/index.html">Orek Tempe Basah</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>30 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Lauk</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
-  </ul>
-</article></li><li><article class="kartu kartu--rapat">
-  <div class="kartu__foto"><img src="aset/img/soto-ayam-kecil.webp" srcset="aset/img/soto-ayam-kecil.webp 600w, aset/img/soto-ayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Soto ayam kuah kuning dengan telur rebus dan jeruk nipis" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="soto-ayam" data-judul="Soto Ayam" aria-pressed="false" aria-label="Simpan Soto Ayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/soto-ayam/index.html">Soto Ayam</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>1 jam</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sup &amp; kuah</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
-  </ul>
-</article></li><li><article class="kartu kartu--rapat">
-  <div class="kartu__foto"><img src="aset/img/tahu-telur-kecil.webp" srcset="aset/img/tahu-telur-kecil.webp 600w, aset/img/tahu-telur.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Tahu telur dengan tauge dan kerupuk di piring" loading="lazy" width="600" height="450"></div>
-  <button class="hati" type="button" data-hati="tahu-telur" data-judul="Tahu Telur Saus Kecap" aria-pressed="false" aria-label="Simpan Tahu Telur Saus Kecap ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  <h3 class="kartu__judul"><a href="resep/tahu-telur/index.html">Tahu Telur Saus Kecap</a></h3>
-  <ul class="kartu__info">
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>30 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Lauk</li>
-    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Wajan</li>
   </ul>
 </article></li><li><article class="kartu kartu--rapat">
   <div class="kartu__foto"><img src="aset/img/bubur-ayam-kecil.webp" srcset="aset/img/bubur-ayam-kecil.webp 600w, aset/img/bubur-ayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Bubur ayam dengan telur rebus, suwiran ayam, dan sambal" loading="lazy" width="600" height="450"></div>
@@ -298,13 +345,23 @@
 </section>
 </main>
 
-<footer class="isi kaki">
-  <div class="kaki__atas">
-    <a class="logo" href="index.html">Nusantara Foodie<span>.</span></a>
-    <nav aria-label="Menu kaki"><a href="index.html" aria-current="page">Beranda</a><a href="resep/index.html">Resep</a><a href="blog/index.html">Blog</a><a href="tentang/index.html">Tentang kami</a></nav>
-    <a class="kaki__kredit" href="tentang/index.html#foto">Kredit foto</a>
+<footer class="kaki">
+  <div class="isi">
+    <div class="kaki__atas">
+      <div class="kaki__merek">
+        <a class="logo" href="index.html">Nusantara Foodie<span>.</span></a>
+        <p>Resep Indonesia untuk dapur kos. Takaran jelas, alat seadanya.</p>
+      </div>
+      <nav class="kaki__jelajah" aria-label="Jelajahi"><p>Jelajahi</p><ul><li><a href="index.html">Beranda</a></li><li><a href="resep/index.html">Resep</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="tentang/index.html">Tentang kami</a></li></ul></nav>
+      <nav class="kaki__kategori" aria-label="Kategori resep"><p>Kategori</p><ul><li><a href="kategori/sarapan/index.html">Sarapan</a></li><li><a href="kategori/sayuran/index.html">Sayuran</a></li><li><a href="kategori/daging/index.html">Daging</a></li><li><a href="kategori/ayam/index.html">Ayam</a></li><li><a href="kategori/nasi/index.html">Nasi</a></li><li><a href="kategori/pedas/index.html">Pedas</a></li><li><a href="kategori/mie/index.html">Mie</a></li><li><a href="kategori/index.html">Lihat semua</a></li></ul></nav>
+      <nav class="kaki__lainnya" aria-label="Lainnya"><p>Lainnya</p><ul>
+        <li><a href="favorit/index.html">Resep favorit</a></li>
+        <li><a href="tentang/index.html#foto">Kredit foto</a></li>
+        <li><a href="#isi">Kembali ke atas</a></li>
+      </ul></nav>
+    </div>
+    <p class="kaki__bawah">© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
   </div>
-  <p>© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
 </footer>
 
 <dialog class="dialog-akun" data-dialog-akun aria-label="Akun">

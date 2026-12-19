@@ -78,7 +78,10 @@ GARIS = {
     "hati": '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
     "kanan": '<path d="m9 5 7 7-7 7"/>',
     "kiri": '<path d="m15 5-7 7 7 7"/>',
-    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "rumah": '<path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/>',
+    "buku": '<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/><path d="M12 6.5V20"/>',
+    "artikel": '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>',
+    "info": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.5v4.5M12 8h.01"/>',
     "tutup": '<path d="M6 6l12 12M18 6 6 18"/>',
     "cetak": '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
     "bagikan": '<path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/>',
@@ -251,21 +254,58 @@ def panel_akun(d: int, mode: str, di_dialog: bool) -> str:
 </div>"""
 
 
-SEGEL = f"""<svg viewBox="0 0 150 150" aria-hidden="true">
+def segel(nomor: int) -> str:
+    garis = "".join(f'<path d="M75 9v10" transform="rotate({sudut} 75 75)"/>' for sudut in range(90, 271, 12))
+    return f"""<div class="segel" aria-hidden="true"><svg viewBox="0 0 150 150">
   <circle cx="75" cy="75" r="75" fill="#000"/><circle cx="75" cy="75" r="40" fill="#fff"/>
-  <path id="lingkar" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
-  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar" startOffset="50%">RESEP PILIHAN</textPath></text>
-  <g stroke="#fff" stroke-width="1.2">{''.join(f'<path d="M75 9v10" transform="rotate({s} 75 75)"/>' for s in range(90, 271, 12))}</g>
-</svg>"""
+  <path id="lingkar-{nomor}" d="M21 75a54 54 0 0 1 108 0" fill="none"/>
+  <text fill="#fff" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle"><textPath href="#lingkar-{nomor}" startOffset="50%">RESEP PILIHAN</textPath></text>
+  <g stroke="#fff" stroke-width="1.2">{garis}</g>
+</svg><img src="aset/img/desain/jempol.webp" alt="" width="58" height="60"></div>"""
+
+
+def slide_populer(r: dict, nomor: int, jumlah: int) -> str:
+    """Satu slide resep populer di bagian atas beranda."""
+    muat = 'fetchpriority="high"' if nomor == 1 else 'loading="lazy"'
+    return f"""<li class="hero" aria-label="{nomor} dari {jumlah}">
+  <div class="hero__teks">
+    <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
+    <h2>{e(r['judul'])}</h2>
+    <p class="hero__ringkas">{e(r['ringkasan'])}</p>
+    <ul class="hero__info">
+      <li>{ikon('jam')}{waktu(total_menit(r))}</li>
+      <li>{ikon('garpu')}{e(nama_kategori[r['kategori'][0]])}</li>
+      <li>{ikon('wajan')}{e(' + '.join(r['alatMasak']))}</li>
+    </ul>
+    <div class="hero__kaki">
+      {penulis('12 Desember 2026')}
+      <a class="tombol" href="{ke(0, f"resep/{r['slug']}/")}" aria-label="Lihat resep {e(r['judul'])}">Lihat resep{ikon('kanan')}</a>
+    </div>
+  </div>
+  <div class="hero__foto"><img src="aset/img/{r['slug']}.webp" alt="{e(r['alt'])}" width="1200" height="900" {muat}></div>
+  {segel(nomor)}
+</li>"""
 
 
 # --- Kerangka ---------------------------------------------------------------
-def halaman(*, judul: str, ket: str, d: int, aktif: str, isi: str, pakai_langganan: bool = True) -> str:
+def halaman(*, judul: str, ket: str, d: int, aktif: str, isi: str, pakai_langganan: bool = False) -> str:
     menu = [("beranda", "Beranda", ""), ("resep", "Resep", "resep/"),
             ("blog", "Blog", "blog/"), ("tentang", "Tentang kami", "tentang/")]
     sekarang = ' aria-current="page"'
     tautan = "".join(f'<a href="{ke(d, jalur)}"{sekarang if kunci == aktif else ""}>{nama}</a>'
                      for kunci, nama, jalur in menu)
+    kaki_jelajah = "".join(f'<li><a href="{ke(d, jalur)}">{nama}</a></li>' for _, nama, jalur in menu)
+    kaki_kategori = "".join(f'<li><a href="{ke(d, f"kategori/{k["slug"]}/")}">{e(k["nama"])}</a></li>' for k in kategori[:7])
+    kaki_kategori += f'<li><a href="{ke(d, "kategori/")}">Lihat semua</a></li>'
+    # Navbar bawah untuk HP dan tablet.
+    tab = [("beranda", "Beranda", "", "rumah"), ("resep", "Resep", "resep/", "buku"),
+           ("favorit", "Favorit", "favorit/", "hati"), ("blog", "Blog", "blog/", "artikel"),
+           ("tentang", "Tentang", "tentang/", "info")]
+    angka = '<span class="nav__angka" data-jumlah-favorit hidden></span>'
+    tautan_tab = "".join(
+        f'<a href="{ke(d, jalur)}"{sekarang if kunci == aktif else ""}{" data-tautan-favorit" if kunci == "favorit" else ""}>'
+        f'<span class="tab__ikon">{ikon(gambar)}{angka if kunci == "favorit" else ""}</span>{nama}</a>'
+        for kunci, nama, jalur, gambar in tab)
     dialog = "" if aktif == "masuk" else f"""
 <dialog class="dialog-akun" data-dialog-akun aria-label="Akun">
 {panel_akun(d, "masuk", True)}
@@ -275,13 +315,15 @@ def halaman(*, judul: str, ket: str, d: int, aktif: str, isi: str, pakai_langgan
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(judul)}</title>
 <meta name="description" content="{e(ket)}">
 <meta property="og:title" content="{e(judul)}">
 <meta property="og:description" content="{e(ket)}">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="{berkas(d, 'aset/ikon.svg')}" type="image/svg+xml">
+<link rel="preload" href="{berkas(d, 'aset/font/inter-var.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{berkas(d, 'aset/font/lobster-400.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{berkas(d, 'aset/css/font.css')}">
 <link rel="stylesheet" href="{berkas(d, 'aset/css/gaya.css')}">
 <script src="{berkas(d, 'aset/js/aplikasi.js')}" defer></script>
@@ -292,12 +334,15 @@ def halaman(*, judul: str, ket: str, d: int, aktif: str, isi: str, pakai_langgan
 <header class="isi kepala">
   <div class="nav">
     <a class="logo" href="{ke(d)}">Nusantara Foodie<span>.</span></a>
-    <nav class="nav__menu" id="menu" aria-label="Menu utama">{tautan}</nav>
+    <nav class="nav__menu" aria-label="Menu utama">{tautan}</nav>
     <div class="nav__aksi">
-      <a class="nav__hati" href="{ke(d, 'favorit/')}"{sekarang if aktif == 'favorit' else ''} aria-label="Favorit">
-        <span class="nav__bulat">{ikon('hati')}</span><span class="nav__angka" data-jumlah-favorit hidden></span>
+      <a class="nav__hati" href="{ke(d, 'favorit/')}"{sekarang if aktif == 'favorit' else ''} aria-label="Favorit" data-tautan-favorit>
+        <span class="nav__bulat">{ikon('hati')}</span>{angka}
       </a>
-      <a class="tombol nav__masuk" href="{ke(d, 'masuk/')}" data-buka-akun="masuk" data-tamu>Masuk</a>
+      <div class="nav__akun" data-tamu>
+        <a class="nav__masuk" href="{ke(d, 'masuk/')}" data-buka-akun="masuk">Masuk</a>
+        <a class="nav__daftar" href="{ke(d, 'daftar/')}" data-buka-akun="daftar">Daftar</a>
+      </div>
       <div class="profil" data-profil hidden>
         <button class="profil__inisial" type="button" aria-expanded="false" aria-controls="menu-profil" data-inisial></button>
         <div class="profil__menu" id="menu-profil" hidden>
@@ -307,23 +352,34 @@ def halaman(*, judul: str, ket: str, d: int, aktif: str, isi: str, pakai_langgan
           <button type="button" data-keluar>Keluar</button>
         </div>
       </div>
-      <button class="nav__buka" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">{ikon('menu')}</button>
     </div>
   </div>
 </header>
+
+<nav class="tab" aria-label="Menu utama">{tautan_tab}</nav>
 
 <main id="isi">
 {isi}
 {langganan(d) if pakai_langganan else ''}
 </main>
 
-<footer class="isi kaki">
-  <div class="kaki__atas">
-    <a class="logo" href="{ke(d)}">Nusantara Foodie<span>.</span></a>
-    <nav aria-label="Menu kaki">{tautan}</nav>
-    <a class="kaki__kredit" href="{ke(d, 'tentang/#foto')}">Kredit foto</a>
+<footer class="kaki">
+  <div class="isi">
+    <div class="kaki__atas">
+      <div class="kaki__merek">
+        <a class="logo" href="{ke(d)}">Nusantara Foodie<span>.</span></a>
+        <p>Resep Indonesia untuk dapur kos. Takaran jelas, alat seadanya.</p>
+      </div>
+      <nav class="kaki__jelajah" aria-label="Jelajahi"><p>Jelajahi</p><ul>{kaki_jelajah}</ul></nav>
+      <nav class="kaki__kategori" aria-label="Kategori resep"><p>Kategori</p><ul>{kaki_kategori}</ul></nav>
+      <nav class="kaki__lainnya" aria-label="Lainnya"><p>Lainnya</p><ul>
+        <li><a href="{ke(d, 'favorit/')}">Resep favorit</a></li>
+        <li><a href="{ke(d, 'tentang/#foto')}">Kredit foto</a></li>
+        <li><a href="#isi">Kembali ke atas</a></li>
+      </ul></nav>
+    </div>
+    <p class="kaki__bawah">© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
   </div>
-  <p>© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
 </footer>
 {dialog}
 </body>
@@ -342,36 +398,30 @@ def kepala_tengah(judul: str, ket: str, tambahan: str = "", atribut: str = "") -
 # --- Beranda ----------------------------------------------------------------
 def beranda() -> str:
     d = 0
-    u = peta_resep["ayam-goreng-bawang-putih"]
-    pilihan = ["nasi-goreng-telur", "ayam-bakar-madu", "mie-goreng", "seblak",
-               "telur-balado", "bakso-sapi", "sate-ayam", "nasi-gila"]
-    lain = ["sayur-bening-bayam", "ayam-kecap", "orek-tempe", "soto-ayam",
-            "tahu-telur", "bubur-ayam", "tumis-kangkung", "martabak-manis"]
+    populer = ["ayam-goreng-bawang-putih", "nasi-goreng-telur", "ayam-bakar-madu", "mie-goreng"]
+    # Resep di slide populer tidak diulang di dua daftar ini.
+    pilihan = ["seblak", "soto-ayam", "telur-balado", "orek-tempe",
+               "bakso-sapi", "ayam-kecap", "sate-ayam", "nasi-gila"]
+    lain = ["sayur-bening-bayam", "bubur-ayam", "tumis-kangkung", "martabak-manis"]
     kartu_pilihan = [f"<li>{kartu(peta_resep[s], d)}</li>" for s in pilihan]
     kartu_pilihan.insert(5, f"<li>{promo(d)}</li>")
     hiasan = "aset/img/desain"
+    slide = "".join(slide_populer(peta_resep[s], i, len(populer)) for i, s in enumerate(populer, 1))
+    titik = "".join(f'<button class="titik" type="button" data-titik aria-label="Tampilkan {e(peta_resep[s]["judul"])}"></button>'
+                    for s in populer)
 
     isi = f"""
-<div class="isi">
-  <section class="hero" aria-labelledby="judul-hero">
-    <div class="hero__teks">
-      <p class="hero__label"><img src="{hiasan}/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
-      <h1 id="judul-hero">{e(u['judul'])}</h1>
-      <p class="hero__ringkas">{e(u['ringkasan'])}</p>
-      <ul class="hero__info">
-        <li>{ikon('jam')}{waktu(total_menit(u))}</li>
-        <li>{ikon('garpu')}{e(nama_kategori[u['kategori'][0]])}</li>
-        <li>{ikon('wajan')}{e(u['alatMasak'][0])}</li>
-      </ul>
-      <div class="hero__kaki">
-        {penulis('12 Desember 2026')}
-        <a class="tombol" href="{ke(d, f"resep/{u['slug']}/")}">Lihat resep{ikon('kanan')}</a>
-      </div>
-    </div>
-    <div class="hero__foto"><img src="aset/img/{u['slug']}.webp" alt="{e(u['alt'])}" width="1200" height="900" fetchpriority="high"></div>
-    <div class="segel" aria-hidden="true">{SEGEL}<img src="{hiasan}/jempol.webp" alt="" width="58" height="60"></div>
-  </section>
+<h1 class="sr-only">Nusantara Foodie, resep masakan Indonesia untuk anak kos</h1>
+<section class="populer" data-populer aria-label="Resep populer">
+  <ul class="populer__jalur" data-jalur-populer>{slide}</ul>
+  <div class="populer__tombol">
+    <button type="button" data-geser-populer="-1" aria-label="Resep sebelumnya">{ikon('kiri')}</button>
+    {titik}
+    <button type="button" data-geser-populer="1" aria-label="Resep berikutnya">{ikon('kanan')}</button>
+  </div>
+</section>
 
+<div class="isi">
   <section class="seksi">
     <div class="judul-seksi">
       <h2>Kategori</h2>
@@ -410,11 +460,11 @@ def beranda() -> str:
   </section>
 
   <section class="seksi">
-    <div class="judul-seksi"><h2>Cobalah resep lezat ini untuk membuat harimu menyenangkan</h2></div>
+    <div class="judul-seksi"><h2>Cobalah resep lezat ini untuk membuat harimu menyenangkan</h2><a class="tombol tombol--biru" href="{ke(d, 'resep/')}">Semua resep</a></div>
     <ul class="kisi kisi--empat">{''.join(f'<li>{kartu(peta_resep[s], d, rapat=True)}</li>' for s in lain)}</ul>
   </section>
 </div>"""
-    return halaman(judul=f"{SITUS} | Masak enak di kosan", d=d, aktif="beranda", isi=isi,
+    return halaman(judul=f"{SITUS} | Masak enak di kosan", d=d, aktif="beranda", isi=isi, pakai_langganan=True,
                    ket="Resep masakan Indonesia untuk anak kos: takaran jelas, alat seadanya.")
 
 
@@ -438,21 +488,19 @@ def halaman_resep() -> str:
 <div class="isi">
   {kepala_tengah("Semua Resep", "Takaran jelas, alat seadanya. Cari nama masakan, atau bahan yang kamu punya.",
                  kolom_cari(d, "resep/", "Cari resep atau bahan", "Cari resep atau bahan"))}
-  <div class="saringan" role="group" aria-label="Saring resep">
-    {''.join(pil)}
-    <span class="saringan__batas" aria-hidden="true"></span>
-    <button class="pil" type="button" data-saring="cepat" aria-pressed="false">Maks 30 menit</button>
-    <button class="pil" type="button" data-saring="satualat" aria-pressed="false">Cukup 1 alat masak</button>
-  </div>
-
-  <div data-tercepat>{geser("Paling cepat dimasak", [kartu_lebar(r, d) for r in tercepat])}</div>
+  <div class="saringan" role="group" aria-label="Kategori">{''.join(pil)}</div>
 
   <div class="hasil">
     <div role="status"><h2 data-status>{len(resep)} resep</h2></div>
     <button class="tautan" type="button" data-hapus hidden>Hapus pencarian</button>
+    <div class="hasil__saring" role="group" aria-label="Saring menurut waktu dan alat">
+      <button class="pil" type="button" data-saring="cepat" aria-pressed="false">Maks 30 menit</button>
+      <button class="pil" type="button" data-saring="satualat" aria-pressed="false">Cukup 1 alat masak</button>
+    </div>
   </div>
   <ul class="kisi" data-daftar-resep>{''.join(butir)}</ul>
   <nav class="nomor" data-nomor aria-label="Halaman resep" hidden></nav>
+  <div data-tercepat>{geser("Paling cepat dimasak", [kartu_lebar(r, d) for r in tercepat])}</div>
 
   <section class="kosong" data-kosong hidden>
     <span class="kosong__ikon" aria-hidden="true">?</span>
@@ -575,6 +623,7 @@ def halaman_favorit() -> str:
     # Semua kartu sudah ada di halaman. JavaScript hanya menampilkan yang disimpan.
     butir = "".join(f'<li data-slug="{r["slug"]}" data-menit="{total_menit(r)}" data-nama="{e(r["judul"])}" hidden>'
                     f'{kartu(r, d, "h2")}</li>' for r in resep)
+    saran = [peta_resep[s] for s in ("nasi-goreng-telur", "orek-tempe", "sayur-bening-bayam", "ayam-bakar-madu")]
     isi = f"""
 <div class="isi" data-favorit>
   {kepala_tengah("Resep Favorit", "Belum ada resep tersimpan", atribut=' role="status" data-ringkas')}
@@ -588,6 +637,8 @@ def halaman_favorit() -> str:
     <h2>Simpan resep pertamamu</h2>
     <p>Tekan ikon hati pada kartu resep untuk menyimpannya di sini. Daftarnya tersimpan di perangkat ini, tanpa perlu akun.</p>
     <a class="tombol" href="{ke(d, 'resep/')}">Jelajahi resep</a>
+    <h3>Coba mulai dari sini</h3>
+    <ul class="kisi kisi--empat">{''.join(f'<li>{kartu(r, d, "h4", rapat=True)}</li>' for r in saran)}</ul>
   </section>
 </div>"""
     return halaman(judul=f"Resep Favorit | {SITUS}", d=d, aktif="favorit", isi=isi,
@@ -676,8 +727,10 @@ def halaman_tentang() -> str:
         nama = peta_resep[s]["judul"] if s in peta_resep else nama_foto[s]
         baris += (f'<li><span>{e(nama)}</span><span><a href="{e(k["url"])}" rel="noopener">{e(k["pembuat"])}</a>, '
                   f'<a href="{e(k["lisensiUrl"])}" rel="noopener">{e(k["lisensi"])}</a></span></li>')
-    keterangan = ["Dua juru masak menata hidangan", "Menumis di wajan", "Mencicipi masakan", "Menata hidangan",
-                  "Menuang bumbu ke wajan", "Sayuran yang sudah dipotong dadu", "Menabur tepung", "Memotret sup dengan ponsel"]
+    keterangan = ["Menumis di wajan", "Menuang bumbu ke wajan", "Sayuran yang sudah dipotong dadu", "Memotret sup dengan ponsel"]
+    alasan = [("Takaran yang jelas", "Hampir semua bahan punya takaran, dalam gram, sendok, atau jumlah buah. Tidak perlu menebak."),
+              ("Alat ditulis dari awal", "Kamu tahu butuh wajan, panci, atau teflon sebelum mulai. Ada juga saringan untuk resep yang cukup satu alat."),
+              ("Bahan dekat dengan langkah", "Daftar bahan selalu bisa dilihat tanpa kehilangan posisi, walau tangan sudah kotor.")]
     dapur = "".join(f'<li><img src="{berkas(d, f"aset/img/desain/dapur-{i}.webp")}" alt="{e(t)}" loading="lazy" width="296" height="228"></li>'
                     for i, t in enumerate(keterangan, 1))
     unggulan = [peta_resep[s] for s in ("ayam-bakar-madu", "martabak-manis", "rawon-sapi", "soto-ayam")]
@@ -696,14 +749,20 @@ def halaman_tentang() -> str:
       <img src="{berkas(d, 'aset/img/penjual-sayur.webp')}" alt="Pedagang sayur di pasar tradisional" width="1200" height="900">
       <div>
         <h2>Dari Purwokerto untuk dapur kosmu</h2>
-        <p>Situs ini berangkat dari tiga hal yang mengganggu saat memasak sambil membuka ponsel: takarannya tidak jelas, alatnya baru disebut di tengah langkah, dan daftar bahannya jauh di atas saat tangan sudah kotor.</p>
-        <p>Karena itu setiap resep di sini menulis alat dari awal, memberi takaran untuk bahannya, dan menaruh daftar bahan di dekat langkah memasak. Sumber resepnya ada di bagian bawah halaman.</p>
+        <p>Memasak sambil membuka ponsel sering merepotkan: takarannya tidak jelas, alatnya baru disebut di tengah langkah, dan daftar bahannya jauh di atas. Situs ini dibuat untuk membereskan tiga hal itu.</p>
+        <p>Setiap resep mencantumkan sumbernya di bagian bawah halaman.</p>
         <p>Nusantara Foodie adalah prototipe untuk mata kuliah Interaksi Manusia dan Komputer, Teknik Informatika, Universitas Muhammadiyah Purwokerto.</p>
         <p>Salam hangat,<br><strong>Bagus Maulana</strong></p>
       </div>
     </div>
-    <ul class="dapur">{dapur}</ul>
   </section>
+
+  <section class="seksi alasan">
+    <h2>Yang kami utamakan di setiap resep</h2>
+    <ul>{''.join(f'<li><h3>{e(j)}</h3><p>{e(t)}</p></li>' for j, t in alasan)}</ul>
+  </section>
+
+  <ul class="dapur">{dapur}</ul>
 
   {geser("Resep unggulan", [kartu_lebar(r, d) for r in unggulan])}
 
@@ -720,7 +779,7 @@ def halaman_tentang() -> str:
 # --- Akun dan 404 -----------------------------------------------------------
 def halaman_akun(mode: str) -> str:
     judul = "Buat akun" if mode == "daftar" else "Masuk"
-    return halaman(judul=f"{judul} | {SITUS}", d=1, aktif="masuk", pakai_langganan=False,
+    return halaman(judul=f"{judul} | {SITUS}", d=1, aktif="masuk",
                    isi=f'<div class="isi halaman-akun">{panel_akun(1, mode, False)}</div>',
                    ket=f"{judul} ke Nusantara Foodie.")
 
@@ -732,7 +791,7 @@ def halaman_404() -> str:
   <p>Alamatnya mungkin salah ketik atau sudah dipindah.</p>
   <a class="tombol" href="{ke(0, 'resep/')}">Cari resep</a>
 </section></div>"""
-    hasil = halaman(judul=f"Halaman tidak ditemukan | {SITUS}", d=0, aktif="", isi=isi, pakai_langganan=False,
+    hasil = halaman(judul=f"Halaman tidak ditemukan | {SITUS}", d=0, aktif="", isi=isi,
                     ket="Halaman yang kamu cari tidak ada.")
     # GitHub Pages menampilkan 404.html di alamat mana pun, jadi semua tautan
     # di halaman ini dihitung dari akar situs lewat <base>.

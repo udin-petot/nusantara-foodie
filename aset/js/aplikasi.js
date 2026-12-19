@@ -13,6 +13,16 @@ const cari = (pilih, induk = document) => induk.querySelector(pilih);
 const semua = (pilih, induk = document) => [...induk.querySelectorAll(pilih)];
 const akar = document.body.dataset.akar; // "", "../", atau "../../"
 
+/* --- Animasi ------------------------------------------------------------------ */
+// false kalau pengguna meminta gerakan dikurangi di pengaturan perangkatnya.
+const bolehGerak = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NAIK = [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }];
+const DENYUT = [{ transform: "scale(1)" }, { transform: "scale(1.35)" }, { transform: "scale(1)" }];
+
+function gerakkan(elemen, gambar, lama, jeda = 0) {
+  if (bolehGerak) elemen.animate(gambar, { duration: lama, delay: jeda, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "backwards" });
+}
+
 /* --- Penyimpanan ---------------------------------------------------------- */
 function baca(kunci, bawaan) {
   try {
@@ -77,10 +87,13 @@ function perbaruiHati() {
     if (teks) teks.textContent = tersimpan ? "Tersimpan" : "Simpan";
     else tombol.setAttribute("aria-label", tersimpan ? `Hapus ${judul} dari favorit` : `Simpan ${judul} ke favorit`);
   }
-  const angka = cari("[data-jumlah-favorit]");
-  angka.textContent = favorit.length;
-  angka.hidden = favorit.length === 0;
-  angka.parentElement.setAttribute("aria-label", `Favorit, ${favorit.length} resep`);
+  // Ada dua tautan Favorit: di navbar atas (laptop) dan navbar bawah (HP).
+  for (const tautan of semua("[data-tautan-favorit]")) {
+    const angka = cari("[data-jumlah-favorit]", tautan);
+    angka.textContent = favorit.length;
+    angka.hidden = favorit.length === 0;
+    tautan.setAttribute("aria-label", `Favorit, ${favorit.length} resep`);
+  }
 }
 
 function ubahFavorit(daftarBaru) {
@@ -104,6 +117,8 @@ document.addEventListener("click", (kejadian) => {
     }));
   } else {
     ubahFavorit([...favorit, slug]);
+    gerakkan(cari("svg", tombol), DENYUT, 350);
+    for (const angka of semua("[data-jumlah-favorit]")) gerakkan(angka, DENYUT, 350);
     tampilkanPesan("Tersimpan di Favorit", buatTautan("Lihat", `${akar}favorit/index.html`));
   }
 });
@@ -190,7 +205,11 @@ if (daftarResep) {
     const awal = (keadaan.hal - 1) * PER_HALAMAN;
     const tampil = menyaring ? lolos : lolos.slice(awal, awal + PER_HALAMAN);
 
-    for (const li of butir) li.hidden = !tampil.includes(li);
+    for (const li of butir) {
+      const baruTampil = li.hidden && tampil.includes(li);
+      li.hidden = !tampil.includes(li);
+      if (baruTampil) gerakkan(li, NAIK, 300);
+    }
     cari("[data-promo]").hidden = menyaring || keadaan.hal > 1;
     cari("[data-tercepat]").hidden = menyaring || keadaan.hal > 1;
 
@@ -241,6 +260,10 @@ if (daftarResep) {
 
   bacaAlamat();
   gambar();
+  // Di HP baris kategori bisa digeser; pastikan kategori yang terpilih kelihatan.
+  const baris = cari(".saringan");
+  const terpilih = cari('[aria-pressed="true"]', baris);
+  baris.scrollLeft = terpilih.offsetLeft - baris.offsetLeft - 24;
 }
 
 /* --- Halaman Blog: pencarian artikel ------------------------------------------------- */
@@ -273,6 +296,36 @@ if (cari("[data-blog]")) {
   gambar();
 }
 
+/* --- Beranda: slide resep populer ---------------------------------------------------------- */
+const populer = cari("[data-populer]");
+if (populer) {
+  const jalur = cari("[data-jalur-populer]", populer);
+  const slide = [...jalur.children];
+  const titik = semua("[data-titik]", populer);
+  const [kiri, kanan] = semua("[data-geser-populer]", populer);
+  let aktif = 0;
+
+  const tandai = () => {
+    // Slide yang aktif adalah yang tepi kirinya paling dekat dengan slide pertama saat belum digeser.
+    const jarak = slide.map((x) => Math.abs(x.offsetLeft - slide[0].offsetLeft - jalur.scrollLeft));
+    const terdekat = jarak.indexOf(Math.min(...jarak));
+    if (terdekat !== aktif) gerakkan(cari(".hero__foto img", slide[terdekat]), [{ transform: "scale(1.07)" }, { transform: "none" }], 900);
+    aktif = terdekat;
+    titik.forEach((t, i) => t.setAttribute("aria-current", i === aktif));
+    kiri.disabled = aktif === 0;
+    kanan.disabled = aktif === slide.length - 1;
+  };
+  const tampilkan = (nomor) => {
+    jalur.scrollTo({ left: slide[nomor].offsetLeft - slide[0].offsetLeft, behavior: bolehGerak ? "smooth" : "auto" });
+  };
+
+  kiri.addEventListener("click", () => tampilkan(aktif - 1));
+  kanan.addEventListener("click", () => tampilkan(aktif + 1));
+  titik.forEach((t, i) => t.addEventListener("click", () => tampilkan(i)));
+  jalur.addEventListener("scroll", tandai, { passive: true });
+  tandai();
+}
+
 /* --- Baris kartu yang bisa digeser ------------------------------------------------------ */
 for (const baris of semua("[data-geser]")) {
   const jalur = cari("[data-jalur]", baris);
@@ -283,8 +336,7 @@ for (const baris of semua("[data-geser]")) {
   };
   for (const tombol of [kiri, kanan]) {
     tombol.addEventListener("click", () => {
-      const halus = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      jalur.scrollBy({ left: tombol.dataset.arah * jalur.clientWidth, behavior: halus ? "smooth" : "auto" });
+      jalur.scrollBy({ left: tombol.dataset.arah * jalur.clientWidth, behavior: bolehGerak ? "smooth" : "auto" });
     });
   }
   jalur.addEventListener("scroll", periksa, { passive: true });
@@ -337,33 +389,23 @@ for (const dialog of semua("dialog")) {
   });
 }
 
-/* --- Menu HP dan menu profil ------------------------------------------------------------------ */
-const menu = cari("#menu");
-const tombolMenu = cari(".nav__buka");
+/* --- Menu profil ---------------------------------------------------------------------------- */
 const menuProfil = cari("#menu-profil");
 const tombolProfil = cari("[data-inisial]");
-
-function aturMenu(terbuka) {
-  menu.classList.toggle("terbuka", terbuka);
-  tombolMenu.setAttribute("aria-expanded", terbuka);
-  tombolMenu.setAttribute("aria-label", terbuka ? "Tutup menu" : "Buka menu");
-}
 
 function aturProfil(terbuka) {
   menuProfil.hidden = !terbuka;
   tombolProfil.setAttribute("aria-expanded", terbuka);
 }
 
-tombolMenu.addEventListener("click", () => aturMenu(!menu.classList.contains("terbuka")));
 tombolProfil.addEventListener("click", () => aturProfil(menuProfil.hidden));
 document.addEventListener("click", (kejadian) => {
-  if (!kejadian.target.closest(".nav__buka, #menu")) aturMenu(false);
   if (!kejadian.target.closest("[data-profil]")) aturProfil(false);
 });
 document.addEventListener("keydown", (kejadian) => {
-  if (kejadian.key !== "Escape") return;
-  if (menu.classList.contains("terbuka")) { aturMenu(false); tombolMenu.focus(); }
-  if (!menuProfil.hidden) { aturProfil(false); tombolProfil.focus(); }
+  if (kejadian.key !== "Escape" || menuProfil.hidden) return;
+  aturProfil(false);
+  tombolProfil.focus();
 });
 
 /* --- Akun (simulasi, tanpa server) ---------------------------------------------------------------- */
@@ -453,3 +495,27 @@ cari("[data-langganan]")?.addEventListener("submit", (kejadian) => {
 perbaruiHati();
 gambarFavorit();
 perbaruiAkun();
+
+/* --- Muncul saat digulir ---------------------------------------------------------------------------------- */
+// Elemen yang masih di bawah layar disembunyikan dulu, lalu naik pelan saat mulai terlihat.
+// Yang sudah terlihat sejak awal dibiarkan, supaya halaman tidak berkedip saat dibuka.
+if (bolehGerak) {
+  const sasaran = semua(`.judul-seksi, .judul-tengah, .kisi > li, .ubin-baris > li, .ubin-semua > li, .koki > *, .kisah > *,
+    .langganan, .geser, .blog-bagian > h2, .detail__langkah > h2, .langkah > li, .saran, .artikel__isi > *, .cerita__atas > *,
+    .alasan > h2, .alasan li, .dapur > li, .kaki__atas > *`).filter((x) => x.getBoundingClientRect().top > innerHeight || x.closest("[hidden]"));
+
+  const pengamat = new IntersectionObserver((daftar) => {
+    let urutan = 0; // elemen yang muncul bersamaan diberi jeda kecil supaya tampil bergiliran
+    for (const { target, isIntersecting, boundingClientRect } of daftar) {
+      if (!isIntersecting) continue;
+      pengamat.unobserve(target);
+      target.classList.remove("belum-muncul");
+      if (boundingClientRect.bottom > 0) gerakkan(target, NAIK, 450, Math.min(urutan++, 4) * 50);
+    }
+  }, { rootMargin: "99999px 0px -6% 0px" }); // yang sudah terlewati saat menggulir cepat ikut dimunculkan
+
+  for (const x of sasaran) {
+    x.classList.add("belum-muncul");
+    pengamat.observe(x);
+  }
+}
