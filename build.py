@@ -119,9 +119,13 @@ def tombol_hati(r: dict) -> str:
             f'aria-pressed="false" aria-label="Simpan {e(r["judul"])} ke favorit">{ikon("hati")}</button>')
 
 
-def kartu(r: dict, d: int, tingkat: str = "h3", rapat: bool = False) -> str:
+SEGERA = 'fetchpriority="high"'  # untuk foto yang langsung terlihat saat halaman dibuka
+NANTI = 'loading="lazy"'
+
+
+def kartu(r: dict, d: int, tingkat: str = "h3", rapat: bool = False, muat: str = NANTI) -> str:
     return f"""<article class="kartu{' kartu--rapat' if rapat else ''}">
-  <div class="kartu__foto">{foto(r['slug'], r['alt'], d)}</div>
+  <div class="kartu__foto">{foto(r['slug'], r['alt'], d, muat=muat)}</div>
   {tombol_hati(r)}
   <{tingkat} class="kartu__judul"><a href="{ke(d, f"resep/{r['slug']}/")}">{e(r['judul'])}</a></{tingkat}>
   <ul class="kartu__info">
@@ -271,10 +275,10 @@ def segel(nomor: int) -> str:
 
 def slide_populer(r: dict, nomor: int, jumlah: int) -> str:
     """Satu slide resep populer di bagian atas beranda."""
-    muat = 'fetchpriority="high"' if nomor == 1 else 'loading="lazy"'
+    muat = SEGERA if nomor == 1 else 'loading="lazy" fetchpriority="low"'
     return f"""<li class="hero" aria-label="{nomor} dari {jumlah}">
   <div class="hero__teks">
-    <p class="hero__label"><img src="aset/img/desain/gulungan.webp" alt="" width="30" height="30">Resep populer</p>
+    <p class="hero__label">{ikon('garpu')}Resep populer</p>
     <h2>{e(r['judul'])}</h2>
     <p class="hero__ringkas">{e(r['ringkasan'])}</p>
     <ul class="hero__info">
@@ -329,9 +333,9 @@ def halaman(*, judul: str, ket: str, d: int, aktif: str, isi: str, pakai_langgan
 <link rel="icon" href="{berkas(d, 'aset/ikon.svg')}" type="image/svg+xml">
 <link rel="preload" href="{berkas(d, 'aset/font/inter-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{berkas(d, 'aset/font/lobster-400.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{berkas(d, 'aset/css/font.css')}">
 <link rel="stylesheet" href="{berkas(d, 'aset/css/gaya.css')}">
 <script src="{berkas(d, 'aset/js/aplikasi.js')}" defer></script>
+<script type="speculationrules">{{"prefetch": [{{"where": {{"href_matches": "/nusantara-foodie/*"}}, "eagerness": "moderate"}}]}}</script>
 </head>
 <body data-akar="{'../' * d}">
 <a class="lewati" href="#isi">Langsung ke isi</a>
@@ -484,7 +488,7 @@ def halaman_resep() -> str:
     pil += [f'<button class="pil" type="button" data-kategori="{k["slug"]}" aria-pressed="false">{e(k["nama"])}</button>'
             for k in kategori]
     butir = [f'<li data-resep data-kelompok="{" ".join(r["kategori"])}" data-menit="{total_menit(r)}" '
-             f'data-alat="{len(r["alatMasak"])}" data-teks="{e(teks_cari(r))}">{kartu(r, d)}</li>' for r in resep]
+             f'data-alat="{len(r["alatMasak"])}" data-teks="{e(teks_cari(r))}">{kartu(r, d, muat=SEGERA if i < 1 else NANTI)}</li>' for i, r in enumerate(resep)]
     butir.insert(5, f"<li data-promo>{promo(d)}</li>")
     tercepat = sorted(resep, key=total_menit)[:6]
     saran = [peta_resep[s] for s in ("nasi-goreng-telur", "ayam-bakar-madu", "nasi-gila", "martabak-manis")]
@@ -538,7 +542,7 @@ def halaman_satu_kategori(k: dict) -> str:
 <div class="isi">
   {remah(d, ("Beranda", ""), ("Kategori", "kategori/"), akhir=k['nama'])}
   {kepala_tengah(k['nama'], f"{len(isinya)} resep dalam kategori ini.")}
-  <ul class="kisi">{''.join(f'<li>{kartu(r, d, "h2")}</li>' for r in isinya)}</ul>
+  <ul class="kisi">{''.join(f'<li>{kartu(r, d, "h2", muat=SEGERA if i < 1 else NANTI)}</li>' for i, r in enumerate(isinya))}</ul>
   <p class="tengah"><a class="tombol tombol--garis" href="{ke(d, 'kategori/')}">Lihat kategori lain</a></p>
 </div>"""
     return halaman(judul=f"Resep {k['nama']} | {SITUS}", d=d, aktif="resep", isi=isi,
@@ -651,9 +655,9 @@ def halaman_favorit() -> str:
 
 
 # --- Blog -------------------------------------------------------------------
-def kartu_blog(p: dict, d: int, gelap: bool = False) -> str:
+def kartu_blog(p: dict, d: int, gelap: bool = False, muat: str = NANTI) -> str:
     return f"""<article class="kartu-blog{' kartu-blog--gelap' if gelap else ''}">
-  {foto(p['foto'], p['alt'], d)}
+  {foto(p['foto'], p['alt'], d, muat=muat)}
   <div class="kartu-blog__isi">
     <h3>{e(p['judul'])}</h3>
     <p>{e(p['ringkasan'])}</p>
@@ -673,7 +677,7 @@ def halaman_blog() -> str:
         for p in blog:
             if p["bagian"] == kunci:
                 teks = " ".join([p["judul"], p["ringkasan"], *(b["isi"] for b in p["isi"])])
-                butir += f'<li data-artikel data-teks="{e(teks)}">{kartu_blog(p, d, gelap)}</li>'
+                butir += f'<li data-artikel data-teks="{e(teks)}">{kartu_blog(p, d, gelap, SEGERA if p is blog[0] else NANTI)}</li>'
         bagian += f'<section class="blog-bagian" data-bagian><h2>{e(judul)}</h2><ul class="kisi">{butir}</ul></section>'
     isi = f"""
 <div class="isi" data-blog>
