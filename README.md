@@ -53,7 +53,7 @@ Jangan mengubah file di `resep/`, `kategori/`, atau `blog/` secara langsung, kar
 ditulis ulang setiap kali `build.py` dijalankan.
 
 Resep baru butuh dua foto di `aset/img/`: `<slug>.webp` (1200x900) dan `<slug>-kecil.webp`
-(600x450), ditambah entri di `data/resep.json` dan `data/kredit.json`.
+(720x540), ditambah entri di `data/resep.json` dan `data/kredit.json`.
 
 ## Foto
 

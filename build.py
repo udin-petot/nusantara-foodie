@@ -102,11 +102,16 @@ def ikon(nama: str) -> str:
 
 
 # --- Komponen ---------------------------------------------------------------
-def foto_resep(r: dict, d: int, sizes: str) -> str:
-    kecil = berkas(d, f"aset/img/{r['slug']}-kecil.webp")
-    besar = berkas(d, f"aset/img/{r['slug']}.webp")
-    return (f'<img src="{kecil}" srcset="{kecil} 600w, {besar} 1200w" sizes="{sizes}" '
-            f'alt="{e(r["alt"])}" loading="lazy" width="600" height="450">')
+def foto(nama: str, alt: str, d: int, sizes: str = "", muat: str = 'loading="lazy"') -> str:
+    """Foto dengan dua ukuran: -kecil (720 px) dan penuh (1200 px).
+    Tanpa sizes, hanya versi kecil yang dipakai. Dengan sizes, browser memilih
+    sendiri ukuran yang pas dengan lebar layarnya, supaya hemat kuota."""
+    if nama.startswith("desain/"):  # gambar dari Figma hanya punya satu ukuran
+        return f'<img src="{berkas(d, f"aset/img/{nama}.webp")}" alt="{e(alt)}" width="843" height="312" {muat}>'
+    kecil = berkas(d, f"aset/img/{nama}-kecil.webp")
+    besar = berkas(d, f"aset/img/{nama}.webp")
+    pilihan = f'srcset="{kecil} 720w, {besar} 1200w" sizes="{sizes}" ' if sizes else ""
+    return f'<img src="{kecil}" {pilihan}alt="{e(alt)}" width="1200" height="900" {muat}>'
 
 
 def tombol_hati(r: dict) -> str:
@@ -116,7 +121,7 @@ def tombol_hati(r: dict) -> str:
 
 def kartu(r: dict, d: int, tingkat: str = "h3", rapat: bool = False) -> str:
     return f"""<article class="kartu{' kartu--rapat' if rapat else ''}">
-  <div class="kartu__foto">{foto_resep(r, d, '(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw')}</div>
+  <div class="kartu__foto">{foto(r['slug'], r['alt'], d)}</div>
   {tombol_hati(r)}
   <{tingkat} class="kartu__judul"><a href="{ke(d, f"resep/{r['slug']}/")}">{e(r['judul'])}</a></{tingkat}>
   <ul class="kartu__info">
@@ -129,7 +134,7 @@ def kartu(r: dict, d: int, tingkat: str = "h3", rapat: bool = False) -> str:
 
 def kartu_lebar(r: dict, d: int) -> str:
     return f"""<article class="kartu-lebar">
-  <div class="kartu-lebar__foto">{foto_resep(r, d, '(min-width: 760px) 620px, 90vw')}</div>
+  <div class="kartu-lebar__foto">{foto(r['slug'], r['alt'], d, '(min-width: 621px) 620px, 340px')}</div>
   {tombol_hati(r)}
   <div class="kartu-lebar__isi">
     <h3>{e(r['judul'])}</h3>
@@ -282,7 +287,7 @@ def slide_populer(r: dict, nomor: int, jumlah: int) -> str:
       <a class="tombol" href="{ke(0, f"resep/{r['slug']}/")}" aria-label="Lihat resep {e(r['judul'])}">Lihat resep{ikon('kanan')}</a>
     </div>
   </div>
-  <div class="hero__foto"><img src="aset/img/{r['slug']}.webp" alt="{e(r['alt'])}" width="1200" height="900" {muat}></div>
+  <div class="hero__foto">{foto(r['slug'], r['alt'], 0, '(min-width: 1000px) 860px, (min-width: 621px) 90vw, 340px', muat)}</div>
   {segel(nomor)}
 </li>"""
 
@@ -581,7 +586,7 @@ def halaman_detail(r: dict) -> str:
 
   <div class="detail">
     <div class="detail__foto">
-      <img src="{berkas(d, f"aset/img/{r['slug']}.webp")}" alt="{e(r['alt'])}" width="1200" height="900" fetchpriority="high">
+      {foto(r['slug'], r['alt'], d, '(min-width: 1000px) 840px, (min-width: 621px) 90vw, 340px', 'fetchpriority="high"')}
       <p>{e(r['ringkasan'])}</p>
       <p class="detail__alat"><b>Alat yang dipakai:</b> {e(', '.join(x.lower() for x in r['alatMasak'] + r['alatLain']))}.</p>
     </div>
@@ -646,13 +651,9 @@ def halaman_favorit() -> str:
 
 
 # --- Blog -------------------------------------------------------------------
-def foto_blog(p: dict, d: int) -> str:
-    return berkas(d, f"aset/img/{p['foto']}.webp")
-
-
 def kartu_blog(p: dict, d: int, gelap: bool = False) -> str:
     return f"""<article class="kartu-blog{' kartu-blog--gelap' if gelap else ''}">
-  <img src="{foto_blog(p, d)}" alt="{e(p['alt'])}" loading="lazy" width="600" height="330">
+  {foto(p['foto'], p['alt'], d)}
   <div class="kartu-blog__isi">
     <h3>{e(p['judul'])}</h3>
     <p>{e(p['ringkasan'])}</p>
@@ -704,7 +705,7 @@ def halaman_artikel(p: dict) -> str:
       {penulis(f"{tanggal(p['tanggal'])} · {lama_baca(p)}")}
       <p class="artikel__ringkas">{e(p['ringkasan'])}</p>
     </header>
-    <img src="{foto_blog(p, d)}" alt="{e(p['alt'])}" width="1200" height="600" fetchpriority="high">
+    {foto(p['foto'], p['alt'], d, '(min-width: 1000px) 1000px, (min-width: 621px) 90vw, 340px', 'fetchpriority="high"')}
     <div class="artikel__badan">
       <div class="artikel__isi">{isi_artikel}</div>
       <div class="artikel__bagikan"><p>Bagikan artikel ini</p><button class="tombol tombol--garis tombol--kecil" type="button" data-bagikan>{ikon('bagikan')}<b>Bagikan</b></button></div>
@@ -746,7 +747,7 @@ def halaman_tentang() -> str:
 
   <section class="cerita">
     <div class="cerita__atas">
-      <img src="{berkas(d, 'aset/img/penjual-sayur.webp')}" alt="Pedagang sayur di pasar tradisional" width="1200" height="900">
+      {foto('penjual-sayur', 'Pedagang sayur di pasar tradisional', d, '(min-width: 1000px) 610px, (min-width: 621px) 90vw, 340px')}
       <div>
         <h2>Dari Purwokerto untuk dapur kosmu</h2>
         <p>Memasak sambil membuka ponsel sering merepotkan: takarannya tidak jelas, alatnya baru disebut di tengah langkah, dan daftar bahannya jauh di atas. Situs ini dibuat untuk membereskan tiga hal itu.</p>
@@ -805,7 +806,8 @@ def periksa() -> None:
     for r in resep:
         assert r["bahan"] and r["langkah"] and r["alatMasak"] and r["sumber"], f"{r['slug']}: data belum lengkap"
         assert all(k in nama_kategori for k in r["kategori"]), f"{r['slug']}: kategori tidak dikenal"
-        assert (AKAR / f"aset/img/{r['slug']}.webp").exists(), f"{r['slug']}: foto tidak ada"
+        for akhiran in ("", "-kecil"):
+            assert (AKAR / f"aset/img/{r['slug']}{akhiran}.webp").exists(), f"{r['slug']}{akhiran}: foto tidak ada"
 
 
 if __name__ == "__main__":
