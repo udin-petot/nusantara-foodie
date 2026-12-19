@@ -4,105 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog &amp; Artikel | Nusantara Foodie</title>
-<meta name="description" content="Catatan dapur Nusantara Foodie: tips memasak, cara menyimpan bahan, dan bumbu dasar.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nusantara Foodie">
+<meta name="description" content="Tips memasak dan trik dapur untuk anak kos.">
 <meta property="og:title" content="Blog &amp; Artikel | Nusantara Foodie">
-<meta property="og:description" content="Catatan dapur Nusantara Foodie: tips memasak, cara menyimpan bahan, dan bumbu dasar.">
+<meta property="og:description" content="Tips memasak dan trik dapur untuk anak kos.">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="../aset/ikon.svg" type="image/svg+xml">
-<link rel="preload" href="../aset/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../aset/css/font.css">
 <link rel="stylesheet" href="../aset/css/gaya.css">
+<script src="../aset/js/aplikasi.js" defer></script>
 </head>
-<body class="">
+<body data-akar="../">
 <a class="lewati" href="#isi">Langsung ke isi</a>
 
-<header class="kepala">
-  <div class="isi">
-    <div class="nav">
-      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
-      <nav class="nav__tautan" aria-label="Menu utama"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../tentang/index.html">Tentang</a></nav>
-      <div class="nav__aksi">
-        <a class="nav__hati" href="../favorit/index.html" data-ada="false" aria-label="Resep favorit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav__hitung" data-hitung-favorit></span>
-        </a>
-        <a class="tombol nav__masuk" href="../masuk/index.html">Masuk</a>
-        <button class="nav__buka" type="button" data-buka-menu aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+<header class="isi kepala">
+  <div class="nav">
+    <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+    <nav class="nav__menu" id="menu" aria-label="Menu utama"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../tentang/index.html">Tentang kami</a></nav>
+    <div class="nav__aksi">
+      <a class="nav__hati" href="../favorit/index.html" aria-label="Favorit">
+        <span class="nav__bulat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="nav__angka" data-jumlah-favorit hidden></span>
+      </a>
+      <a class="tombol nav__masuk" href="../masuk/index.html" data-buka-akun="masuk" data-tamu>Masuk</a>
+      <div class="profil" data-profil hidden>
+        <button class="profil__inisial" type="button" aria-expanded="false" aria-controls="menu-profil" data-inisial></button>
+        <div class="profil__menu" id="menu-profil" hidden>
+          <p class="profil__nama" data-nama></p>
+          <p class="profil__email" data-email></p>
+          <a href="../favorit/index.html">Resep favorit</a>
+          <button type="button" data-keluar>Keluar</button>
+        </div>
       </div>
+      <button class="nav__buka" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <nav id="menu-hp" class="nav__hp" data-menu-hp data-buka="false" aria-label="Menu ponsel"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../tentang/index.html">Tentang</a><a href="../masuk/index.html">Masuk</a><a href="../favorit/index.html">Favorit</a></nav>
   </div>
 </header>
 
 <main id="isi">
 
-<div class="isi">
+<div class="isi" data-blog>
   <div class="kepala-halaman">
-    <h1>Blog &amp; Artikel</h1>
-    <p class="kepala-halaman__ket">Catatan dapur: tips, trik, dan hal-hal kecil yang membuat masakan harian lebih enak.</p>
-  </div>
-
-  <a class="blog-utama" href="../blog/rempah-segar-vs-kering/index.html">
-    <div class="blog-utama__foto">
-      <img src="../aset/img/rempah.webp" alt="Aneka rempah dan bumbu dapur di atas meja kayu" width="640" height="480">
-    </div>
-    <div class="blog-utama__teks">
-      <p class="mata-kecil">Terbaru · 2 Desember 2026 · 4 menit baca</p>
-      <h2>Rempah segar vs. rempah kering: kapan pakai yang mana</h2>
-      <p>Bukan soal mana yang lebih bagus, tapi soal kapan masing-masing masuk ke wajan.</p>
-    </div>
-  </a>
-
-  <div class="grid-blog">
-    <a class="kartu-blog" href="../blog/memperbaiki-masakan/index.html">
-      <span class="kartu-blog__foto"><img src="../aset/img/sayur-bening-bayam-kecil.webp" alt="Semangkuk sayur bening bayam dengan jagung" loading="lazy" width="600" height="450"></span>
-      <span class="kartu-blog__isi">
-        <span class="kartu-blog__meta">24 November 2026 · 5 menit baca</span>
-        <h3>Terlalu asin atau terlalu manis? Cara memperbaiki masakan</h3>
-        <p>Empat perbaikan yang bisa dilakukan tanpa membuang seluruh masakan.</p>
-      </span>
-    </a><a class="kartu-blog" href="../blog/menyimpan-bahan/index.html">
-      <span class="kartu-blog__foto"><img src="../aset/img/sayur-pasar-kecil.webp" alt="Aneka sayur segar di pasar tradisional" loading="lazy" width="600" height="450"></span>
-      <span class="kartu-blog__isi">
-        <span class="kartu-blog__meta">15 November 2026 · 4 menit baca</span>
-        <h3>Menyimpan bahan dapur supaya tidak cepat rusak</h3>
-        <p>Kulkas bukan solusi untuk semua bahan. Beberapa justru lebih awet di suhu ruang.</p>
-      </span>
-    </a><a class="kartu-blog" href="../blog/bumbu-dasar/index.html">
-      <span class="kartu-blog__foto"><img src="../aset/img/penjual-sayur-kecil.webp" alt="Pedagang sayur di pasar tradisional" loading="lazy" width="600" height="450"></span>
-      <span class="kartu-blog__isi">
-        <span class="kartu-blog__meta">6 November 2026 · 6 menit baca</span>
-        <h3>Mengenal bumbu dasar masakan Indonesia</h3>
-        <p>Tiga bumbu dasar yang menutup sebagian besar resep di situs ini.</p>
-      </span>
-    </a>
-  </div>
+  <h1>Blog &amp; Artikel</h1>
+  <p>Tips memasak harian, cara memilih alat, dan trik dapur untuk anak kos.</p>
+  <form class="cari" role="search" action="../blog/index.html" method="get">
+  <label class="sr-only" for="cari">Cari artikel</label>
+  <input id="cari" type="search" name="cari" data-cari placeholder="Cari artikel" autocomplete="off">
+  <button class="tombol" type="submit">Cari</button>
+</form>
 </div>
-
+  <p class="blog-status" role="status" data-status-blog></p>
+  <section class="blog-bagian" data-bagian><h2>Menguasai dasar-dasarnya</h2><ul class="kisi"><li data-artikel data-teks="Alat masak pertama untuk dapur kos Satu wajan dan satu panci sudah cukup untuk 16 dari 19 resep di sini. Tidak perlu membeli satu set alat masak sekaligus. Kami menghitung alat yang dipakai semua resep di Nusantara Foodie, dan hasilnya lebih sedikit dari dugaan kami. Mulai dari wajan Tujuh resep hanya memakai wajan: nasi goreng, orek tempe, tumis kangkung, sampai ayam goreng. Pilih yang cukup dalam supaya bisa dipakai untuk menumis dan menggoreng. Lalu panci Tambah satu panci, dan pilihanmu naik menjadi 16 resep. Panci dipakai untuk merebus telur dan mie, membuat sayur bening, sampai memasak rawon. Teflon bisa menyusul Tiga resep sisanya memakai teflon: sate ayam, ayam bakar madu, dan martabak manis. Beli ini belakangan, setelah kamu tahu memang sering memasak. Alat kecil yang sering dipakai Pisau, talenan, dan spatula muncul di hampir semua resep. Untuk bumbu halus, ulekan sudah cukup. Blender hanya membuatnya lebih cepat. Kalau alatmu masih satu, nyalakan saringan “Cukup 1 alat masak” di halaman Resep."><article class="kartu-blog">
+  <img src="../aset/img/desain/kisah-wajan.webp" alt="Wajan tembaga berisi sayuran yang mengepul di atas kompor" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Alat masak pertama untuk dapur kos</h3>
+    <p>Satu wajan dan satu panci sudah cukup untuk 16 dari 19 resep di sini.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 19 Desember 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/alat-masak-pertama/index.html" aria-label="Baca Alat masak pertama untuk dapur kos">Baca</a></div>
+  </div>
+</article></li><li data-artikel data-teks="Menakar bahan tanpa timbangan Sendok makan, sendok teh, dan label kemasan sudah cukup untuk hampir semua resep. Banyak resep menulis gram, padahal tidak semua kamar kos punya timbangan. Untungnya sebagian besar takaran bisa didekati dengan alat yang sudah ada. Hafalkan dua sendok Di semua resep kami, 1 sendok makan (sdm) berarti 15 ml dan 1 sendok teh (sdt) berarti 5 ml. Jadi tiga sendok teh sama dengan satu sendok makan. Ratakan permukaannya, jangan dibiarkan menggunung. Air: pakai botol minum Botol air mineral punya tulisan isi bersih di labelnya. Botol 600 ml yang diisi sepertiga berarti kira-kira 200 ml, cukup untuk orek tempe atau seblak. Bahan kemasan: bagi dari labelnya Tepung 500 g yang dipakai setengah bungkus berarti 250 g. Cara ini juga berlaku untuk margarin, mie kering, dan bakso kemasan. Kapan harus lebih teliti Tumisan dan sup memaafkan takaran yang meleset sedikit. Adonan seperti martabak tidak, karena perbandingan tepung, air, dan ragi menentukan hasilnya. Untuk adonan, usahakan meminjam timbangan."><article class="kartu-blog">
+  <img src="../aset/img/martabak-manis.webp" alt="Potongan martabak manis dengan taburan cokelat dan keju" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Menakar bahan tanpa timbangan</h3>
+    <p>Sendok makan, sendok teh, dan label kemasan sudah cukup untuk hampir semua resep.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 19 Desember 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/menakar-tanpa-timbangan/index.html" aria-label="Baca Menakar bahan tanpa timbangan">Baca</a></div>
+  </div>
+</article></li><li data-artikel data-teks="Mengenal bumbu dasar masakan Indonesia Tiga bumbu dasar yang menutup sebagian besar resep di situs ini. Hampir semua resep di Nusantara Foodie memakai salah satu dari tiga kombinasi bumbu. Kalau tiga ini sudah hafal, resep baru jadi lebih mudah diikuti karena tinggal menyesuaikan proporsinya. Bumbu merah Bawang merah, bawang putih, dan cabai merah. Dipakai untuk balado, sambal, dan masakan pedas. Semakin banyak cabai, semakin tajam rasanya, tapi bawang merahnya jangan dikurangi karena itu yang memberi rasa gurih. Bumbu kuning Bawang merah, bawang putih, kunyit, dan kemiri. Dasar dari soto, opor, dan pepes. Kunyit memberi warna dan rasa earthy yang khas, sementara kemiri membuat kuah terasa lebih kental. Bumbu putih Bawang putih dan merica, kadang ditambah jahe. Dipakai untuk sup, tumis, dan masakan yang ingin menonjolkan rasa bahan utama. Paling sering dipakai di resep-resep cepat seperti tumis kangkung dan mie goreng. Satu hal yang sering terlewat: bumbu harus ditumis sampai harum sebelum bahan lain masuk. Bawang yang masih mentah membuat masakan terasa langu, dan itu tidak bisa diperbaiki di akhir."><article class="kartu-blog">
+  <img src="../aset/img/penjual-sayur.webp" alt="Pedagang sayur di pasar tradisional" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Mengenal bumbu dasar masakan Indonesia</h3>
+    <p>Tiga bumbu dasar yang menutup sebagian besar resep di situs ini.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 6 November 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/bumbu-dasar/index.html" aria-label="Baca Mengenal bumbu dasar masakan Indonesia">Baca</a></div>
+  </div>
+</article></li></ul></section><section class="blog-bagian" data-bagian><h2>Memuaskan selera setiap orang</h2><ul class="kisi"><li data-artikel data-teks="Mengatur pedas supaya semua bisa makan Satu masakan bisa dinikmati yang doyan pedas dan yang tidak. Makan bareng teman kos sering berakhir dengan satu orang kepedasan. Pedasnya sebenarnya bisa diatur sejak cabai dipotong. Buang bagian putihnya Rasa pedas cabai paling banyak ada di selaput putih tempat biji menempel. Belah cabai, kerok bagian itu, dan masakan tetap merah dengan pedas yang jauh berkurang. Cuci tangan setelahnya sebelum menyentuh mata. Pisahkan sambalnya Masak versi tidak pedas dulu, lalu sajikan cabai sebagai sambal di piring lain. Cara ini paling mudah untuk tahu telur, mendoan, dan bakso. Masukkan sedikit demi sedikit Menambah cabai selalu bisa, menguranginya sulit. Mulai dari setengah takaran, cicipi, lalu tambah. Kalau terlanjur kepedasan Minum susu lebih membantu daripada air, karena protein susu mengikat zat pedas di lidah. Nasi putih juga membantu."><article class="kartu-blog kartu-blog--gelap">
+  <img src="../aset/img/telur-balado.webp" alt="Telur rebus berlumur sambal balado merah di mangkuk putih" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Mengatur pedas supaya semua bisa makan</h3>
+    <p>Satu masakan bisa dinikmati yang doyan pedas dan yang tidak.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 19 Desember 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/mengatur-pedas/index.html" aria-label="Baca Mengatur pedas supaya semua bisa makan">Baca</a></div>
+  </div>
+</article></li><li data-artikel data-teks="Lauk tanpa daging dari tempe, tahu, dan telur Tiga bahan yang gampang dicari di warung, dengan resep yang sudah ada di sini. Lauk tidak harus ayam atau sapi. Tempe, tahu, dan telur mudah ditemukan di warung dekat kos dan cepat matang. Tempe: untuk stok beberapa hari Orek tempe basah dimasak sampai kuahnya meresap, jadi rasanya tetap enak saat dihangatkan. Kalau mau yang langsung habis, mendoan matang dalam 25 menit. Tahu: untuk yang suka renyah Tahu mudah hancur kalau basah. Tiriskan dulu sebelum dicampur telur, lalu goreng dalam minyak panas supaya luarnya cepat kering. Telur: paling fleksibel Telur bisa jadi lauk utama seperti telur balado, atau pelengkap di nasi goreng dan seblak. Kalau kamu vegetarian Periksa juga bumbunya. Saus tiram, terasi, dan sebagian kaldu bubuk dibuat dari bahan hewani. Kaldu jamur dan kecap bisa jadi pengganti."><article class="kartu-blog kartu-blog--gelap">
+  <img src="../aset/img/orek-tempe.webp" alt="Potongan orek tempe kecokelatan dengan irisan cabai di piring putih" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Lauk tanpa daging dari tempe, tahu, dan telur</h3>
+    <p>Tiga bahan yang gampang dicari di warung, dengan resep yang sudah ada di sini.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 19 Desember 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/lauk-tanpa-daging/index.html" aria-label="Baca Lauk tanpa daging dari tempe, tahu, dan telur">Baca</a></div>
+  </div>
+</article></li><li data-artikel data-teks="Memasak untuk satu orang tanpa banyak sisa Cara membagi resep dan menyimpan sisanya dengan aman. Kebanyakan resep ditulis untuk dua sampai lima porsi. Kalau kamu makan sendiri, ada dua pilihan: kecilkan resepnya, atau masak penuh lalu simpan. Mengecilkan resep Bagi semua bahan dengan angka yang sama. Untuk garam dan cabai, masukkan sedikit lebih kurang dari hasil hitungan, lalu cicipi. Waktu masaknya biasanya lebih singkat karena isi wajan lebih sedikit. Resep yang enak disimpan Orek tempe, ayam kecap, dan rawon cocok dimasak penuh. Tumis kangkung dan mendoan sebaliknya: masak secukupnya karena cepat layu atau lembek. Menyimpan dengan aman Masukkan sisa masakan ke kulkas paling lama dua jam setelah matang, dalam wadah tertutup. Saat dimakan lagi, panaskan sampai benar-benar mengepul, dan jangan menghangatkan sisa yang sama berkali-kali. Nasi sisa justru berguna Nasi dingin dari kulkas tidak lengket saat digoreng. Itu alasan resep nasi goreng kami memintanya."><article class="kartu-blog kartu-blog--gelap">
+  <img src="../aset/img/nasi-goreng-telur.webp" alt="Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Memasak untuk satu orang tanpa banyak sisa</h3>
+    <p>Cara membagi resep dan menyimpan sisanya dengan aman.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 19 Desember 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/masak-untuk-satu-orang/index.html" aria-label="Baca Memasak untuk satu orang tanpa banyak sisa">Baca</a></div>
+  </div>
+</article></li></ul></section><section class="blog-bagian" data-bagian><h2>Tips &amp; trik</h2><ul class="kisi"><li data-artikel data-teks="Rempah segar vs. rempah kering: kapan pakai yang mana Bukan soal mana yang lebih bagus, tapi soal kapan masing-masing masuk ke wajan. Kalau belanja di pasar, bawang, jahe, dan kunyit selalu tersedia segar. Tapi di kosan, stok segar sering berakhir lembek di kulkas karena cuma dipakai sesekali. Rempah kering menyelesaikan masalah itu, dengan satu kompromi: aromanya tidak sekuat yang segar. Yang sebaiknya tetap segar Bawang merah, bawang putih, dan cabai sebaiknya tetap segar. Ketiganya adalah dasar hampir semua masakan Indonesia, dan versi bubuknya punya rasa yang jauh lebih datar. Kalau mau lebih tahan lama, cincang lalu simpan di freezer dalam wadah kecil. Yang aman memakai versi kering Kunyit, jahe, ketumbar, dan kemiri bisa memakai versi bubuk tanpa banyak kehilangan karakter. Untuk kunyit, bubuknya bahkan lebih praktis karena tidak mengotori ulekan dan tidak meninggalkan warna kuning di tangan. Aturan praktisnya Kalau bumbu itu terlihat bentuknya di masakan, pakai yang segar. Kalau bumbu itu diblender sampai halus dan cuma menyumbang rasa, versi kering sudah cukup."><article class="kartu-blog">
+  <img src="../aset/img/rempah.webp" alt="Aneka rempah dan bumbu dapur di atas meja kayu" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Rempah segar vs. rempah kering: kapan pakai yang mana</h3>
+    <p>Bukan soal mana yang lebih bagus, tapi soal kapan masing-masing masuk ke wajan.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 2 Desember 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/rempah-segar-vs-kering/index.html" aria-label="Baca Rempah segar vs. rempah kering: kapan pakai yang mana">Baca</a></div>
+  </div>
+</article></li><li data-artikel data-teks="Terlalu asin atau terlalu manis? Cara memperbaiki masakan Empat perbaikan yang bisa dilakukan tanpa membuang seluruh masakan. Masakan yang kelebihan garam bukan berarti harus dibuang. Yang berubah sebenarnya hanya keseimbangan rasanya, dan itu bisa dikembalikan. Kalau terlalu asin Tambahkan volume. Kentang, tahu, atau sayur berpati menyerap sebagian garam dan menambah porsi. Kalau kuahnya yang asin, buang sebagian lalu encerkan dengan air baru dan didihkan ulang. Sedikit gula juga bisa menutupi rasa asin, tapi jangan sampai jadi manis. Kalau terlalu manis Tambahkan asam dan garam. Perasan jeruk nipis atau sedikit cuka mengembalikan rasa gurih yang hilang. Untuk masakan bersantan, tambahkan lebih banyak santan cair atau air, bukan gula. Kalau terlalu pedas Santan, telur, atau kentang menyerap capsaicin lebih baik daripada air. Menambahkan air justru menyebarkan pedasnya ke seluruh kuah. Kalau gosong Pindahkan bagian yang tidak gosong ke panci lain, jangan dikeruk dari dasar. Rasa gosong tidak bisa dihilangkan dengan bumbu tambahan."><article class="kartu-blog">
+  <img src="../aset/img/sayur-bening-bayam.webp" alt="Semangkuk sayur bening bayam dengan jagung" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Terlalu asin atau terlalu manis? Cara memperbaiki masakan</h3>
+    <p>Empat perbaikan yang bisa dilakukan tanpa membuang seluruh masakan.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 24 November 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/memperbaiki-masakan/index.html" aria-label="Baca Terlalu asin atau terlalu manis? Cara memperbaiki masakan">Baca</a></div>
+  </div>
+</article></li><li data-artikel data-teks="Menyimpan bahan dapur supaya tidak cepat rusak Kulkas bukan solusi untuk semua bahan. Beberapa justru lebih awet di suhu ruang. Anak kos biasanya punya kulkas kecil, dan isinya bercampur antara bahan mentah dan sisa masakan. Sedikit aturan penyimpanan bisa menghemat banyak bahan yang terbuang. Jangan masuk kulkas Bawang merah, bawang putih, dan kentang lebih awet di tempat gelap dan kering. Di kulkas, bawang justru berjamur lebih cepat dan kentang berubah manis. Tomat juga lebih baik di suhu ruang kalau akan dipakai dalam dua hari. Wajib masuk kulkas Daun bawang, seledri, sawi, dan tauge cepat layu. Bungkus dengan tisu dapur lalu masukkan wadah tertutup. Tisu menyerap uap dan membuat sayur bertahan beberapa hari lebih lama. Bumbu halus Bumbu yang sudah diblender bisa disimpan di cetakan es batu. Satu blok setara satu kali masak, dan bisa langsung dimasukkan ke wajan tanpa dicairkan."><article class="kartu-blog">
+  <img src="../aset/img/sayur-pasar.webp" alt="Aneka sayur segar di pasar tradisional" loading="lazy" width="600" height="330">
+  <div class="kartu-blog__isi">
+    <h3>Menyimpan bahan dapur supaya tidak cepat rusak</h3>
+    <p>Kulkas bukan solusi untuk semua bahan. Beberapa justru lebih awet di suhu ruang.</p>
+    <div class="kartu-blog__kaki"><span>1 menit baca · 15 November 2026</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../blog/menyimpan-bahan/index.html" aria-label="Baca Menyimpan bahan dapur supaya tidak cepat rusak">Baca</a></div>
+  </div>
+</article></li></ul></section>
+  <section class="kosong" data-kosong-blog hidden>
+    <span class="kosong__ikon" aria-hidden="true">?</span>
+    <h2>Tidak ada artikel yang cocok</h2>
+    <p>Coba kata lain seperti bumbu, pedas, atau wajan.</p>
+    <button class="tombol" type="button" data-hapus-blog>Lihat semua artikel</button>
+  </section>
+</div>
+<section class="isi seksi">
+  <div class="langganan">
+    <img class="langganan__kiri" src="../aset/img/desain/langganan-kiri.webp" alt="" loading="lazy" width="344" height="207">
+    <img class="langganan__daun" src="../aset/img/desain/langganan-daun.webp" alt="" loading="lazy" width="81" height="102">
+    <img class="langganan__kanan" src="../aset/img/desain/langganan-kanan.webp" alt="" loading="lazy" width="240" height="232">
+    <h2>Kelezatan langsung di email kamu</h2>
+    <p>Dapatkan inspirasi resep terbaru, tips memasak praktis, dan ide menu lezat.</p>
+    <form data-langganan>
+      <label class="sr-only" for="surel">Alamat email</label>
+      <input id="surel" type="email" placeholder="Alamat email kamu" autocomplete="email" required>
+      <button class="tombol" type="submit">Berlangganan</button>
+    </form>
+    <p class="langganan__kabar" role="status" data-kabar-langganan></p>
+  </div>
+</section>
 </main>
 
-<footer class="kaki">
-  <div class="isi">
-    <div class="kaki__atas">
-      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
-      <nav class="kaki__tautan" aria-label="Menu kaki">
-        <a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../tentang/index.html">Tentang</a>
-        <a href="../favorit/index.html">Favorit</a>
-      </nav>
-      <div class="kaki__sosial">
-        <a href="../tentang/index.html#kontak" aria-label="Hubungi kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-        <a href="../blog/index.html" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg></a>
-      </div>
-    </div>
-    <div class="kaki__bawah">
-      <p>© <span data-tahun>2026</span> Nusantara Foodie. Prototipe tugas Interaksi Manusia dan Komputer.</p>
-      <p>Foto dari Wikimedia Commons — <a class="tautan" href="../tentang/index.html#foto">kredit</a></p>
-    </div>
+<footer class="isi kaki">
+  <div class="kaki__atas">
+    <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+    <nav aria-label="Menu kaki"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../tentang/index.html">Tentang kami</a></nav>
+    <a class="kaki__kredit" href="../tentang/index.html#foto">Kredit foto</a>
   </div>
+  <p>© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
 </footer>
 
-<script src="../aset/js/aplikasi.js" defer></script>
+<dialog class="dialog-akun" data-dialog-akun aria-label="Akun">
+<div class="akun" data-panel="masuk">
+  <div class="akun__kiri">
+    <p class="logo">Nusantara Foodie<span>.</span></p>
+    <p class="akun__slogan">Resep Nusantara untuk dapur kosmu</p>
+    <img src="../aset/img/desain/piring-nasi.webp" alt="" loading="lazy" width="402" height="400">
+  </div>
+  <div class="akun__kanan">
+    <button class="akun__tutup" type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Masuk</h2>
+    <p class="akun__ket">Lanjutkan menyimpan resep favoritmu.</p>
+    <form data-form-akun="masuk">
+      
+      <label class="isian"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="isian"><span>Sandi</span>
+        <span class="isian__sandi"><input type="password" name="sandi" autocomplete="current-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      
+      <p class="akun__salah" role="alert" data-salah hidden></p>
+      <button class="tombol" type="submit">Masuk</button>
+    </form>
+    <p class="akun__pindah">Belum punya akun? <a href="../daftar/index.html" data-buka-akun="daftar">Buat akun</a></p>
+    <p class="akun__catatan">Ini prototipe. Nama dan email hanya disimpan di browser ini, dan sandi tidak disimpan sama sekali. Jangan pakai sandi aslimu.</p>
+  </div>
+</div>
+<div class="akun" data-panel="daftar">
+  <div class="akun__kiri">
+    <p class="logo">Nusantara Foodie<span>.</span></p>
+    <p class="akun__slogan">Resep Nusantara untuk dapur kosmu</p>
+    <img src="../aset/img/desain/piring-nasi.webp" alt="" loading="lazy" width="402" height="400">
+  </div>
+  <div class="akun__kanan">
+    <button class="akun__tutup" type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Buat akun</h2>
+    <p class="akun__ket">Simpan resep favoritmu dengan namamu.</p>
+    <form data-form-akun="daftar">
+      <label class="isian"><span>Nama lengkap</span><input type="text" name="nama" autocomplete="name" required></label>
+      <label class="isian"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="isian"><span>Sandi</span>
+        <span class="isian__sandi"><input type="password" name="sandi" autocomplete="new-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <label class="isian"><span>Ulangi sandi</span>
+        <span class="isian__sandi"><input type="password" name="ulang" autocomplete="new-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan ulangi sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <p class="akun__salah" role="alert" data-salah hidden></p>
+      <button class="tombol" type="submit">Buat akun</button>
+    </form>
+    <p class="akun__pindah">Sudah punya akun? <a href="../masuk/index.html" data-buka-akun="masuk">Masuk</a></p>
+    <p class="akun__catatan">Ini prototipe. Nama dan email hanya disimpan di browser ini, dan sandi tidak disimpan sama sekali. Jangan pakai sandi aslimu.</p>
+  </div>
+</div>
+</dialog>
 </body>
 </html>

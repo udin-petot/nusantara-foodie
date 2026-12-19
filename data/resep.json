@@ -5,7 +5,8 @@
   "ringkasan": "Nasi sisa semalam, dua butir telur, satu wajan.",
   "alt": "Nasi goreng dengan telur mata sapi, irisan timun, dan kerupuk",
   "kategori": [
-   "nasi"
+   "nasi",
+   "sarapan"
   ],
   "porsi": "3 porsi",
   "menit": 30,
@@ -145,7 +146,8 @@
   "ringkasan": "Renyah di luar, wangi bawang. Bumbunya cukup diaduk, tidak perlu diungkep.",
   "alt": "Ayam goreng di piring hitam dengan selada, timun, dan sambal",
   "kategori": [
-   "ayam"
+   "ayam",
+   "lauk"
   ],
   "porsi": "2 porsi",
   "menit": 30,
@@ -271,9 +273,10 @@
   "slug": "soto-ayam",
   "judul": "Soto Ayam",
   "ringkasan": "Kuah kuning dari kunyit dan kemiri, disiram ke kol dan tauge.",
-  "alt": "Soto ayam kuah kuning dengan kol, tauge, dan telur rebus",
+  "alt": "Soto ayam kuah kuning dengan telur rebus dan jeruk nipis",
   "kategori": [
-   "berkuah"
+   "sup",
+   "ayam"
   ],
   "porsi": "4 porsi",
   "menit": 60,
@@ -427,7 +430,7 @@
   "ringkasan": "Lauk pedas dari enam butir telur, cukup untuk beberapa kali makan.",
   "alt": "Telur rebus berlumur sambal balado merah di mangkuk putih",
   "kategori": [
-   "telur-tahu-tempe",
+   "lauk",
    "pedas"
   ],
   "porsi": "4 sampai 6 porsi",
@@ -553,19 +556,19 @@
  {
   "slug": "mie-goreng",
   "judul": "Mie Goreng Jawa",
-  "ringkasan": "Mie telur, telur ayam, dan sayur sisa kulkas dalam satu wajan.",
-  "alt": "Mie goreng kecokelatan dengan sayuran dan telur di piring",
+  "ringkasan": "Mie telur, telur ayam, dan sayur sisa kulkas, matang dalam 25 menit.",
+  "alt": "Mie goreng dengan ayam goreng, sambal, acar, dan kerupuk",
   "kategori": [
-   "nasi"
+   "mie"
   ],
   "porsi": "2 porsi",
   "menit": 25,
   "biaya": null,
   "alatMasak": [
+   "Panci",
    "Wajan"
   ],
   "alatLain": [
-   "Panci untuk merebus",
    "Mangkuk",
    "Spatula"
   ],
@@ -688,7 +691,7 @@
   "ringkasan": "Tempe manis gurih satu wajan, lauk andalan tanggal tua.",
   "alt": "Potongan orek tempe kecokelatan dengan irisan cabai di piring putih",
   "kategori": [
-   "telur-tahu-tempe"
+   "lauk"
   ],
   "porsi": "5 porsi",
   "menit": 30,
@@ -948,8 +951,8 @@
   "ringkasan": "Satu panci, 15 menit. Cocok kalau seminggu ini belum makan sayur.",
   "alt": "Sayur bening bayam dan jagung manis di mangkuk kaca",
   "kategori": [
-   "sayur",
-   "berkuah"
+   "sayuran",
+   "sup"
   ],
   "porsi": "2 porsi",
   "menit": 15,
@@ -1060,9 +1063,11 @@
   "slug": "bakso-sapi",
   "judul": "Bakso Sapi Kuah",
   "ringkasan": "Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.",
-  "alt": "Semangkuk bakso sapi dengan kuah bening, sawi, dan mie kuning",
+  "alt": "Bakso sapi kuah bening dengan tahu goreng dan daun seledri",
   "kategori": [
-   "berkuah"
+   "sup",
+   "daging",
+   "mie"
   ],
   "porsi": "3 porsi",
   "menit": 30,
@@ -1186,7 +1191,8 @@
   "ringkasan": "Lima belas menit, satu wajan, dan sayur hijau yang masih renyah.",
   "alt": "Tumis kangkung hijau di piring putih dengan irisan cabai",
   "kategori": [
-   "sayur"
+   "sayuran",
+   "pedas"
   ],
   "porsi": "2 porsi",
   "menit": 15,
@@ -1291,8 +1297,9 @@
   "ringkasan": "Kerupuk kenyal, kuah kencur, pedasnya kamu yang atur.",
   "alt": "Seblak dengan telur dan sayuran di mangkuk merah",
   "kategori": [
-   "berkuah",
-   "pedas"
+   "pedas",
+   "sup",
+   "camilan"
   ],
   "porsi": "2 sampai 4 porsi",
   "menit": 20,
@@ -1442,7 +1449,8 @@
   "ringkasan": "Manis gurih, tinggal ditutup dan ditunggu sampai empuk.",
   "alt": "Ayam kecap dengan irisan bawang di dalam wajan",
   "kategori": [
-   "ayam"
+   "ayam",
+   "lauk"
   ],
   "porsi": "4 porsi",
   "menit": 45,
@@ -1573,10 +1581,10 @@
   "slug": "tempe-mendoan",
   "judul": "Tempe Mendoan",
   "ringkasan": "Tempe tipis berbalut adonan tepung, digoreng setengah matang.",
-  "alt": "Tempe mendoan berbalut tepung goreng dengan sambal kecap",
+  "alt": "Tempe mendoan dengan cabai rawit di atas daun pisang",
   "kategori": [
-   "telur-tahu-tempe",
-   "camilan"
+   "camilan",
+   "lauk"
   ],
   "porsi": "3 porsi",
   "menit": 25,
@@ -1704,9 +1712,11 @@
   "slug": "bubur-ayam",
   "judul": "Bubur Ayam",
   "ringkasan": "Beras dan air rebus lama, sisanya tinggal topping.",
-  "alt": "Bubur ayam putih dengan suwiran ayam, daun bawang, dan kerupuk",
+  "alt": "Bubur ayam dengan telur rebus, suwiran ayam, dan sambal",
   "kategori": [
-   "nasi"
+   "sarapan",
+   "nasi",
+   "ayam"
   ],
   "porsi": "3 porsi",
   "menit": 50,
@@ -1829,9 +1839,10 @@
   "slug": "rawon-sapi",
   "judul": "Rawon Sapi",
   "ringkasan": "Kuah hitam dari kluwek, daging empuk, dimasak sekali untuk dua hari.",
-  "alt": "Rawon daging sapi kuah hitam dengan tauge pendek",
+  "alt": "Semangkuk rawon dan sepiring nasi putih di atas nampan",
   "kategori": [
-   "berkuah"
+   "sup",
+   "daging"
   ],
   "porsi": "4 porsi",
   "menit": 90,
@@ -1985,7 +1996,7 @@
   "ringkasan": "Tahu dan telur digoreng kering, disiram kecap pedas.",
   "alt": "Tahu telur dengan tauge dan kerupuk di piring",
   "kategori": [
-   "telur-tahu-tempe",
+   "lauk",
    "pedas"
   ],
   "porsi": "4 porsi",
@@ -2120,10 +2131,11 @@
   "slug": "nasi-gila",
   "judul": "Nasi Gila",
   "ringkasan": "Sosis, bakso, dan telur dioseng jadi satu di atas nasi hangat.",
-  "alt": "Nasi gila dengan taburan bawang goreng di mangkuk putih",
+  "alt": "Nasi gila dengan ayam goreng, bawang goreng, dan sambal di mangkuk putih",
   "kategori": [
    "nasi",
-   "pedas"
+   "pedas",
+   "daging"
   ],
   "porsi": "5 porsi",
   "menit": 20,
@@ -2409,9 +2421,10 @@
   "slug": "ayam-bakar-madu",
   "judul": "Ayam Bakar Madu",
   "ringkasan": "Ayam bakar tanpa arang. Cukup teflon dan bumbu oles.",
-  "alt": "Ayam bakar dengan bumbu kecokelatan di piring",
+  "alt": "Ayam bakar berbumbu dengan sayuran hijau di atas daun pisang",
   "kategori": [
-   "ayam"
+   "ayam",
+   "lauk"
   ],
   "porsi": "8 potong",
   "menit": 90,

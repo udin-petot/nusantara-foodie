@@ -1,352 +1,455 @@
-/* Nusantara Foodie — aplikasi.js
-   Tanpa framework. Semua fitur di bawah ini punya jalur cadangan tanpa JS:
-   kategori punya halaman sendiri, dan daftar resep tetap tampil utuh. */
-(function () {
-  "use strict";
+/* Nusantara Foodie: aplikasi.js
+   JavaScript biasa, tanpa framework. Satu file untuk semua halaman; setiap
+   bagian hanya jalan kalau elemennya ada di halaman itu.
 
-  var KUNCI = "nf:favorit";
+   Data pengguna disimpan di localStorage, yaitu penyimpanan di browser:
+     nf:favorit         daftar slug resep yang disimpan
+     nf:centang:<slug>  bahan yang sudah dicentang di satu resep
+     nf:akun            nama dan email (tanpa sandi)
+     nf:masuk           true kalau sedang masuk                               */
+"use strict";
 
-  function bacaFavorit() {
-    try {
-      var isi = JSON.parse(localStorage.getItem(KUNCI) || "[]");
-      return Array.isArray(isi) ? isi : [];
-    } catch (e) {
-      return [];
-    }
+const cari = (pilih, induk = document) => induk.querySelector(pilih);
+const semua = (pilih, induk = document) => [...induk.querySelectorAll(pilih)];
+const akar = document.body.dataset.akar; // "", "../", atau "../../"
+
+/* --- Penyimpanan ---------------------------------------------------------- */
+function baca(kunci, bawaan) {
+  try {
+    return JSON.parse(localStorage.getItem(kunci)) ?? bawaan;
+  } catch {
+    return bawaan; // isi rusak, atau browser menolak localStorage
+  }
+}
+
+function simpan(kunci, nilai) {
+  try {
+    localStorage.setItem(kunci, JSON.stringify(nilai));
+  } catch {
+    /* mode privat yang ketat: fitur tetap jalan, hanya tidak diingat */
+  }
+}
+
+/* --- Pesan singkat di bawah layar ------------------------------------------ */
+let jedaPesan;
+
+function tampilkanPesan(teks, aksi) {
+  cari(".pesan")?.remove();
+  const kotak = document.createElement("div");
+  kotak.className = "pesan";
+  kotak.setAttribute("role", "status");
+  document.body.append(kotak);
+
+  const tulisan = document.createElement("span");
+  tulisan.textContent = teks;
+  kotak.append(tulisan);
+  if (aksi) kotak.append(aksi);
+
+  clearTimeout(jedaPesan);
+  jedaPesan = setTimeout(() => kotak.remove(), 6000);
+}
+
+function buatTautan(teks, alamat) {
+  const a = document.createElement("a");
+  a.textContent = teks;
+  a.href = alamat;
+  return a;
+}
+
+function buatTombol(teks, saatDitekan) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = teks;
+  b.addEventListener("click", saatDitekan);
+  return b;
+}
+
+/* --- Favorit ----------------------------------------------------------------- */
+let favorit = baca("nf:favorit", []);
+if (!Array.isArray(favorit)) favorit = [];
+
+function perbaruiHati() {
+  for (const tombol of semua("[data-hati]")) {
+    const tersimpan = favorit.includes(tombol.dataset.hati);
+    const judul = tombol.dataset.judul;
+    tombol.setAttribute("aria-pressed", tersimpan);
+    const teks = cari("[data-teks-hati]", tombol);
+    if (teks) teks.textContent = tersimpan ? "Tersimpan" : "Simpan";
+    else tombol.setAttribute("aria-label", tersimpan ? `Hapus ${judul} dari favorit` : `Simpan ${judul} ke favorit`);
+  }
+  const angka = cari("[data-jumlah-favorit]");
+  angka.textContent = favorit.length;
+  angka.hidden = favorit.length === 0;
+  angka.parentElement.setAttribute("aria-label", `Favorit, ${favorit.length} resep`);
+}
+
+function ubahFavorit(daftarBaru) {
+  favorit = daftarBaru;
+  simpan("nf:favorit", favorit);
+  perbaruiHati();
+  gambarFavorit();
+}
+
+document.addEventListener("click", (kejadian) => {
+  const tombol = kejadian.target.closest("[data-hati]");
+  if (!tombol) return;
+  const slug = tombol.dataset.hati;
+
+  if (favorit.includes(slug)) {
+    const sebelumnya = favorit;
+    ubahFavorit(favorit.filter((x) => x !== slug));
+    tampilkanPesan("Dihapus dari Favorit", buatTombol("Urungkan", () => {
+      ubahFavorit(sebelumnya);
+      cari(".pesan")?.remove();
+    }));
+  } else {
+    ubahFavorit([...favorit, slug]);
+    tampilkanPesan("Tersimpan di Favorit", buatTautan("Lihat", `${akar}favorit/index.html`));
+  }
+});
+
+function gambarFavorit() {
+  const halaman = cari("[data-favorit]");
+  if (!halaman) return;
+  const kisi = cari("[data-kisi]", halaman);
+  const urutan = cari("#urut").value;
+  const butir = semua("[data-slug]", kisi);
+
+  butir.sort((a, b) => {
+    if (urutan === "cepat") return a.dataset.menit - b.dataset.menit;
+    if (urutan === "nama") return a.dataset.nama.localeCompare(b.dataset.nama, "id");
+    return favorit.indexOf(b.dataset.slug) - favorit.indexOf(a.dataset.slug);
+  });
+  for (const li of butir) {
+    li.hidden = !favorit.includes(li.dataset.slug);
+    kisi.append(li); // memindahkan <li> ke urutan barunya
   }
 
-  function simpanFavorit(daftar) {
-    try {
-      localStorage.setItem(KUNCI, JSON.stringify(daftar));
-    } catch (e) {
-      /* mode privat: abaikan */
-    }
+  const jumlah = butir.filter((li) => !li.hidden).length;
+  cari("[data-ringkas]").textContent = jumlah ? `${jumlah} resep tersimpan di perangkat ini` : "Belum ada resep tersimpan";
+  cari("[data-urut]").hidden = jumlah < 2;
+  cari("[data-favorit-kosong]").hidden = jumlah > 0;
+}
+
+cari("#urut")?.addEventListener("change", gambarFavorit);
+
+/* --- Mencocokkan kata kunci ----------------------------------------------------- */
+// Setiap kata yang diketik harus menjadi awal dari salah satu kata di teksnya.
+// "telur kecap" cocok dengan resep yang punya telur dan kecap sekaligus.
+const pecahKata = (teks) => teks.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+
+function cocok(teks, kunci) {
+  const kata = pecahKata(teks);
+  return pecahKata(kunci).every((k) => kata.some((x) => x.startsWith(k)));
+}
+
+/* --- Halaman Semua Resep: pencarian, saringan, dan nomor halaman ------------------ */
+const daftarResep = cari("[data-daftar-resep]");
+if (daftarResep) {
+  const PER_HALAMAN = 8; // ditambah satu kartu promo menjadi 9 kotak
+  const kolom = cari("[data-cari]");
+  const butir = semua("[data-resep]", daftarResep);
+  const nomor = cari("[data-nomor]");
+  let keadaan;
+
+  // Alamat halaman menyimpan pencarian, misalnya ?cari=ayam&kategori=pedas,
+  // supaya tombol Kembali di browser membawa hasil yang sama.
+  const bacaAlamat = () => {
+    const p = new URLSearchParams(location.search);
+    keadaan = {
+      cari: p.get("cari") ?? "",
+      kategori: p.get("kategori") ?? "",
+      cepat: p.has("cepat"),
+      satualat: p.has("satualat"),
+      hal: Number(p.get("hal")) || 1,
+    };
+    kolom.value = keadaan.cari;
+  };
+
+  const tulisAlamat = () => {
+    const p = new URLSearchParams();
+    if (keadaan.cari) p.set("cari", keadaan.cari);
+    if (keadaan.kategori) p.set("kategori", keadaan.kategori);
+    if (keadaan.cepat) p.set("cepat", "1");
+    if (keadaan.satualat) p.set("satualat", "1");
+    if (keadaan.hal > 1) p.set("hal", keadaan.hal);
+    const ekor = p.toString();
+    history.replaceState(null, "", ekor ? `?${ekor}` : location.pathname);
+  };
+
+  const gambar = () => {
+    const lolos = butir.filter((li) =>
+      cocok(li.dataset.teks, keadaan.cari) &&
+      (!keadaan.kategori || li.dataset.kelompok.split(" ").includes(keadaan.kategori)) &&
+      (!keadaan.cepat || Number(li.dataset.menit) <= 30) &&
+      (!keadaan.satualat || li.dataset.alat === "1"));
+
+    const menyaring = Boolean(keadaan.cari || keadaan.kategori || keadaan.cepat || keadaan.satualat);
+    const jumlahHalaman = menyaring ? 1 : Math.ceil(lolos.length / PER_HALAMAN);
+    keadaan.hal = Math.min(Math.max(keadaan.hal, 1), jumlahHalaman);
+    const awal = (keadaan.hal - 1) * PER_HALAMAN;
+    const tampil = menyaring ? lolos : lolos.slice(awal, awal + PER_HALAMAN);
+
+    for (const li of butir) li.hidden = !tampil.includes(li);
+    cari("[data-promo]").hidden = menyaring || keadaan.hal > 1;
+    cari("[data-tercepat]").hidden = menyaring || keadaan.hal > 1;
+
+    const kosong = lolos.length === 0;
+    const untuk = keadaan.cari ? ` untuk "${keadaan.cari}"` : "";
+    cari("[data-status]").textContent = `${lolos.length} resep${untuk}`;
+    cari("[data-kosong]").hidden = !kosong;
+    cari("[data-judul-kosong]").textContent = keadaan.cari ? `Tidak ada resep${untuk}` : "Tidak ada resep yang cocok";
+    cari(".hasil [data-hapus]").hidden = !menyaring;
+
+    for (const pil of semua("[data-kategori]")) pil.setAttribute("aria-pressed", pil.dataset.kategori === keadaan.kategori);
+    for (const pil of semua("[data-saring]")) pil.setAttribute("aria-pressed", keadaan[pil.dataset.saring]);
+
+    nomor.hidden = jumlahHalaman < 2;
+    nomor.replaceChildren(...Array.from({ length: jumlahHalaman }, (_, i) => {
+      const tombol = buatTombol(i + 1, () => {
+        ubah({ hal: i + 1 });
+        cari(".hasil").scrollIntoView();
+        cari("[aria-current]", nomor).focus({ preventScroll: true });
+      });
+      tombol.setAttribute("aria-label", `Halaman ${i + 1}`);
+      if (i + 1 === keadaan.hal) tombol.setAttribute("aria-current", "page");
+      return tombol;
+    }));
+  };
+
+  const ubah = (perubahan) => {
+    keadaan = { ...keadaan, hal: 1, ...perubahan };
+    gambar();
+    tulisAlamat();
+  };
+
+  for (const pil of semua("[data-kategori]")) pil.addEventListener("click", () => ubah({ kategori: pil.dataset.kategori }));
+  for (const pil of semua("[data-saring]")) pil.addEventListener("click", () => ubah({ [pil.dataset.saring]: !keadaan[pil.dataset.saring] }));
+  for (const tombol of semua("[data-hapus]")) {
+    tombol.addEventListener("click", () => {
+      kolom.value = "";
+      ubah({ cari: "", kategori: "", cepat: false, satualat: false });
+      kolom.focus();
+    });
   }
-
-  var favorit = bacaFavorit();
-
-  function sudahDisimpan(slug) {
-    return favorit.indexOf(slug) !== -1;
-  }
-
-  /* --- Hati di kartu ------------------------------------------------------ */
-  function segarkanHati() {
-    var tombol = document.querySelectorAll("[data-hati]");
-    for (var i = 0; i < tombol.length; i++) {
-      var t = tombol[i];
-      var slug = t.getAttribute("data-hati");
-      var aktif = sudahDisimpan(slug);
-      t.setAttribute("aria-pressed", aktif ? "true" : "false");
-      var label = t.getAttribute("data-label") || "resep";
-      t.setAttribute(
-        "aria-label",
-        (aktif ? "Hapus " : "Simpan ") + label + (aktif ? " dari favorit" : " ke favorit")
-      );
-      t.setAttribute("title", aktif ? "Hapus dari favorit" : "Simpan ke favorit");
-      var teks = t.querySelector("[data-teks-hati]");
-      if (teks) teks.textContent = aktif ? "Tersimpan" : "Simpan";
-    }
-
-    var hitung = document.querySelectorAll("[data-hitung-favorit]");
-    for (var j = 0; j < hitung.length; j++) {
-      hitung[j].textContent = favorit.length ? String(favorit.length) : "";
-      var induk = hitung[j].closest("[data-ada]");
-      if (induk) induk.setAttribute("data-ada", favorit.length ? "true" : "false");
-    }
-  }
-
-  document.addEventListener("click", function (e) {
-    var tombol = e.target.closest("[data-hati]");
-    if (!tombol) return;
-    e.preventDefault();
-    var slug = tombol.getAttribute("data-hati");
-    var posisi = favorit.indexOf(slug);
-    if (posisi === -1) {
-      favorit.push(slug);
-      tombol.classList.remove("denyut");
-      void tombol.offsetWidth;
-      tombol.classList.add("denyut");
-    } else {
-      favorit.splice(posisi, 1);
-    }
-    simpanFavorit(favorit);
-    segarkanHati();
-    document.dispatchEvent(new CustomEvent("favorit:berubah"));
+  kolom.addEventListener("input", () => ubah({ cari: kolom.value.trim() }));
+  kolom.form.addEventListener("submit", (kejadian) => {
+    kejadian.preventDefault();
+    ubah({ cari: kolom.value.trim() });
+    cari(".hasil").scrollIntoView();
   });
 
-  /* --- Menu ponsel -------------------------------------------------------- */
-  var buka = document.querySelector("[data-buka-menu]");
-  var menu = document.querySelector("[data-menu-hp]");
-  if (buka && menu) {
-    buka.addEventListener("click", function () {
-      var terbuka = menu.getAttribute("data-buka") === "true";
-      menu.setAttribute("data-buka", terbuka ? "false" : "true");
-      buka.setAttribute("aria-expanded", terbuka ? "false" : "true");
-      buka.setAttribute("aria-label", terbuka ? "Buka menu" : "Tutup menu");
+  bacaAlamat();
+  gambar();
+}
+
+/* --- Halaman Blog: pencarian artikel ------------------------------------------------- */
+if (cari("[data-blog]")) {
+  const kolom = cari("[data-cari]");
+  const gambar = () => {
+    const kunci = kolom.value.trim();
+    let jumlah = 0;
+    for (const bagian of semua("[data-bagian]")) {
+      const artikel = semua("[data-artikel]", bagian);
+      for (const li of artikel) li.hidden = !cocok(li.dataset.teks, kunci);
+      const tampil = artikel.filter((li) => !li.hidden).length;
+      bagian.hidden = tampil === 0;
+      jumlah += tampil;
+    }
+    cari("[data-status-blog]").textContent = kunci ? `${jumlah} artikel untuk "${kunci}"` : "";
+    cari("[data-kosong-blog]").hidden = jumlah > 0;
+  };
+  kolom.value = new URLSearchParams(location.search).get("cari") ?? "";
+  kolom.addEventListener("input", gambar);
+  kolom.form.addEventListener("submit", (kejadian) => {
+    kejadian.preventDefault();
+    gambar();
+  });
+  cari("[data-hapus-blog]").addEventListener("click", () => {
+    kolom.value = "";
+    gambar();
+    kolom.focus();
+  });
+  gambar();
+}
+
+/* --- Baris kartu yang bisa digeser ------------------------------------------------------ */
+for (const baris of semua("[data-geser]")) {
+  const jalur = cari("[data-jalur]", baris);
+  const [kiri, kanan] = semua("[data-arah]", baris);
+  const periksa = () => {
+    kiri.disabled = jalur.scrollLeft < 8;
+    kanan.disabled = jalur.scrollLeft + jalur.clientWidth > jalur.scrollWidth - 8;
+  };
+  for (const tombol of [kiri, kanan]) {
+    tombol.addEventListener("click", () => {
+      const halus = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      jalur.scrollBy({ left: tombol.dataset.arah * jalur.clientWidth, behavior: halus ? "smooth" : "auto" });
     });
   }
+  jalur.addEventListener("scroll", periksa, { passive: true });
+  new ResizeObserver(periksa).observe(jalur);
+}
 
-  /* --- Centang bahan resep ------------------------------------------------ */
-  var daftarBahan = document.querySelector("[data-bahan]");
-  if (daftarBahan) {
-    var slug = daftarBahan.getAttribute("data-bahan");
-    var kunciCentang = "nf:centang:" + slug;
-    var tersimpan = {};
-    try {
-      tersimpan = JSON.parse(localStorage.getItem(kunciCentang) || "{}");
-    } catch (e) {
-      tersimpan = {};
-    }
-    daftarBahan.addEventListener("change", function (e) {
-      var kotak = e.target.closest("input[type=checkbox]");
-      if (!kotak) return;
-      tersimpan[kotak.value] = kotak.checked;
-      try {
-        localStorage.setItem(kunciCentang, JSON.stringify(tersimpan));
-      } catch (e2) {}
-    });
-    var semua = daftarBahan.querySelectorAll("input[type=checkbox]");
-    for (var i = 0; i < semua.length; i++) {
-      if (tersimpan[semua[i].value]) semua[i].checked = true;
-    }
+/* --- Detail resep: centang bahan, lembar bahan di HP, bagikan, cetak --------------------- */
+const daftarBahan = cari("[data-bahan]");
+if (daftarBahan) {
+  const kunci = `nf:centang:${daftarBahan.dataset.bahan}`;
+  const centang = baca(kunci, {});
+  const terapkan = () => {
+    for (const kotak of semua("[data-bahan] input")) kotak.checked = Boolean(centang[kotak.value]);
+  };
+
+  // Di HP, daftar bahan disalin ke lembar yang muncul dari bawah layar.
+  const lembar = cari("[data-lembar]");
+  cari("[data-isi-lembar]").append(daftarBahan.cloneNode(true));
+  cari("[data-buka-bahan]").addEventListener("click", () => lembar.showModal());
+
+  document.addEventListener("change", (kejadian) => {
+    if (!kejadian.target.closest("[data-bahan]")) return;
+    centang[kejadian.target.value] = kejadian.target.checked;
+    simpan(kunci, centang);
+    terapkan(); // samakan centang di panel dan di lembar
+  });
+  terapkan();
+
+  // Tombol "Lihat bahan" hanya muncul selama bagian langkah terlihat.
+  const bar = cari("[data-bar-bahan]");
+  new IntersectionObserver(([langkah]) => { bar.hidden = !langkah.isIntersecting; }, { rootMargin: "0px 0px -35% 0px" })
+    .observe(cari("[data-langkah]"));
+}
+
+cari("[data-cetak]")?.addEventListener("click", () => window.print());
+
+cari("[data-bagikan]")?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    tampilkanPesan("Tautan disalin");
+  } catch {
+    tampilkanPesan("Tautan gagal disalin. Salin dari kolom alamat browser.");
   }
+});
 
-  /* --- Bagikan & cetak ---------------------------------------------------- */
-  document.addEventListener("click", function (e) {
-    var bagikan = e.target.closest("[data-bagikan]");
-    if (bagikan) {
-      e.preventDefault();
-      var data = {
-        title: document.title,
-        text: bagikan.getAttribute("data-bagikan") || document.title,
-        url: location.href,
-      };
-      if (navigator.share) {
-        navigator.share(data).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(location.href).then(function () {
-          bagikan.textContent = "Tautan disalin";
-          setTimeout(function () {
-            bagikan.textContent = "Bagikan";
-          }, 2000);
-        });
-      }
+/* --- Dialog: tutup lewat tombol silang atau klik di luar kotak ----------------------------- */
+for (const dialog of semua("dialog")) {
+  dialog.addEventListener("click", (kejadian) => {
+    if (kejadian.target === dialog || kejadian.target.closest("[data-tutup]")) dialog.close();
+  });
+}
+
+/* --- Menu HP dan menu profil ------------------------------------------------------------------ */
+const menu = cari("#menu");
+const tombolMenu = cari(".nav__buka");
+const menuProfil = cari("#menu-profil");
+const tombolProfil = cari("[data-inisial]");
+
+function aturMenu(terbuka) {
+  menu.classList.toggle("terbuka", terbuka);
+  tombolMenu.setAttribute("aria-expanded", terbuka);
+  tombolMenu.setAttribute("aria-label", terbuka ? "Tutup menu" : "Buka menu");
+}
+
+function aturProfil(terbuka) {
+  menuProfil.hidden = !terbuka;
+  tombolProfil.setAttribute("aria-expanded", terbuka);
+}
+
+tombolMenu.addEventListener("click", () => aturMenu(!menu.classList.contains("terbuka")));
+tombolProfil.addEventListener("click", () => aturProfil(menuProfil.hidden));
+document.addEventListener("click", (kejadian) => {
+  if (!kejadian.target.closest(".nav__buka, #menu")) aturMenu(false);
+  if (!kejadian.target.closest("[data-profil]")) aturProfil(false);
+});
+document.addEventListener("keydown", (kejadian) => {
+  if (kejadian.key !== "Escape") return;
+  if (menu.classList.contains("terbuka")) { aturMenu(false); tombolMenu.focus(); }
+  if (!menuProfil.hidden) { aturProfil(false); tombolProfil.focus(); }
+});
+
+/* --- Akun (simulasi, tanpa server) ---------------------------------------------------------------- */
+const dialogAkun = cari("[data-dialog-akun]");
+
+function perbaruiAkun() {
+  const akun = baca("nf:akun", null);
+  const masuk = Boolean(akun && baca("nf:masuk", false));
+  cari("[data-tamu]").hidden = masuk;
+  cari("[data-profil]").hidden = !masuk;
+  if (!masuk) return;
+  cari("[data-nama]").textContent = akun.nama;
+  cari("[data-email]").textContent = akun.email;
+  tombolProfil.textContent = akun.nama.split(/\s+/).slice(0, 2).map((kata) => kata[0]).join("").toUpperCase();
+  tombolProfil.setAttribute("aria-label", `Akun ${akun.nama}`);
+}
+
+// Di halaman Masuk dan Daftar tidak ada dialog, jadi tautannya jalan seperti biasa.
+if (dialogAkun) {
+  for (const tautan of semua("[data-buka-akun]")) {
+    tautan.addEventListener("click", (kejadian) => {
+      kejadian.preventDefault();
+      for (const panel of semua("[data-panel]", dialogAkun)) panel.hidden = panel.dataset.panel !== tautan.dataset.bukaAkun;
+      if (!dialogAkun.open) dialogAkun.showModal();
+      cari("[data-panel]:not([hidden]) input", dialogAkun).focus();
+    });
+  }
+}
+
+for (const tombol of semua("[data-lihat-sandi]")) {
+  tombol.addEventListener("click", () => {
+    const isian = tombol.previousElementSibling;
+    const terlihat = isian.type === "password";
+    isian.type = terlihat ? "text" : "password";
+    tombol.setAttribute("aria-pressed", terlihat);
+  });
+}
+
+for (const formulir of semua("[data-form-akun]")) {
+  const pesanSalah = cari("[data-salah]", formulir);
+  formulir.addEventListener("input", () => { pesanSalah.hidden = true; });
+  formulir.addEventListener("submit", (kejadian) => {
+    kejadian.preventDefault();
+    const { nama, email, sandi, ulang } = Object.fromEntries(new FormData(formulir));
+    const tersimpan = baca("nf:akun", null);
+    let salah = "";
+
+    if (formulir.dataset.formAkun === "daftar") {
+      if (!nama.trim()) salah = "Nama masih kosong.";
+      else if (sandi !== ulang) salah = "Kedua sandi belum sama. Ketik ulang sandinya.";
+      else simpan("nf:akun", { nama: nama.trim(), email });
+    } else if (tersimpan?.email.toLowerCase() !== email.toLowerCase()) {
+      salah = "Email ini belum terdaftar di browser ini. Buat akun dulu.";
+    }
+    if (salah) {
+      pesanSalah.textContent = salah;
+      pesanSalah.hidden = false;
       return;
     }
-    var cetak = e.target.closest("[data-cetak]");
-    if (cetak) {
-      e.preventDefault();
-      window.print();
+
+    simpan("nf:masuk", true);
+    formulir.reset();
+    perbaruiAkun();
+    if (dialogAkun) {
+      dialogAkun.close();
+      tampilkanPesan(`Halo, ${baca("nf:akun", { nama: "kamu" }).nama}`);
+    } else {
+      location.href = `${akar}index.html`;
     }
   });
+}
 
-  /* --- Formulir prototipe ------------------------------------------------- */
-  var formProto = document.querySelectorAll("[data-prototipe]");
-  for (var f = 0; f < formProto.length; f++) {
-    formProto[f].addEventListener("submit", function (e) {
-      e.preventDefault();
-      var kabar = this.querySelector("[data-kabar-prototipe]");
-      if (kabar) {
-        kabar.textContent = "Ini prototipe, jadi akun belum benar-benar dibuat. Semua fitur lain bisa dicoba tanpa masuk.";
-        kabar.hidden = false;
-      }
-    });
-  }
+cari("[data-keluar]").addEventListener("click", () => {
+  simpan("nf:masuk", false);
+  perbaruiAkun();
+  tampilkanPesan("Kamu sudah keluar");
+});
 
-  /* --- Langganan ---------------------------------------------------------- */
-  var formLangganan = document.querySelector("[data-langganan]");
-  if (formLangganan) {
-    formLangganan.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var kabar = document.querySelector("[data-kabar-langganan]");
-      var surel = formLangganan.querySelector("input[type=email]");
-      if (!surel || !surel.value) return;
-      if (kabar) {
-        kabar.textContent = "Terima kasih. Ini prototipe, jadi belum ada email yang benar-benar dikirim.";
-      }
-      formLangganan.reset();
-    });
-  }
+/* --- Berlangganan (simulasi) -------------------------------------------------------------------------- */
+cari("[data-langganan]")?.addEventListener("submit", (kejadian) => {
+  kejadian.preventDefault();
+  kejadian.target.reset();
+  cari("[data-kabar-langganan]").textContent = "Terima kasih! Ini prototipe, jadi belum ada email yang dikirim.";
+});
 
-  /* --- Saringan daftar resep ---------------------------------------------- */
-  var halamanSaring = document.querySelector("[data-saring]");
-  if (halamanSaring) {
-    var kartu = Array.prototype.slice.call(halamanSaring.querySelectorAll("[data-kartu]"));
-    var kolom = document.querySelector("[data-cari]");
-    var status = document.querySelector("[data-status]");
-    var kosong = document.querySelector("[data-kosong]");
-    var hapus = document.querySelector("[data-hapus-saring]");
-    var chip = Array.prototype.slice.call(document.querySelectorAll("[data-chip]"));
-    var params = new URLSearchParams(location.search);
-    var keadaan = {
-      cari: (params.get("cari") || "").toLowerCase().trim(),
-      cariAsli: params.get("cari") || "",
-      kategori: params.get("kategori") || "",
-      cepat: params.get("cepat") === "1",
-      satualat: params.get("alat") === "1",
-    };
-
-    if (kolom && keadaan.cari) kolom.value = params.get("cari");
-
-    function cocok(kartuEl) {
-      var teks = (kartuEl.getAttribute("data-cari-teks") || "").toLowerCase();
-      if (keadaan.cari && teks.indexOf(keadaan.cari) === -1) return false;
-      if (keadaan.kategori && (kartuEl.getAttribute("data-kategori") || "").split(" ").indexOf(keadaan.kategori) === -1) return false;
-      if (keadaan.cepat && Number(kartuEl.getAttribute("data-menit")) > 30) return false;
-      if (keadaan.satualat && kartuEl.getAttribute("data-alat") !== "1") return false;
-      return true;
-    }
-
-    function tulisAlamat() {
-      var p = new URLSearchParams();
-      if (keadaan.cari) p.set("cari", keadaan.cari);
-      if (keadaan.kategori) p.set("kategori", keadaan.kategori);
-      if (keadaan.cepat) p.set("cepat", "1");
-      if (keadaan.satualat) p.set("alat", "1");
-      var q = p.toString();
-      history.replaceState(null, "", q ? "?" + q : location.pathname);
-    }
-
-    function jalankan() {
-      var tampil = 0;
-      for (var i = 0; i < kartu.length; i++) {
-        var ok = cocok(kartu[i]);
-        kartu[i].hidden = !ok;
-        if (ok) tampil++;
-      }
-      if (status) {
-        status.textContent = tampil + " resep" + (keadaan.cari ? ' untuk "' + keadaan.cariAsli + '"' : "");
-      }
-      if (kosong) kosong.hidden = tampil !== 0;
-      if (hapus) hapus.hidden = !(keadaan.cari || keadaan.kategori || keadaan.cepat || keadaan.satualat);
-      for (var c = 0; c < chip.length; c++) {
-        var el = chip[c];
-        var jenis = el.getAttribute("data-chip");
-        var nilai = el.getAttribute("data-nilai");
-        var aktif =
-          (jenis === "kategori" && keadaan.kategori === nilai) ||
-          (jenis === "cepat" && keadaan.cepat) ||
-          (jenis === "alat" && keadaan.satualat);
-        if (jenis === "semua") aktif = !keadaan.kategori && !keadaan.cepat && !keadaan.satualat;
-        el.setAttribute("aria-pressed", aktif ? "true" : "false");
-      }
-      tulisAlamat();
-    }
-
-    chip.forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        var jenis = el.getAttribute("data-chip");
-        var nilai = el.getAttribute("data-nilai");
-        if (jenis === "semua") {
-          keadaan.kategori = "";
-          keadaan.cepat = false;
-          keadaan.satualat = false;
-        } else if (jenis === "kategori") {
-          keadaan.kategori = keadaan.kategori === nilai ? "" : nilai;
-        } else if (jenis === "cepat") {
-          keadaan.cepat = !keadaan.cepat;
-        } else if (jenis === "alat") {
-          keadaan.satualat = !keadaan.satualat;
-        }
-        jalankan();
-      });
-    });
-
-    if (kolom) {
-      var jeda;
-      kolom.addEventListener("input", function () {
-        clearTimeout(jeda);
-        jeda = setTimeout(function () {
-          keadaan.cari = kolom.value.toLowerCase().trim();
-          keadaan.cariAsli = kolom.value.trim();
-          jalankan();
-        }, 180);
-      });
-      var formCari = kolom.closest("form");
-      if (formCari) {
-        formCari.addEventListener("submit", function (e) {
-          e.preventDefault();
-          keadaan.cari = kolom.value.toLowerCase().trim();
-          keadaan.cariAsli = kolom.value.trim();
-          jalankan();
-        });
-      }
-    }
-
-    if (hapus) {
-      hapus.addEventListener("click", function (e) {
-        e.preventDefault();
-        keadaan = { cari: "", cariAsli: "", kategori: "", cepat: false, satualat: false };
-        if (kolom) kolom.value = "";
-        jalankan();
-      });
-    }
-
-    jalankan();
-  }
-
-  /* --- Halaman favorit ---------------------------------------------------- */
-  var wadahFavorit = document.querySelector("[data-daftar-favorit]");
-  if (wadahFavorit) {
-    var indeks = {};
-    try {
-      indeks = JSON.parse(document.getElementById("indeks-resep").textContent);
-    } catch (e) {
-      indeks = {};
-    }
-
-    function kartuFavorit(r) {
-      return (
-        '<li><article class="kartu">' +
-        '<div class="kartu__foto">' +
-        '<img src="../aset/img/' + r.foto + '-kecil.webp" srcset="../aset/img/' + r.foto + '-kecil.webp 600w, ../aset/img/' + r.foto + '.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="' + r.alt + '" loading="lazy" width="600" height="450">' +
-        '<button class="hati" type="button" data-hati="' + r.slug + '" data-label="' + r.judul + '" aria-pressed="true">' +
-        ikonHati() +
-        "</button></div>" +
-        '<h2 class="kartu__judul"><a href="../resep/' + r.slug + '/index.html">' + r.judul + "</a></h2>" +
-        '<ul class="kartu__meta"><li>' + ikonJam() + r.menit + " menit</li><li>" + r.kategori + "</li></ul>" +
-        "</article></li>"
-      );
-    }
-
-    function ikonHati() {
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
-    }
-    function ikonJam() {
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-    }
-
-    function gambarFavorit() {
-      var daftar = favorit
-        .map(function (slug) {
-          return indeks[slug];
-        })
-        .filter(Boolean);
-
-      var isi = document.getElementById("isi-favorit");
-      var kosongEl = document.getElementById("favorit-kosong");
-      if (!isi || !kosongEl) return;
-
-      if (!daftar.length) {
-        isi.innerHTML = "";
-        isi.hidden = true;
-        kosongEl.hidden = false;
-        return;
-      }
-      kosongEl.hidden = true;
-      isi.hidden = false;
-      isi.innerHTML = daftar.map(kartuFavorit).join("");
-      segarkanHati();
-    }
-
-    document.addEventListener("favorit:berubah", gambarFavorit);
-    gambarFavorit();
-  }
-
-  segarkanHati();
-
-  /* --- Tahun di kaki ------------------------------------------------------ */
-  var tahun = document.querySelector("[data-tahun]");
-  if (tahun) tahun.textContent = new Date().getFullYear();
-})();
+/* --- Jalankan saat halaman dibuka ------------------------------------------------------------------------ */
+perbaruiHati();
+gambarFavorit();
+perbaruiAkun();

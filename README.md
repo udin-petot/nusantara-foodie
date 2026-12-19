@@ -1,91 +1,61 @@
 # Nusantara Foodie
 
-Resep masakan Indonesia untuk anak kos: takaran jelas, alat seadanya, langkah yang bisa
-diikuti sambil tangan masih basah.
+Resep masakan Indonesia untuk anak kos: takaran jelas, alat seadanya, dan daftar bahan
+yang selalu dekat dengan langkah memasak.
 
-Prototipe mata kuliah Interaksi Manusia dan Komputer — **HTML, CSS, dan JavaScript biasa**.
-Tanpa framework, tanpa build step, tanpa akun, tanpa pelacak.
+Prototipe mata kuliah Interaksi Manusia dan Komputer, dibuat dengan **HTML, CSS, dan
+JavaScript biasa**. Tanpa framework, tanpa server, tanpa pelacak.
 
 ## Membuka
 
-Dua cara, dua-duanya jalan:
+Klik dua kali `index.html`. Semua tautannya relatif, jadi situs jalan langsung dari folder.
+Tidak perlu memasang apa pun.
 
-1. **Klik dua kali `index.html`.** Seluruh situs memakai tautan relatif, jadi jalan
-   langsung dari folder (`file://`) tanpa server.
-2. Atau jalankan server kecil kalau mau menguji lewat `http://`:
+## Isi folder
 
-   ```bash
-   python -m http.server 8080
-   ```
-
-   Lalu buka `http://localhost:8080`.
-
-Tidak perlu `npm install`, tidak perlu Node.
-
-## Isi
-
-| Halaman | Berkas |
+| Lokasi | Isi |
 | --- | --- |
-| Beranda | `index.html` |
-| Semua resep + pencarian & saringan | `resep/index.html` |
-| Detail resep (19 halaman) | `resep/<slug>/index.html` |
-| Semua kategori | `kategori/index.html` |
-| Daftar per kategori (7 halaman) | `kategori/<slug>/index.html` |
-| Resep favorit | `favorit/index.html` |
-| Blog & artikel (4 tulisan) | `blog/index.html`, `blog/<slug>/index.html` |
-| Tentang + kredit foto | `tentang/index.html` |
-| Masuk / daftar (tampilan saja) | `masuk/index.html`, `daftar/index.html` |
-| Halaman 404 | `404.html` |
+| `index.html` | Beranda |
+| `resep/` | Semua resep, pencarian, saringan, dan 19 halaman detail |
+| `kategori/` | Semua kategori dan 10 halaman kategori |
+| `favorit/` | Resep yang disimpan |
+| `blog/` | 9 artikel |
+| `tentang/` | Cerita situs dan kredit foto |
+| `masuk/`, `daftar/` | Akun (simulasi) |
+| `aset/css/gaya.css` | Semua tampilan. Daftar isinya ada di baris paling atas |
+| `aset/js/aplikasi.js` | Semua interaksi, dibagi per fitur |
+| `data/` | Isi situs: resep, kategori, artikel, kredit foto |
+| `build.py` | Menyusun halaman HTML dari `data/` |
 
-Total 39 halaman. Satu file CSS (`aset/css/gaya.css`), satu file JS
-(`aset/js/aplikasi.js`), font disimpan lokal di `aset/font/`.
+## Cara kerjanya
 
-## Yang berjalan tanpa JavaScript
+**Kenapa ada `build.py`?** Navbar, kartu resep, dan footer dipakai di 47 halaman. Potongan
+itu ditulis sekali di `build.py`, lalu digabung dengan isi dari `data/`. Hasilnya file HTML
+biasa. Pengunjung tidak menjalankan Python sama sekali.
 
-- Semua halaman bisa dibaca.
-- Kategori punya halaman sendiri, jadi saringan kategori tetap bisa dipakai.
-- Tautan, gambar, dan struktur konten utuh.
+**Pencarian.** Setiap kartu menyimpan nama, bahan, dan kategorinya di atribut `data-teks`.
+Saat kata kunci diketik, JavaScript mencocokkannya lalu menyembunyikan kartu yang tidak cocok.
 
-JavaScript menambahkan: pencarian langsung, saringan tanpa pindah halaman, tombol
-simpan favorit, centang bahan yang diingat, menu ponsel, dan formulir langganan.
+**Favorit dan centang bahan.** Disimpan di `localStorage`, yaitu penyimpanan di dalam browser.
+Tetap ada setelah halaman dimuat ulang, tetapi tidak pindah ke perangkat lain.
 
-Favorit dan centang bahan disimpan di `localStorage` browser. Tidak ada data yang
-dikirim ke mana pun.
+**Akun.** Hanya simulasi. Nama dan email disimpan di `localStorage`. Sandi tidak disimpan dan
+tidak diperiksa, karena itu butuh server.
+
+**Berlangganan.** Hanya simulasi. Alamat email tidak dikirim ke mana pun.
 
 ## Mengubah isi
 
-Semua data ada di `data/`:
+1. Ubah file di `data/`.
+2. Jalankan `python build.py` (Python 3.12 ke atas).
 
-- `data/resep.json` — 19 resep (bahan, langkah, alat, saran, sumber)
-- `data/kategori.json` — 7 kategori beserta warna ubinnya
-- `data/blog.json` — 4 artikel
-- `data/kredit.json` — pembuat & lisensi tiap foto
+Jangan mengubah file di `resep/`, `kategori/`, atau `blog/` secara langsung, karena folder itu
+ditulis ulang setiap kali `build.py` dijalankan.
 
-Halaman HTML dibangun dari data itu oleh `build.py` (Python 3, hanya stdlib):
-
-```bash
-python build.py
-```
-
-Menambah resep: taruh foto `aset/img/<slug>.webp` (1200×900) dan
-`<slug>-kecil.webp` (600×450), tambahkan entri di `data/resep.json` dan
-`data/kredit.json`, lalu jalankan `python build.py`.
-
-Kalau tidak mau memakai generator, HTML hasilnya tetap bisa diedit langsung —
-tidak ada yang tersembunyi di dalamnya.
-
-## Deploy ke GitHub Pages
-
-Seluruh folder ini adalah situsnya. Dorong ke cabang `main`, lalu di
-**Settings → Pages** pilih *Deploy from a branch* → `main` / `/ (root)`.
-Tidak ada workflow yang perlu dijalankan.
+Resep baru butuh dua foto di `aset/img/`: `<slug>.webp` (1200x900) dan `<slug>-kecil.webp`
+(600x450), ditambah entri di `data/resep.json` dan `data/kredit.json`.
 
 ## Foto
 
-Semua foto dari Wikimedia Commons, dipotong ke rasio 4:3. Pembuat dan lisensi tiap
-foto tercantum di halaman **Tentang** (`tentang/index.html#foto`).
-
-## Catatan
-
-Ini prototipe. Halaman masuk dan daftar hanya tampilan — tidak ada server, dan tidak
-ada akun yang benar-benar dibuat.
+Foto resep dari Wikimedia Commons. Pembuat dan lisensinya ada di halaman Tentang. Ikon
+kategori, foto dapur, dan gambar hiasan di `aset/img/desain/` diambil dari file desain Figma.

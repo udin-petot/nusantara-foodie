@@ -3,171 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bakso Sapi Kuah — Resep | Nusantara Foodie</title>
+<title>Bakso Sapi Kuah | Nusantara Foodie</title>
 <meta name="description" content="Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nusantara Foodie">
-<meta property="og:title" content="Bakso Sapi Kuah — Resep | Nusantara Foodie">
+<meta property="og:title" content="Bakso Sapi Kuah | Nusantara Foodie">
 <meta property="og:description" content="Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="../../aset/ikon.svg" type="image/svg+xml">
-<link rel="preload" href="../../aset/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../aset/css/font.css">
 <link rel="stylesheet" href="../../aset/css/gaya.css">
+<script src="../../aset/js/aplikasi.js" defer></script>
 </head>
-<body class="">
+<body data-akar="../../">
 <a class="lewati" href="#isi">Langsung ke isi</a>
 
-<header class="kepala">
-  <div class="isi">
-    <div class="nav">
-      <a class="logo" href="../../index.html">Nusantara Foodie<span>.</span></a>
-      <nav class="nav__tautan" aria-label="Menu utama"><a href="../../index.html">Beranda</a><a href="../../resep/index.html" aria-current="page">Resep</a><a href="../../blog/index.html">Blog</a><a href="../../tentang/index.html">Tentang</a></nav>
-      <div class="nav__aksi">
-        <a class="nav__hati" href="../../favorit/index.html" data-ada="false" aria-label="Resep favorit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav__hitung" data-hitung-favorit></span>
-        </a>
-        <a class="tombol nav__masuk" href="../../masuk/index.html">Masuk</a>
-        <button class="nav__buka" type="button" data-buka-menu aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+<header class="isi kepala">
+  <div class="nav">
+    <a class="logo" href="../../index.html">Nusantara Foodie<span>.</span></a>
+    <nav class="nav__menu" id="menu" aria-label="Menu utama"><a href="../../index.html">Beranda</a><a href="../../resep/index.html" aria-current="page">Resep</a><a href="../../blog/index.html">Blog</a><a href="../../tentang/index.html">Tentang kami</a></nav>
+    <div class="nav__aksi">
+      <a class="nav__hati" href="../../favorit/index.html" aria-label="Favorit">
+        <span class="nav__bulat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="nav__angka" data-jumlah-favorit hidden></span>
+      </a>
+      <a class="tombol nav__masuk" href="../../masuk/index.html" data-buka-akun="masuk" data-tamu>Masuk</a>
+      <div class="profil" data-profil hidden>
+        <button class="profil__inisial" type="button" aria-expanded="false" aria-controls="menu-profil" data-inisial></button>
+        <div class="profil__menu" id="menu-profil" hidden>
+          <p class="profil__nama" data-nama></p>
+          <p class="profil__email" data-email></p>
+          <a href="../../favorit/index.html">Resep favorit</a>
+          <button type="button" data-keluar>Keluar</button>
+        </div>
       </div>
+      <button class="nav__buka" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <nav id="menu-hp" class="nav__hp" data-menu-hp data-buka="false" aria-label="Menu ponsel"><a href="../../index.html">Beranda</a><a href="../../resep/index.html" aria-current="page">Resep</a><a href="../../blog/index.html">Blog</a><a href="../../tentang/index.html">Tentang</a><a href="../../masuk/index.html">Masuk</a><a href="../../favorit/index.html">Favorit</a></nav>
   </div>
 </header>
 
 <main id="isi">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Bakso Sapi Kuah", "description": "Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.", "recipeCategory": "Berkuah", "recipeYield": "3 porsi", "totalTime": "PT30M", "recipeIngredient": ["500 g bakso sapi siap pakai", "1,5 liter air", "4 siung bawang putih, geprek", "1/2 sdt merica bubuk", "1 sdt garam", "1 sdt kaldu sapi bubuk", "3 lembar sawi hijau, potong", "200 g mie kuning", "1 batang seledri, iris", "1 sdm bawang goreng", "2 sdm sambal botolan"], "recipeInstructions": [{"@type": "HowToStep", "name": "Didihkan kuah", "text": "Didihkan air, masukkan bawang putih, merica, garam, dan kaldu bubuk. Rebus lima menit supaya bumbunya keluar."}, {"@type": "HowToStep", "name": "Masukkan bakso", "text": "Masukkan bakso dan rebus sampai mengapung, tanda bagian dalamnya sudah panas."}, {"@type": "HowToStep", "name": "Rebus sayur dan mie", "text": "Tambahkan sawi dan mie kuning. Masak dua menit, jangan terlalu lama."}, {"@type": "HowToStep", "name": "Sajikan", "text": "Tuang ke mangkuk, taburi seledri dan bawang goreng. Tambahkan sambal kalau mau pedas."}], "author": {"@type": "Person", "name": "Bagus Maulana"}}</script>
 <div class="isi">
-  <nav class="remah" aria-label="Remah roti">
-    <a href="../../index.html">Beranda</a><span aria-hidden="true">/</span>
-    <a href="../../resep/index.html">Resep</a><span aria-hidden="true">/</span>
-    <span>Bakso Sapi Kuah</span>
-  </nav>
-
-  <div class="kepala-halaman">
-    <p class="mata-kecil">Berkuah</p>
+  <nav class="remah" aria-label="Lokasi halaman"><ol><li><a href="../../index.html">Beranda</a></li><li><a href="../../resep/index.html">Resep</a></li><li aria-current="page">Bakso Sapi Kuah</li></ol></nav>
+  <div class="detail-kepala">
     <h1>Bakso Sapi Kuah</h1>
-    <p class="kepala-halaman__ket">Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.</p>
-    <div class="aksi-resep">
-      <button class="tombol tombol--kecil" type="button" data-hati="bakso-sapi" data-label="Bakso Sapi Kuah" aria-pressed="false" aria-label="Simpan Bakso Sapi Kuah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-teks-hati>Simpan</span></button>
-      <button class="tombol-ikon" type="button" data-bagikan="Bakso Sapi Kuah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4"/><path d="m8.6 13.3 6.8 4.4"/></svg>Bagikan</button>
-      <button class="tombol-ikon" type="button" data-cetak><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v5H7z"/></svg>Cetak</button>
+    <div class="detail-info">
+      <div class="penulis"><span class="penulis__inisial" aria-hidden="true">BM</span>
+  <p><strong>Bagus Maulana</strong><br>12 Desember 2026</p></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg><span>Memasak<b>30 menit</b></span></li>
+        
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg><span>Porsi<b>3 porsi</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg><span>Alat masak<b>Panci</b></span></li>
+      </ul>
+    </div>
+    <div class="detail-aksi">
+      <button type="button" data-hati="bakso-sapi" data-judul="Bakso Sapi Kuah" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><b data-teks-hati>Simpan</b></button>
+      <button type="button" data-cetak><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><b>Cetak</b></button>
+      <button type="button" data-bagikan><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/></svg></span><b>Bagikan</b></button>
     </div>
   </div>
 
-  <figure class="foto-utama">
-    <img src="../../aset/img/bakso-sapi.webp" alt="Semangkuk bakso sapi dengan kuah bening, sawi, dan mie kuning" width="1280" height="540" fetchpriority="high">
-  </figure>
-
-  <div class="isi-resep">
-    <div>
-      <section class="bagian" aria-labelledby="judul-bahan">
-        <h2 id="judul-bahan">Bahan-bahan</h2>
-        <p class="mata-kecil">Untuk 3 porsi</p>
-        <ul class="bahan" data-bahan="bakso-sapi"><li><label><input type="checkbox" value="bakso"><span class="bahan__teks"><span class="bahan__jumlah">500 g</span> bakso sapi siap pakai</span></label></li><li><label><input type="checkbox" value="air"><span class="bahan__teks"><span class="bahan__jumlah">1,5 liter</span> air</span></label></li><li><label><input type="checkbox" value="bawang-putih"><span class="bahan__teks"><span class="bahan__jumlah">4 siung</span> bawang putih, geprek</span></label></li><li><label><input type="checkbox" value="merica"><span class="bahan__teks"><span class="bahan__jumlah">1/2 sdt</span> merica bubuk</span></label></li><li><label><input type="checkbox" value="garam"><span class="bahan__teks"><span class="bahan__jumlah">1 sdt</span> garam</span></label></li><li><label><input type="checkbox" value="kaldu"><span class="bahan__teks"><span class="bahan__jumlah">1 sdt</span> kaldu sapi bubuk</span></label></li><li><label><input type="checkbox" value="sawi"><span class="bahan__teks"><span class="bahan__jumlah">3 lembar</span> sawi hijau, potong</span></label></li><li><label><input type="checkbox" value="mie-kuning"><span class="bahan__teks"><span class="bahan__jumlah">200 g</span> mie kuning<span class="bahan__opsi">opsional</span></span></label></li><li><label><input type="checkbox" value="seledri"><span class="bahan__teks"><span class="bahan__jumlah">1 batang</span> seledri, iris</span></label></li><li><label><input type="checkbox" value="bawang-goreng"><span class="bahan__teks"><span class="bahan__jumlah">1 sdm</span> bawang goreng</span></label></li><li><label><input type="checkbox" value="sambal"><span class="bahan__teks"><span class="bahan__jumlah">2 sdm</span> sambal botolan<span class="bahan__opsi">opsional</span></span></label></li></ul>
-      </section>
-
-      <section class="bagian" aria-labelledby="judul-langkah">
-        <h2 id="judul-langkah">Cara memasak</h2>
-        <ol class="langkah"><li><h3>Didihkan kuah</h3><p>Didihkan air, masukkan bawang putih, merica, garam, dan kaldu bubuk. Rebus lima menit supaya bumbunya keluar.</p></li><li><h3>Masukkan bakso</h3><p>Masukkan bakso dan rebus sampai mengapung, tanda bagian dalamnya sudah panas.</p></li><li><h3>Rebus sayur dan mie</h3><p>Tambahkan sawi dan mie kuning. Masak dua menit, jangan terlalu lama.</p></li><li><h3>Sajikan</h3><p>Tuang ke mangkuk, taburi seledri dan bawang goreng. Tambahkan sambal kalau mau pedas.</p></li></ol>
-      </section>
-
-      <section class="bagian" aria-labelledby="judul-saran">
-        <h2 id="judul-saran">Saran</h2>
-        <ul class="saran"><li>Bakso yang sudah lama disimpan sebaiknya direbus terpisah dulu.</li><li>Kuah bisa lebih gurih dengan tulang sapi, tapi versi ini cukup untuk makan malam cepat.</li></ul>
-      </section>
-
-      <section class="bagian"><h2>Sumber</h2><p class="sumber">Rancangan resep kelompok kami</p></section>
+  <div class="detail">
+    <div class="detail__foto">
+      <img src="../../aset/img/bakso-sapi.webp" alt="Bakso sapi kuah bening dengan tahu goreng dan daun seledri" width="1200" height="900" fetchpriority="high">
+      <p>Kuah bening dari bawang putih, bakso siap pakai, sawi dan mie.</p>
+      <p class="detail__alat"><b>Alat yang dipakai:</b> panci, sendok sayur, mangkuk.</p>
     </div>
 
-    <aside class="panel-sisi">
-      <div class="panel-sisi__kartu">
-        <h2>Ringkasan</h2>
-        <dl class="info-resep">
-          <div><dt>Porsi</dt><dd>3 porsi</dd></div>
-          <div><dt>Waktu memasak</dt><dd>30 menit</dd></div>
-          
-          
-        </dl>
-      </div>
-      <div class="panel-sisi__kartu">
-        <h2>Alat</h2>
-        <dl class="info-resep">
-          <div><dt>Alat masak</dt><dd>Panci</dd></div><div><dt>Alat lain</dt><dd>Sendok sayur, Mangkuk</dd></div>
-        </dl>
-      </div>
-      <div class="panel-sisi__kartu">
-        <h2>Disimpan di browser</h2>
-        <p class="sumber">Favorit dan centang bahan disimpan di perangkat ini saja. Tidak ada akun, tidak ada data yang dikirim.</p>
+    <aside class="detail__sisi">
+      <div class="panel-bahan">
+        <h2>Bahan-bahan</h2>
+        <p>Untuk 3 porsi. 1 sdm = 15 ml, 1 sdt = 5 ml.</p>
+        <ul class="bahan" data-bahan="bakso-sapi"><li><label><input type="checkbox" value="bakso"><span><b>500 g</b> bakso sapi siap pakai</span></label></li><li><label><input type="checkbox" value="air"><span><b>1,5 liter</b> air</span></label></li><li><label><input type="checkbox" value="bawang-putih"><span><b>4 siung</b> bawang putih, geprek</span></label></li><li><label><input type="checkbox" value="merica"><span><b>1/2 sdt</b> merica bubuk</span></label></li><li><label><input type="checkbox" value="garam"><span><b>1 sdt</b> garam</span></label></li><li><label><input type="checkbox" value="kaldu"><span><b>1 sdt</b> kaldu sapi bubuk</span></label></li><li><label><input type="checkbox" value="sawi"><span><b>3 lembar</b> sawi hijau, potong</span></label></li><li><label><input type="checkbox" value="mie-kuning"><span><b>200 g</b> mie kuning <em>opsional</em></span></label></li><li><label><input type="checkbox" value="seledri"><span><b>1 batang</b> seledri, iris</span></label></li><li><label><input type="checkbox" value="bawang-goreng"><span><b>1 sdm</b> bawang goreng</span></label></li><li><label><input type="checkbox" value="sambal"><span><b>2 sdm</b> sambal botolan <em>opsional</em></span></label></li></ul>
       </div>
     </aside>
+
+    <div class="detail__langkah" data-langkah>
+      <h2>Cara memasak</h2>
+      <ol class="langkah"><li id="langkah-1"><h3>Didihkan kuah</h3><p>Didihkan air, masukkan bawang putih, merica, garam, dan kaldu bubuk. Rebus lima menit supaya bumbunya keluar.</p></li><li id="langkah-2"><h3>Masukkan bakso</h3><p>Masukkan bakso dan rebus sampai mengapung, tanda bagian dalamnya sudah panas.</p></li><li id="langkah-3"><h3>Rebus sayur dan mie</h3><p>Tambahkan sawi dan mie kuning. Masak dua menit, jangan terlalu lama.</p></li><li id="langkah-4"><h3>Sajikan</h3><p>Tuang ke mangkuk, taburi seledri dan bawang goreng. Tambahkan sambal kalau mau pedas.</p></li></ol>
+      <h2>Saran penyajian</h2>
+      <ul class="saran"><li>Bakso yang sudah lama disimpan sebaiknya direbus terpisah dulu.</li><li>Kuah bisa lebih gurih dengan tulang sapi, tapi versi ini cukup untuk makan malam cepat.</li></ul>
+      <p class="sumber">Sumber: Rancangan resep kelompok kami</p>
+    </div>
   </div>
 
-  <section class="seksi" aria-labelledby="judul-lain">
-    <div class="judul-seksi">
-  <h2>Resep lain yang mirip</h2>
-  <a class="judul-seksi__tautan" href="../../resep/index.html">Semua resep</a>
-</div>
-    <ul class="grid-resep">
-      <li><article class="kartu">
-  <div class="kartu__foto">
-    <img src="../../aset/img/rawon-sapi-kecil.webp" srcset="../../aset/img/rawon-sapi-kecil.webp 600w, ../../aset/img/rawon-sapi.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Rawon daging sapi kuah hitam dengan tauge pendek" loading="lazy" decoding="async" width="600" height="450">
-    <button class="hati" type="button" data-hati="rawon-sapi" data-label="Rawon Sapi" aria-pressed="false" aria-label="Simpan Rawon Sapi ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  </div>
+  <section class="seksi">
+    <div class="judul-seksi"><h2>Resep lainnya</h2><a class="tombol tombol--biru" href="../../resep/index.html">Semua resep</a></div>
+    <ul class="kisi kisi--empat"><li><article class="kartu kartu--rapat">
+  <div class="kartu__foto"><img src="../../aset/img/rawon-sapi-kecil.webp" srcset="../../aset/img/rawon-sapi-kecil.webp 600w, ../../aset/img/rawon-sapi.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Semangkuk rawon dan sepiring nasi putih di atas nampan" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="rawon-sapi" data-judul="Rawon Sapi" aria-pressed="false" aria-label="Simpan Rawon Sapi ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
   <h3 class="kartu__judul"><a href="../../resep/rawon-sapi/index.html">Rawon Sapi</a></h3>
-  <ul class="kartu__meta">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Berkuah</li>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>1 jam 30 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sup &amp; kuah</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
   </ul>
-</article></li><li><article class="kartu">
-  <div class="kartu__foto">
-    <img src="../../aset/img/sayur-bening-bayam-kecil.webp" srcset="../../aset/img/sayur-bening-bayam-kecil.webp 600w, ../../aset/img/sayur-bening-bayam.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Sayur bening bayam dan jagung manis di mangkuk kaca" loading="lazy" decoding="async" width="600" height="450">
-    <button class="hati" type="button" data-hati="sayur-bening-bayam" data-label="Sayur Bening Bayam" aria-pressed="false" aria-label="Simpan Sayur Bening Bayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  </div>
+</article></li><li><article class="kartu kartu--rapat">
+  <div class="kartu__foto"><img src="../../aset/img/soto-ayam-kecil.webp" srcset="../../aset/img/soto-ayam-kecil.webp 600w, ../../aset/img/soto-ayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Soto ayam kuah kuning dengan telur rebus dan jeruk nipis" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="soto-ayam" data-judul="Soto Ayam" aria-pressed="false" aria-label="Simpan Soto Ayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <h3 class="kartu__judul"><a href="../../resep/soto-ayam/index.html">Soto Ayam</a></h3>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>1 jam</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sup &amp; kuah</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
+  </ul>
+</article></li><li><article class="kartu kartu--rapat">
+  <div class="kartu__foto"><img src="../../aset/img/mie-goreng-kecil.webp" srcset="../../aset/img/mie-goreng-kecil.webp 600w, ../../aset/img/mie-goreng.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Mie goreng dengan ayam goreng, sambal, acar, dan kerupuk" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="mie-goreng" data-judul="Mie Goreng Jawa" aria-pressed="false" aria-label="Simpan Mie Goreng Jawa ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <h3 class="kartu__judul"><a href="../../resep/mie-goreng/index.html">Mie Goreng Jawa</a></h3>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>25 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Mie</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci + Wajan</li>
+  </ul>
+</article></li><li><article class="kartu kartu--rapat">
+  <div class="kartu__foto"><img src="../../aset/img/sayur-bening-bayam-kecil.webp" srcset="../../aset/img/sayur-bening-bayam-kecil.webp 600w, ../../aset/img/sayur-bening-bayam.webp 1200w" sizes="(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw" alt="Sayur bening bayam dan jagung manis di mangkuk kaca" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="sayur-bening-bayam" data-judul="Sayur Bening Bayam" aria-pressed="false" aria-label="Simpan Sayur Bening Bayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
   <h3 class="kartu__judul"><a href="../../resep/sayur-bening-bayam/index.html">Sayur Bening Bayam</a></h3>
-  <ul class="kartu__meta">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Sayur</li>
+  <ul class="kartu__info">
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 1.5h6v2H9z"/><path fill-rule="evenodd" d="M12 5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm3.9 4.3-3.1 5.1a1 1 0 1 1-1.3-1.2z"/></svg>15 menit</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h1.6v6H8V2h1.6v6H11V2h1.5v7.5c0 1.700-1 2.800-2.400 3.200V22H7.400v-9.300C6 12.300 5 11.200 5 9.500z"/><path d="M19.500 2v20H17v-7.500h-2.500V8c0-3.500 2.200-6 5-6z"/></svg>Sayuran</li>
+    <li class="kartu__alat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h14l5.300-2.200.900 2.100L16 11.500A7 7 0 0 1 9 18 7 7 0 0 1 2 11z"/></svg>Panci</li>
   </ul>
-</article></li><li><article class="kartu">
-  <div class="kartu__foto">
-    <img src="../../aset/img/seblak-kecil.webp" srcset="../../aset/img/seblak-kecil.webp 600w, ../../aset/img/seblak.webp 1200w" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="Seblak dengan telur dan sayuran di mangkuk merah" loading="lazy" decoding="async" width="600" height="450">
-    <button class="hati" type="button" data-hati="seblak" data-label="Seblak Kuah" aria-pressed="false" aria-label="Simpan Seblak Kuah ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-  </div>
-  <h3 class="kartu__judul"><a href="../../resep/seblak/index.html">Seblak Kuah</a></h3>
-  <ul class="kartu__meta">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 menit</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a2 2 0 0 0 4 0V3"/><path d="M10 9v12"/><path d="M17 21V3"/><path d="M17 3c1.8 1.4 2.4 3.2 2.4 5.2S18.8 12 17 12"/></svg>Berkuah</li>
-  </ul>
-</article></li>
-    </ul>
+</article></li></ul>
   </section>
 </div>
 
+<div class="bar-bahan" data-bar-bahan hidden><button class="tombol" type="button" data-buka-bahan>Lihat bahan</button></div>
+<dialog class="lembar" data-lembar aria-label="Bahan-bahan">
+  <div class="lembar__kepala"><p>Bahan-bahan</p><button type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div data-isi-lembar></div>
+</dialog>
+<section class="isi seksi">
+  <div class="langganan">
+    <img class="langganan__kiri" src="../../aset/img/desain/langganan-kiri.webp" alt="" loading="lazy" width="344" height="207">
+    <img class="langganan__daun" src="../../aset/img/desain/langganan-daun.webp" alt="" loading="lazy" width="81" height="102">
+    <img class="langganan__kanan" src="../../aset/img/desain/langganan-kanan.webp" alt="" loading="lazy" width="240" height="232">
+    <h2>Kelezatan langsung di email kamu</h2>
+    <p>Dapatkan inspirasi resep terbaru, tips memasak praktis, dan ide menu lezat.</p>
+    <form data-langganan>
+      <label class="sr-only" for="surel">Alamat email</label>
+      <input id="surel" type="email" placeholder="Alamat email kamu" autocomplete="email" required>
+      <button class="tombol" type="submit">Berlangganan</button>
+    </form>
+    <p class="langganan__kabar" role="status" data-kabar-langganan></p>
+  </div>
+</section>
 </main>
 
-<footer class="kaki">
-  <div class="isi">
-    <div class="kaki__atas">
-      <a class="logo" href="../../index.html">Nusantara Foodie<span>.</span></a>
-      <nav class="kaki__tautan" aria-label="Menu kaki">
-        <a href="../../index.html">Beranda</a><a href="../../resep/index.html" aria-current="page">Resep</a><a href="../../blog/index.html">Blog</a><a href="../../tentang/index.html">Tentang</a>
-        <a href="../../favorit/index.html">Favorit</a>
-      </nav>
-      <div class="kaki__sosial">
-        <a href="../../tentang/index.html#kontak" aria-label="Hubungi kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-        <a href="../../blog/index.html" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg></a>
-      </div>
-    </div>
-    <div class="kaki__bawah">
-      <p>© <span data-tahun>2026</span> Nusantara Foodie. Prototipe tugas Interaksi Manusia dan Komputer.</p>
-      <p>Foto dari Wikimedia Commons — <a class="tautan" href="../../tentang/index.html#foto">kredit</a></p>
-    </div>
+<footer class="isi kaki">
+  <div class="kaki__atas">
+    <a class="logo" href="../../index.html">Nusantara Foodie<span>.</span></a>
+    <nav aria-label="Menu kaki"><a href="../../index.html">Beranda</a><a href="../../resep/index.html" aria-current="page">Resep</a><a href="../../blog/index.html">Blog</a><a href="../../tentang/index.html">Tentang kami</a></nav>
+    <a class="kaki__kredit" href="../../tentang/index.html#foto">Kredit foto</a>
   </div>
+  <p>© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
 </footer>
 
-<script src="../../aset/js/aplikasi.js" defer></script>
+<dialog class="dialog-akun" data-dialog-akun aria-label="Akun">
+<div class="akun" data-panel="masuk">
+  <div class="akun__kiri">
+    <p class="logo">Nusantara Foodie<span>.</span></p>
+    <p class="akun__slogan">Resep Nusantara untuk dapur kosmu</p>
+    <img src="../../aset/img/desain/piring-nasi.webp" alt="" loading="lazy" width="402" height="400">
+  </div>
+  <div class="akun__kanan">
+    <button class="akun__tutup" type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Masuk</h2>
+    <p class="akun__ket">Lanjutkan menyimpan resep favoritmu.</p>
+    <form data-form-akun="masuk">
+      
+      <label class="isian"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="isian"><span>Sandi</span>
+        <span class="isian__sandi"><input type="password" name="sandi" autocomplete="current-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      
+      <p class="akun__salah" role="alert" data-salah hidden></p>
+      <button class="tombol" type="submit">Masuk</button>
+    </form>
+    <p class="akun__pindah">Belum punya akun? <a href="../../daftar/index.html" data-buka-akun="daftar">Buat akun</a></p>
+    <p class="akun__catatan">Ini prototipe. Nama dan email hanya disimpan di browser ini, dan sandi tidak disimpan sama sekali. Jangan pakai sandi aslimu.</p>
+  </div>
+</div>
+<div class="akun" data-panel="daftar">
+  <div class="akun__kiri">
+    <p class="logo">Nusantara Foodie<span>.</span></p>
+    <p class="akun__slogan">Resep Nusantara untuk dapur kosmu</p>
+    <img src="../../aset/img/desain/piring-nasi.webp" alt="" loading="lazy" width="402" height="400">
+  </div>
+  <div class="akun__kanan">
+    <button class="akun__tutup" type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Buat akun</h2>
+    <p class="akun__ket">Simpan resep favoritmu dengan namamu.</p>
+    <form data-form-akun="daftar">
+      <label class="isian"><span>Nama lengkap</span><input type="text" name="nama" autocomplete="name" required></label>
+      <label class="isian"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="isian"><span>Sandi</span>
+        <span class="isian__sandi"><input type="password" name="sandi" autocomplete="new-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <label class="isian"><span>Ulangi sandi</span>
+        <span class="isian__sandi"><input type="password" name="ulang" autocomplete="new-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan ulangi sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <p class="akun__salah" role="alert" data-salah hidden></p>
+      <button class="tombol" type="submit">Buat akun</button>
+    </form>
+    <p class="akun__pindah">Sudah punya akun? <a href="../../masuk/index.html" data-buka-akun="masuk">Masuk</a></p>
+    <p class="akun__catatan">Ini prototipe. Nama dan email hanya disimpan di browser ini, dan sandi tidak disimpan sama sekali. Jangan pakai sandi aslimu.</p>
+  </div>
+</div>
+</dialog>
 </body>
 </html>

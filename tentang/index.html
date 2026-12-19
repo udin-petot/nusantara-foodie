@@ -3,117 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tentang | Nusantara Foodie</title>
-<meta name="description" content="Kenapa Nusantara Foodie dibuat, bagaimana resepnya ditulis, dan kredit foto dari Wikimedia Commons.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nusantara Foodie">
-<meta property="og:title" content="Tentang | Nusantara Foodie">
-<meta property="og:description" content="Kenapa Nusantara Foodie dibuat, bagaimana resepnya ditulis, dan kredit foto dari Wikimedia Commons.">
+<title>Tentang kami | Nusantara Foodie</title>
+<meta name="description" content="Kenapa Nusantara Foodie dibuat dan untuk siapa.">
+<meta property="og:title" content="Tentang kami | Nusantara Foodie">
+<meta property="og:description" content="Kenapa Nusantara Foodie dibuat dan untuk siapa.">
 <meta property="og:locale" content="id_ID">
 <link rel="icon" href="../aset/ikon.svg" type="image/svg+xml">
-<link rel="preload" href="../aset/font/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../aset/css/font.css">
 <link rel="stylesheet" href="../aset/css/gaya.css">
+<script src="../aset/js/aplikasi.js" defer></script>
 </head>
-<body class="">
+<body data-akar="../">
 <a class="lewati" href="#isi">Langsung ke isi</a>
 
-<header class="kepala">
-  <div class="isi">
-    <div class="nav">
-      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
-      <nav class="nav__tautan" aria-label="Menu utama"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html" aria-current="page">Tentang</a></nav>
-      <div class="nav__aksi">
-        <a class="nav__hati" href="../favorit/index.html" data-ada="false" aria-label="Resep favorit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="nav__hitung" data-hitung-favorit></span>
-        </a>
-        <a class="tombol nav__masuk" href="../masuk/index.html">Masuk</a>
-        <button class="nav__buka" type="button" data-buka-menu aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+<header class="isi kepala">
+  <div class="nav">
+    <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+    <nav class="nav__menu" id="menu" aria-label="Menu utama"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html" aria-current="page">Tentang kami</a></nav>
+    <div class="nav__aksi">
+      <a class="nav__hati" href="../favorit/index.html" aria-label="Favorit">
+        <span class="nav__bulat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="nav__angka" data-jumlah-favorit hidden></span>
+      </a>
+      <a class="tombol nav__masuk" href="../masuk/index.html" data-buka-akun="masuk" data-tamu>Masuk</a>
+      <div class="profil" data-profil hidden>
+        <button class="profil__inisial" type="button" aria-expanded="false" aria-controls="menu-profil" data-inisial></button>
+        <div class="profil__menu" id="menu-profil" hidden>
+          <p class="profil__nama" data-nama></p>
+          <p class="profil__email" data-email></p>
+          <a href="../favorit/index.html">Resep favorit</a>
+          <button type="button" data-keluar>Keluar</button>
+        </div>
       </div>
+      <button class="nav__buka" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <nav id="menu-hp" class="nav__hp" data-menu-hp data-buka="false" aria-label="Menu ponsel"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html" aria-current="page">Tentang</a><a href="../masuk/index.html">Masuk</a><a href="../favorit/index.html">Favorit</a></nav>
   </div>
 </header>
 
 <main id="isi">
 
 <div class="isi">
-  <div class="kepala-halaman">
-    <p class="mata-kecil">Tentang kami</p>
-    <h1>Dibuat anak kos, untuk anak kos</h1>
-    <p class="kepala-halaman__ket">Nusantara Foodie lahir dari kebiasaan gagal mengikuti resep di internet: takarannya asing, iklannya menyela di tengah langkah, dan daftar bahannya jauh di atas saat tangan sudah kotor.</p>
+  <div class="sambutan">
+    <h1>Selamat datang di surga kuliner kami!</h1>
+    <div>
+      <p>Saya Bagus Maulana. Nusantara Foodie saya buat untuk anak kos dan siapa pun yang baru mulai memasak: resep Indonesia dengan takaran jelas dan alat seadanya.</p>
+      <a class="tombol" href="../resep/index.html">Jelajahi resep</a>
+    </div>
   </div>
 
-  <section class="seksi">
-    <div class="kisah">
-      <img src="../aset/img/penjual-sayur.webp" alt="Pedagang sayur di pasar tradisional" loading="lazy" width="1280" height="640">
-      <div class="kisah__teks">
-        <p class="mata-kecil">Kisah kuliner kami</p>
-        <h2>Dari Banyumas ke dapur kos</h2>
-        <p>Resep-resep di sini dikumpulkan dari dapur keluarga di Banyumas, lalu diuji ulang di kos dengan satu wajan dan satu panci.</p>
+  <section class="cerita">
+    <div class="cerita__atas">
+      <img src="../aset/img/penjual-sayur.webp" alt="Pedagang sayur di pasar tradisional" width="1200" height="900">
+      <div>
+        <h2>Dari Purwokerto untuk dapur kosmu</h2>
+        <p>Situs ini berangkat dari tiga hal yang mengganggu saat memasak sambil membuka ponsel: takarannya tidak jelas, alatnya baru disebut di tengah langkah, dan daftar bahannya jauh di atas saat tangan sudah kotor.</p>
+        <p>Karena itu setiap resep di sini menulis alat dari awal, memberi takaran untuk bahannya, dan menaruh daftar bahan di dekat langkah memasak. Sumber resepnya ada di bagian bawah halaman.</p>
+        <p>Nusantara Foodie adalah prototipe untuk mata kuliah Interaksi Manusia dan Komputer, Teknik Informatika, Universitas Muhammadiyah Purwokerto.</p>
+        <p>Salam hangat,<br><strong>Bagus Maulana</strong></p>
       </div>
     </div>
+    <ul class="dapur"><li><img src="../aset/img/desain/dapur-1.webp" alt="Dua juru masak menata hidangan" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-2.webp" alt="Menumis di wajan" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-3.webp" alt="Mencicipi masakan" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-4.webp" alt="Menata hidangan" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-5.webp" alt="Menuang bumbu ke wajan" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-6.webp" alt="Sayuran yang sudah dipotong dadu" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-7.webp" alt="Menabur tepung" loading="lazy" width="296" height="228"></li><li><img src="../aset/img/desain/dapur-8.webp" alt="Memotret sup dengan ponsel" loading="lazy" width="296" height="228"></li></ul>
   </section>
 
-  <section class="seksi">
-    <div class="dua-kolom">
-      <div class="dua-kolom__teks">
-        <h2>Cara kami menulis resep</h2>
-        <p>Setiap bahan punya takaran. Alat ditulis dari awal, bukan disisipkan di tengah langkah. Daftar bahan selalu bisa dilihat tanpa kehilangan posisi di langkah memasak.</p>
-        <p>Kalau sebuah bahan boleh dilewati, kami tulis “opsional” dan sebutkan penggantinya. Kalau sebuah langkah bisa gagal, kami tulis kenapa.</p>
-      </div>
-      <div class="dua-kolom__foto">
-        <img src="../aset/img/sayur-pasar.webp" alt="Aneka sayur segar di pasar tradisional" loading="lazy" width="710" height="597">
-      </div>
+  <section class="geser" data-geser aria-label="Resep unggulan">
+  <div class="geser__kepala">
+    <h2>Resep unggulan</h2>
+    <div class="geser__tombol">
+      <button type="button" data-arah="-1" aria-label="Geser ke kiri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" data-arah="1" aria-label="Geser ke kanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
-  </section>
-
-  <section class="seksi" id="kontak">
-    <div class="dua-kolom">
-      <div class="dua-kolom__foto">
-        <img src="../aset/img/rempah.webp" alt="Aneka rempah dan bumbu dapur" loading="lazy" width="710" height="597">
-      </div>
-      <div class="dua-kolom__teks">
-        <h2>Tentang prototipe ini</h2>
-        <p>Nusantara Foodie adalah prototipe untuk mata kuliah Interaksi Manusia dan Komputer. Situsnya statis: tanpa akun, tanpa pelacak, dan favorit disimpan di browser pengguna.</p>
-        <p>Disusun oleh Bagus Maulana, Program Studi Teknik Informatika, Universitas Muhammadiyah Purwokerto.</p>
-        <a class="tombol tombol--garis" href="../resep/index.html">Mulai cari resep</a>
-      </div>
+  </div>
+  <ul class="geser__jalur" data-jalur><li><article class="kartu-lebar">
+  <div class="kartu-lebar__foto"><img src="../aset/img/ayam-bakar-madu-kecil.webp" srcset="../aset/img/ayam-bakar-madu-kecil.webp 600w, ../aset/img/ayam-bakar-madu.webp 1200w" sizes="(min-width: 760px) 620px, 90vw" alt="Ayam bakar berbumbu dengan sayuran hijau di atas daun pisang" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="ayam-bakar-madu" data-judul="Ayam Bakar Madu" aria-pressed="false" aria-label="Simpan Ayam Bakar Madu ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <div class="kartu-lebar__isi">
+    <h3>Ayam Bakar Madu</h3>
+    <p>Ayam bakar tanpa arang. Cukup teflon dan bumbu oles.</p>
+    <div class="kartu-lebar__kaki">
+      <span>1 jam 30 menit · 8 potong</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../resep/ayam-bakar-madu/index.html" aria-label="Lihat resep Ayam Bakar Madu">Lihat resep</a>
     </div>
-  </section>
+  </div>
+</article></li><li><article class="kartu-lebar">
+  <div class="kartu-lebar__foto"><img src="../aset/img/martabak-manis-kecil.webp" srcset="../aset/img/martabak-manis-kecil.webp 600w, ../aset/img/martabak-manis.webp 1200w" sizes="(min-width: 760px) 620px, 90vw" alt="Potongan martabak manis dengan taburan cokelat meses dan keju" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="martabak-manis" data-judul="Martabak Manis" aria-pressed="false" aria-label="Simpan Martabak Manis ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <div class="kartu-lebar__isi">
+    <h3>Martabak Manis</h3>
+    <p>Adonan ragi didiamkan satu jam, lalu dimasak di teflon.</p>
+    <div class="kartu-lebar__kaki">
+      <span>2 jam · 6 potong</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../resep/martabak-manis/index.html" aria-label="Lihat resep Martabak Manis">Lihat resep</a>
+    </div>
+  </div>
+</article></li><li><article class="kartu-lebar">
+  <div class="kartu-lebar__foto"><img src="../aset/img/rawon-sapi-kecil.webp" srcset="../aset/img/rawon-sapi-kecil.webp 600w, ../aset/img/rawon-sapi.webp 1200w" sizes="(min-width: 760px) 620px, 90vw" alt="Semangkuk rawon dan sepiring nasi putih di atas nampan" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="rawon-sapi" data-judul="Rawon Sapi" aria-pressed="false" aria-label="Simpan Rawon Sapi ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <div class="kartu-lebar__isi">
+    <h3>Rawon Sapi</h3>
+    <p>Kuah hitam dari kluwek, daging empuk, dimasak sekali untuk dua hari.</p>
+    <div class="kartu-lebar__kaki">
+      <span>1 jam 30 menit · 4 porsi</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../resep/rawon-sapi/index.html" aria-label="Lihat resep Rawon Sapi">Lihat resep</a>
+    </div>
+  </div>
+</article></li><li><article class="kartu-lebar">
+  <div class="kartu-lebar__foto"><img src="../aset/img/soto-ayam-kecil.webp" srcset="../aset/img/soto-ayam-kecil.webp 600w, ../aset/img/soto-ayam.webp 1200w" sizes="(min-width: 760px) 620px, 90vw" alt="Soto ayam kuah kuning dengan telur rebus dan jeruk nipis" loading="lazy" width="600" height="450"></div>
+  <button class="hati" type="button" data-hati="soto-ayam" data-judul="Soto Ayam" aria-pressed="false" aria-label="Simpan Soto Ayam ke favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <div class="kartu-lebar__isi">
+    <h3>Soto Ayam</h3>
+    <p>Kuah kuning dari kunyit dan kemiri, disiram ke kol dan tauge.</p>
+    <div class="kartu-lebar__kaki">
+      <span>1 jam · 4 porsi</span>
+      <a class="tombol tombol--garis tombol--kecil" href="../resep/soto-ayam/index.html" aria-label="Lihat resep Soto Ayam">Lihat resep</a>
+    </div>
+  </div>
+</article></li></ul>
+</section>
 
   <section class="seksi" id="foto">
-    <div class="judul-seksi">
-      <h2>Kredit foto</h2>
-    </div>
-    <p>Semua foto berasal dari Wikimedia Commons, dipotong ke rasio 4:3. Fotonya ilustrasi, jadi hasil masakanmu bisa berbeda.</p>
-    <ul class="daftar-kredit"><li><span>Nasi Goreng Telur</span><span><a href="https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung.jpg" rel="nofollow noopener">Supardisahabu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Ayam Goreng Bawang Putih</span><span><a href="https://commons.wikimedia.org/wiki/File:Ayam_goreng_kalasan,_sleman.jpg" rel="nofollow noopener">Irhanz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Soto Ayam</span><span><a href="https://commons.wikimedia.org/wiki/File:Soto_Ayam_-_Rest_Area_KM_726B.jpg" rel="nofollow noopener">Indonesiagood</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener">CC BY 4.0</a></span></li><li><span>Telur Balado</span><span><a href="https://commons.wikimedia.org/wiki/File:Telur_Balado_101417.jpg" rel="nofollow noopener">Abdul Hanif Arromy</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener">CC BY 4.0</a></span></li><li><span>Mie Goreng Jawa</span><span><a href="https://commons.wikimedia.org/wiki/File:Mie_Goreng_Natra_Bintan.jpg" rel="nofollow noopener">Jpatokal</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Orek Tempe Basah</span><span><a href="https://commons.wikimedia.org/wiki/File:Orek_Tempe_Rumahan.jpg" rel="nofollow noopener">Aqilla Rahmi</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener">CC BY 4.0</a></span></li><li><span>Sate Ayam Bumbu Kacang</span><span><a href="https://commons.wikimedia.org/wiki/File:Warung_Sate_H._Faqih_-_Sate_Ayam_172308.jpg" rel="nofollow noopener">Abdul Hanif Arromy</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener">CC BY 4.0</a></span></li><li><span>Sayur Bening Bayam</span><span><a href="https://commons.wikimedia.org/wiki/File:Sayur_bening_bayam_jagung.JPG" rel="nofollow noopener">Midori</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="nofollow noopener">CC BY 3.0</a></span></li><li><span>Bakso Sapi Kuah</span><span><a href="https://commons.wikimedia.org/wiki/File:Bakso_khas_Solo.jpg" rel="nofollow noopener">Wiwik P</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Tumis Kangkung</span><span><a href="https://commons.wikimedia.org/wiki/File:Tumis_Kangkung.jpg" rel="nofollow noopener">Supardisahabu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Seblak Kuah</span><span><a href="https://commons.wikimedia.org/wiki/File:Seblak_2.jpg" rel="nofollow noopener">Gunawan Kartapranata</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Ayam Kecap</span><span><a href="https://commons.wikimedia.org/wiki/File:Ayam_Kecap_4.jpg" rel="nofollow noopener">Gunawan Kartapranata</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Tempe Mendoan</span><span><a href="https://commons.wikimedia.org/wiki/File:Sepiring_mendoan.jpg" rel="nofollow noopener">Hersy ardianty a</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Bubur Ayam</span><span><a href="https://commons.wikimedia.org/wiki/File:Bubur_Ayam_Kampung.jpg" rel="nofollow noopener">Supardisahabu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Rawon Sapi</span><span><a href="https://commons.wikimedia.org/wiki/File:Rawon,_Kedai_Juragan,_BG_Junction,_2025_(01).jpg" rel="nofollow noopener">Bahnfrend</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Tahu Telur Saus Kecap</span><span><a href="https://commons.wikimedia.org/wiki/File:Tahu_telor.JPG" rel="nofollow noopener">Sakurai Midori</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="nofollow noopener">CC BY 3.0</a></span></li><li><span>Nasi Gila</span><span><a href="https://commons.wikimedia.org/wiki/File:Nasi_gila.jpg" rel="nofollow noopener">Wiwik P</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Martabak Manis</span><span><a href="https://commons.wikimedia.org/wiki/File:Martabak_Terang_Bulan.jpg" rel="nofollow noopener">Supardisahabu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Ayam Bakar Madu</span><span><a href="https://commons.wikimedia.org/wiki/File:Ayam_Bakar_Lies_Kitchen.jpg" rel="nofollow noopener">Dwi Prayoga</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li><li><span>Foto pedagang sayur</span><span><a href="https://commons.wikimedia.org/wiki/File:Penjual_sayur_pasar.jpg" rel="nofollow noopener">Nafisaacdr</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener">CC BY 4.0</a></span></li><li><span>Foto sayur di pasar</span><span><a href="https://commons.wikimedia.org/wiki/File:Sayur_di_pasar_tanjung.jpg" rel="nofollow noopener">Astari28</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="nofollow noopener">CC BY 4.0</a></span></li><li><span>Foto rempah</span><span><a href="https://commons.wikimedia.org/wiki/File:Aneka_rempah_dan_bumbu_dapur.jpg" rel="nofollow noopener">Galeri ega</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="nofollow noopener">CC BY-SA 4.0</a></span></li></ul>
+    <div class="judul-seksi"><h2>Kredit foto</h2></div>
+    <p>Foto resep berasal dari Wikimedia Commons dan dipotong ke rasio 4:3. Fotonya ilustrasi, jadi hasil masakanmu bisa berbeda. Ikon kategori, foto dapur, dan gambar hiasan berasal dari file desain Figma kami.</p>
+    <details class="kredit"><summary>Lihat 22 foto dan lisensinya</summary><ul><li><span>Ayam Goreng Bawang Putih</span><span><a href="https://commons.wikimedia.org/wiki/File:Ayam_goreng_kalasan,_sleman.jpg" rel="noopener">Irhanz</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Ayam Bakar Madu</span><span><a href="https://commons.wikimedia.org/wiki/File:Ayam_Bakar_Lies_Kitchen.jpg" rel="noopener">Dwi Prayoga</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Ayam Kecap</span><span><a href="https://commons.wikimedia.org/wiki/File:Ayam_Kecap_4.jpg" rel="noopener">Gunawan Kartapranata</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Nasi Goreng Telur</span><span><a href="https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung.jpg" rel="noopener">Supardisahabu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Nasi Gila</span><span><a href="https://commons.wikimedia.org/wiki/File:Nasi_gila.jpg" rel="noopener">Wiwik P</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Seblak Kuah</span><span><a href="https://commons.wikimedia.org/wiki/File:Seblak_2.jpg" rel="noopener">Gunawan Kartapranata</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Telur Balado</span><span><a href="https://commons.wikimedia.org/wiki/File:Telur_Balado_101417.jpg" rel="noopener">Abdul Hanif Arromy</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></span></li><li><span>Orek Tempe Basah</span><span><a href="https://commons.wikimedia.org/wiki/File:Orek_Tempe_Rumahan.jpg" rel="noopener">Aqilla Rahmi</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></span></li><li><span>Tahu Telur Saus Kecap</span><span><a href="https://commons.wikimedia.org/wiki/File:Tahu_telor.JPG" rel="noopener">Sakurai Midori</a>, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener">CC BY 3.0</a></span></li><li><span>Sayur Bening Bayam</span><span><a href="https://commons.wikimedia.org/wiki/File:Sayur_bening_bayam_jagung.JPG" rel="noopener">Midori</a>, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener">CC BY 3.0</a></span></li><li><span>Martabak Manis</span><span><a href="https://commons.wikimedia.org/wiki/File:Martabak_Terang_Bulan.jpg" rel="noopener">Supardisahabu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Sate Ayam Bumbu Kacang</span><span><a href="https://commons.wikimedia.org/wiki/File:Warung_Sate_H._Faqih_-_Sate_Ayam_172308.jpg" rel="noopener">Abdul Hanif Arromy</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></span></li><li><span>Bakso Sapi Kuah</span><span><a href="https://commons.wikimedia.org/wiki/File:Bakso_khas_Solo.jpg" rel="noopener">Wiwik P</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Bubur Ayam</span><span><a href="https://commons.wikimedia.org/wiki/File:Bubur_Ayam_Kampung.jpg" rel="noopener">Supardisahabu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Soto Ayam</span><span><a href="https://commons.wikimedia.org/wiki/File:Soto_Ayam_-_Rest_Area_KM_726B.jpg" rel="noopener">Indonesiagood</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></span></li><li><span>Rawon Sapi</span><span><a href="https://commons.wikimedia.org/wiki/File:Rawon,_Kedai_Juragan,_BG_Junction,_2025_(01).jpg" rel="noopener">Bahnfrend</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Tempe Mendoan</span><span><a href="https://commons.wikimedia.org/wiki/File:Sepiring_mendoan.jpg" rel="noopener">Hersy ardianty a</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Mie Goreng Jawa</span><span><a href="https://commons.wikimedia.org/wiki/File:Mie_Goreng_Natra_Bintan.jpg" rel="noopener">Jpatokal</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Tumis Kangkung</span><span><a href="https://commons.wikimedia.org/wiki/File:Tumis_Kangkung.jpg" rel="noopener">Supardisahabu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Rempah</span><span><a href="https://commons.wikimedia.org/wiki/File:Aneka_rempah_dan_bumbu_dapur.jpg" rel="noopener">Galeri ega</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></span></li><li><span>Pedagang sayur</span><span><a href="https://commons.wikimedia.org/wiki/File:Penjual_sayur_pasar.jpg" rel="noopener">Nafisaacdr</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></span></li><li><span>Sayur di pasar</span><span><a href="https://commons.wikimedia.org/wiki/File:Sayur_di_pasar_tanjung.jpg" rel="noopener">Astari28</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></span></li></ul></details>
   </section>
 </div>
-
+<section class="isi seksi">
+  <div class="langganan">
+    <img class="langganan__kiri" src="../aset/img/desain/langganan-kiri.webp" alt="" loading="lazy" width="344" height="207">
+    <img class="langganan__daun" src="../aset/img/desain/langganan-daun.webp" alt="" loading="lazy" width="81" height="102">
+    <img class="langganan__kanan" src="../aset/img/desain/langganan-kanan.webp" alt="" loading="lazy" width="240" height="232">
+    <h2>Kelezatan langsung di email kamu</h2>
+    <p>Dapatkan inspirasi resep terbaru, tips memasak praktis, dan ide menu lezat.</p>
+    <form data-langganan>
+      <label class="sr-only" for="surel">Alamat email</label>
+      <input id="surel" type="email" placeholder="Alamat email kamu" autocomplete="email" required>
+      <button class="tombol" type="submit">Berlangganan</button>
+    </form>
+    <p class="langganan__kabar" role="status" data-kabar-langganan></p>
+  </div>
+</section>
 </main>
 
-<footer class="kaki">
-  <div class="isi">
-    <div class="kaki__atas">
-      <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
-      <nav class="kaki__tautan" aria-label="Menu kaki">
-        <a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html" aria-current="page">Tentang</a>
-        <a href="../favorit/index.html">Favorit</a>
-      </nav>
-      <div class="kaki__sosial">
-        <a href="../tentang/index.html#kontak" aria-label="Hubungi kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-        <a href="../blog/index.html" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg></a>
-      </div>
-    </div>
-    <div class="kaki__bawah">
-      <p>© <span data-tahun>2026</span> Nusantara Foodie. Prototipe tugas Interaksi Manusia dan Komputer.</p>
-      <p>Foto dari Wikimedia Commons — <a class="tautan" href="../tentang/index.html#foto">kredit</a></p>
-    </div>
+<footer class="isi kaki">
+  <div class="kaki__atas">
+    <a class="logo" href="../index.html">Nusantara Foodie<span>.</span></a>
+    <nav aria-label="Menu kaki"><a href="../index.html">Beranda</a><a href="../resep/index.html">Resep</a><a href="../blog/index.html">Blog</a><a href="../tentang/index.html" aria-current="page">Tentang kami</a></nav>
+    <a class="kaki__kredit" href="../tentang/index.html#foto">Kredit foto</a>
   </div>
+  <p>© 2026 Nusantara Foodie. Prototipe mata kuliah Interaksi Manusia dan Komputer.</p>
 </footer>
 
-<script src="../aset/js/aplikasi.js" defer></script>
+<dialog class="dialog-akun" data-dialog-akun aria-label="Akun">
+<div class="akun" data-panel="masuk">
+  <div class="akun__kiri">
+    <p class="logo">Nusantara Foodie<span>.</span></p>
+    <p class="akun__slogan">Resep Nusantara untuk dapur kosmu</p>
+    <img src="../aset/img/desain/piring-nasi.webp" alt="" loading="lazy" width="402" height="400">
+  </div>
+  <div class="akun__kanan">
+    <button class="akun__tutup" type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Masuk</h2>
+    <p class="akun__ket">Lanjutkan menyimpan resep favoritmu.</p>
+    <form data-form-akun="masuk">
+      
+      <label class="isian"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="isian"><span>Sandi</span>
+        <span class="isian__sandi"><input type="password" name="sandi" autocomplete="current-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      
+      <p class="akun__salah" role="alert" data-salah hidden></p>
+      <button class="tombol" type="submit">Masuk</button>
+    </form>
+    <p class="akun__pindah">Belum punya akun? <a href="../daftar/index.html" data-buka-akun="daftar">Buat akun</a></p>
+    <p class="akun__catatan">Ini prototipe. Nama dan email hanya disimpan di browser ini, dan sandi tidak disimpan sama sekali. Jangan pakai sandi aslimu.</p>
+  </div>
+</div>
+<div class="akun" data-panel="daftar">
+  <div class="akun__kiri">
+    <p class="logo">Nusantara Foodie<span>.</span></p>
+    <p class="akun__slogan">Resep Nusantara untuk dapur kosmu</p>
+    <img src="../aset/img/desain/piring-nasi.webp" alt="" loading="lazy" width="402" height="400">
+  </div>
+  <div class="akun__kanan">
+    <button class="akun__tutup" type="button" data-tutup aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Buat akun</h2>
+    <p class="akun__ket">Simpan resep favoritmu dengan namamu.</p>
+    <form data-form-akun="daftar">
+      <label class="isian"><span>Nama lengkap</span><input type="text" name="nama" autocomplete="name" required></label>
+      <label class="isian"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="isian"><span>Sandi</span>
+        <span class="isian__sandi"><input type="password" name="sandi" autocomplete="new-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <label class="isian"><span>Ulangi sandi</span>
+        <span class="isian__sandi"><input type="password" name="ulang" autocomplete="new-password" minlength="8" required>
+        <button type="button" data-lihat-sandi aria-pressed="false" aria-label="Tampilkan ulangi sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <p class="akun__salah" role="alert" data-salah hidden></p>
+      <button class="tombol" type="submit">Buat akun</button>
+    </form>
+    <p class="akun__pindah">Sudah punya akun? <a href="../masuk/index.html" data-buka-akun="masuk">Masuk</a></p>
+    <p class="akun__catatan">Ini prototipe. Nama dan email hanya disimpan di browser ini, dan sandi tidak disimpan sama sekali. Jangan pakai sandi aslimu.</p>
+  </div>
+</div>
+</dialog>
 </body>
 </html>
